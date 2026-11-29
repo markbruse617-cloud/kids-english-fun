@@ -20,7 +20,7 @@
 </head>
 <body class="min-h-screen pb-24 md:pb-10 text-slate-800">
 
-  <!-- 頂部固定列 -->
+  <!-- 頂部區塊（可隨畫面捲動，不擋住內容） -->
   <header class="relative z-40 bg-white/95 backdrop-blur border-b border-amber-200 shadow-sm">
     <div class="max-w-4xl mx-auto px-3 py-2.5 space-y-2">
       <!-- 標題 + 星星 + 搜尋 -->
@@ -74,6 +74,7 @@
         <button data-tab="read" class="tab-btn flex-1 py-2 rounded-xl font-bold text-sm">📖 課文朗讀</button>
         <button data-tab="quiz" class="tab-btn flex-1 py-2 rounded-xl font-bold text-sm">✏️ 16題小考</button>
         <button data-tab="fun" class="tab-btn flex-1 py-2 rounded-xl font-bold text-sm">🎮 趣味延伸</button>
+        <button data-tab="records" class="tab-btn flex-1 py-2 rounded-xl font-bold text-sm">📊 個人紀錄</button>
       </nav>
     </div>
   </header>
@@ -98,7 +99,6 @@
 
       <div class="flip-wrap max-w-md mx-auto">
         <div id="flashcard" class="flip-inner cursor-pointer min-h-[280px] rounded-3xl shadow-lg">
-          <!-- 正面 -->
           <div class="flip-face bg-white border-2 border-amber-200 rounded-3xl p-6 min-h-[280px] flex flex-col items-center justify-between text-center">
             <div class="w-full flex justify-between items-center text-xs">
               <span id="cardCoreBadge" class="hidden px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 font-bold">⭐ Words to Know</span>
@@ -111,7 +111,6 @@
             </div>
             <button id="speakWordBtn" class="w-full py-2.5 rounded-2xl bg-amber-500 hover:bg-amber-600 text-white font-bold shadow">🔊 聽單字</button>
           </div>
-          <!-- 背面 -->
           <div class="flip-face flip-back bg-gradient-to-br from-sky-50 to-indigo-50 border-2 border-sky-200 rounded-3xl p-6 min-h-[280px] flex flex-col items-center justify-between text-center">
             <div class="w-full flex justify-between text-xs text-slate-400">
               <span id="cardBackWord" class="font-bold text-sky-700"></span>
@@ -148,12 +147,16 @@
     <!-- 分頁 2：課文朗讀 -->
     <section id="sec-read" class="tab-sec hidden space-y-4">
       <div class="flex flex-wrap items-center justify-between gap-2 bg-white p-3 rounded-2xl border border-amber-200 shadow-sm">
-        <button id="playAllBtn" class="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-bold text-sm shadow">▶️ 播放全文</button>
+        <div class="flex flex-wrap gap-2">
+          <button id="playAllBtn" class="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-bold text-sm shadow">▶️ 播放全文</button>
+          <button id="markReadBtn" class="px-3.5 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white font-bold text-sm shadow">✅ 完成本課閱讀 (+2⭐)</button>
+        </div>
         <div class="flex items-center gap-3 text-xs font-bold text-slate-700">
           <label class="flex items-center gap-1 cursor-pointer"><input id="showZhLines" type="checkbox" checked class="accent-amber-500" /> 中文翻譯</label>
           <label class="flex items-center gap-1 cursor-pointer"><input id="showRhymeMark" type="checkbox" checked class="accent-amber-500" /> 重點標示</label>
         </div>
       </div>
+      <div id="readToast" class="hidden p-2.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-bold text-center"></div>
       <div id="focusBox" class="hidden bg-indigo-50 border border-indigo-200 rounded-2xl p-4"></div>
       <div id="stanzasWrap" class="space-y-3"></div>
       <div id="connectionsBox" class="hidden space-y-2"></div>
@@ -178,7 +181,6 @@
 
     <!-- 分頁 4：趣味延伸 -->
     <section id="sec-fun" class="tab-sec hidden space-y-5">
-      <!-- 配對遊戲 -->
       <div class="bg-white rounded-3xl border-2 border-amber-200 p-4 sm:p-5 shadow-sm space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
@@ -204,7 +206,6 @@
         </div>
       </div>
 
-      <!-- 互動小卡產生器 -->
       <div class="bg-white rounded-3xl border-2 border-sky-200 p-4 sm:p-5 shadow-sm space-y-3">
         <div class="flex flex-wrap gap-1.5 text-xs font-bold">
           <button data-maker="dream" class="maker-btn px-3 py-1.5 rounded-xl border">🌟 夢想小卡</button>
@@ -215,6 +216,58 @@
         <div id="makerBody" class="space-y-3"></div>
       </div>
     </section>
+
+    <!-- 分頁 5：個人紀錄 -->
+    <section id="sec-records" class="tab-sec hidden space-y-4">
+      <!-- 總覽數據 -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+        <div class="bg-white rounded-2xl border border-amber-200 p-3.5 text-center shadow-sm">
+          <div class="text-xs font-bold text-slate-500">⭐ 累積星星</div>
+          <div id="recStars" class="text-2xl font-extrabold text-amber-600 mt-1">0</div>
+        </div>
+        <div class="bg-white rounded-2xl border border-emerald-200 p-3.5 text-center shadow-sm">
+          <div class="text-xs font-bold text-slate-500">🃏 已學會單字</div>
+          <div id="recVocab" class="text-2xl font-extrabold text-emerald-600 mt-1">0 / 0</div>
+        </div>
+        <div class="bg-white rounded-2xl border border-sky-200 p-3.5 text-center shadow-sm">
+          <div class="text-xs font-bold text-slate-500">📖 閱讀次數</div>
+          <div id="recReads" class="text-2xl font-extrabold text-sky-600 mt-1">0</div>
+        </div>
+        <div class="bg-white rounded-2xl border border-indigo-200 p-3.5 text-center shadow-sm">
+          <div class="text-xs font-bold text-slate-500">✏️ 測驗平均</div>
+          <div id="recQuizAvg" class="text-2xl font-extrabold text-indigo-600 mt-1">--</div>
+        </div>
+      </div>
+
+      <!-- 各課學習進度 -->
+      <div class="bg-white rounded-3xl border border-amber-200 p-4 shadow-sm space-y-2.5">
+        <h2 class="font-extrabold text-base text-amber-800">📚 各課學習進度</h2>
+        <div id="lessonProgressList" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
+      </div>
+
+      <!-- 閱讀紀錄 & 測驗紀錄 -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="bg-white rounded-3xl border border-sky-200 p-4 shadow-sm space-y-2.5">
+          <div class="flex items-center justify-between">
+            <h2 class="font-extrabold text-base text-sky-800">📖 閱讀紀錄</h2>
+            <span id="readLogCount" class="text-xs font-bold text-slate-400"></span>
+          </div>
+          <div id="readLogsList" class="space-y-2 max-h-80 overflow-y-auto pr-1"></div>
+        </div>
+
+        <div class="bg-white rounded-3xl border border-indigo-200 p-4 shadow-sm space-y-2.5">
+          <div class="flex items-center justify-between">
+            <h2 class="font-extrabold text-base text-indigo-800">✏️ 測驗紀錄</h2>
+            <span id="quizLogCount" class="text-xs font-bold text-slate-400"></span>
+          </div>
+          <div id="quizLogsList" class="space-y-2 max-h-80 overflow-y-auto pr-1"></div>
+        </div>
+      </div>
+
+      <div class="text-right">
+        <button id="clearRecordsBtn" class="px-3.5 py-2 rounded-xl bg-rose-50 border border-rose-200 text-rose-600 font-bold text-xs hover:bg-rose-100">🗑️ 清除閱讀與測驗紀錄</button>
+      </div>
+    </section>
   </main>
 
   <!-- 手機版底部導覽 -->
@@ -223,6 +276,7 @@
     <button data-tab="read" class="tab-btn flex-1 py-2.5 text-xs font-bold flex flex-col items-center"><span>📖</span>課文</button>
     <button data-tab="quiz" class="tab-btn flex-1 py-2.5 text-xs font-bold flex flex-col items-center"><span>✏️</span>小考</button>
     <button data-tab="fun" class="tab-btn flex-1 py-2.5 text-xs font-bold flex flex-col items-center"><span>🎮</span>趣味</button>
+    <button data-tab="records" class="tab-btn flex-1 py-2.5 text-xs font-bold flex flex-col items-center"><span>📊</span>紀錄</button>
   </nav>
 
   <!-- 載入獨立課文資料庫 -->
@@ -239,9 +293,18 @@
     const LESSONS = window.LESSONS;
     const $ = id => document.getElementById(id);
     const shuffle = arr => [...arr].sort(() => Math.random() - 0.5);
+    const nowStr = () => {
+      const d = new Date(), p = n => String(n).padStart(2, '0');
+      return `${d.getFullYear()}/${p(d.getMonth() + 1)}/${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`;
+    };
 
-    // 狀態與本機儲存
-    const store = JSON.parse(localStorage.getItem('kidsEngFun_v2') || '{"stars":0,"learned":{}}');
+    // 狀態與本機儲存（相容舊版紀錄）
+    const store = Object.assign(
+      { stars: 0, learned: {}, readLogs: [], quizLogs: [] },
+      JSON.parse(localStorage.getItem('kidsEngFun_v2') || '{}')
+    );
+    if (!Array.isArray(store.readLogs)) store.readLogs = [];
+    if (!Array.isArray(store.quizLogs)) store.quizLogs = [];
     const saveStore = () => localStorage.setItem('kidsEngFun_v2', JSON.stringify(store));
     const addStars = n => { store.stars = (store.stars || 0) + n; $('starCount').textContent = store.stars; saveStore(); };
 
@@ -280,7 +343,7 @@
     function loadVoices() {
       const all = speechSynthesis.getVoices() || [];
       enVoices = all.filter(v => /^en/i.test(v.lang)).sort((a, b) => (b.localService ? 1 : 0) - (a.localService ? 1 : 0));
-      zhVoices = all.filter(v => /^zh/i.test(v.lang)).sort((a, b) => (/TW/i.test(b.lang) ? 1 : 0) - (/TW/i.test(a.lang) ? 1 : 0));
+      zhVoices = all.filter(v => /^(zh|cmn)/i.test(v.lang)).sort((a, b) => (/TW|Hant/i.test(b.lang) ? 1 : 0) - (/TW|Hant/i.test(a.lang) ? 1 : 0));
       $('enVoiceSel').innerHTML = '<option value="">自動（優先本機英文）</option>' + enVoices.map(v => `<option value="${v.name}">${v.name} (${v.lang}${v.localService ? '·本機' : ''})</option>`).join('');
       $('zhVoiceSel').innerHTML = '<option value="">自動（系統國語 zh-TW）</option>' + zhVoices.map(v => `<option value="${v.name}">${v.name} (${v.lang})</option>`).join('');
     }
@@ -345,6 +408,34 @@
         if (tk === ttsToken) await new Promise(r => setTimeout(r, cfg.pause));
       }
       if (tk === ttsToken) $('ttsStatus').textContent = '';
+    }
+
+    // ===== 紀錄寫入函式 =====
+    function logRead(lesson, modeLabel) {
+      store.readLogs.unshift({
+        date: nowStr(),
+        lessonId: lesson.id,
+        title: lesson.title,
+        icon: lesson.icon || '📖',
+        mode: modeLabel
+      });
+      if (store.readLogs.length > 100) store.readLogs.length = 100;
+      saveStore();
+    }
+
+    function logQuiz(scopeLabel, score, total, wrongItems) {
+      const rate = total ? Math.round((score / total) * 100) : 0;
+      const wrongWords = wrongItems.map(q => q.type === 'rhyme' ? `${q.r.a}/${q.r.b}` : q.v.w);
+      store.quizLogs.unshift({
+        date: nowStr(),
+        scope: scopeLabel,
+        score,
+        total,
+        rate,
+        wrongWords: [...new Set(wrongWords)]
+      });
+      if (store.quizLogs.length > 100) store.quizLogs.length = 100;
+      saveStore();
     }
 
     // ===== 課文切換與搜尋 =====
@@ -414,6 +505,7 @@
         b.classList.toggle('bg-amber-50', !on && b.closest('header'));
         b.classList.toggle('text-amber-600', on && !b.closest('header'));
       });
+      if (tab === 'records') renderRecords();
     }
     document.querySelectorAll('.tab-btn').forEach(b => b.onclick = () => switchTab(b.dataset.tab));
 
@@ -526,7 +618,18 @@
         const rows = $('stanzasWrap').querySelectorAll(`.line-row[data-si="${si}"]`);
         st.lines.forEach((ln, li) => items.push({ en: ln.en, zh: ln.zh, elEn: rows[li]?.querySelector('.en-txt'), elZh: rows[li]?.querySelector('.zh-txt') }));
       });
+      logRead(L, '🔊 全文朗讀');
       speakQueue(items);
+    };
+    $('markReadBtn').onclick = () => {
+      const L = getLesson();
+      logRead(L, '✅ 完成閱讀');
+      addStars(2);
+      beep(true);
+      const t = $('readToast');
+      t.textContent = `🎉 已記錄完成閱讀《${L.title}》！獲得 ⭐ +2`;
+      t.classList.remove('hidden');
+      setTimeout(() => t.classList.add('hidden'), 2500);
     };
 
     // ===== 3. 16題動態隨機小考 =====
@@ -537,6 +640,12 @@
       return picked.length ? picked : [getLesson()];
     }
 
+    function getQuizScopeLabel() {
+      if (quizScope === 'current') return `${getLesson().icon} ${getLesson().title}`;
+      if (quizScope === 'all') return `🔀 全部課文混合 (${LESSONS.length}課)`;
+      return `☑️ 自選課文 (${getQuizLessons().length}課)`;
+    }
+
     function buildQuiz(fromWrong = null) {
       if (fromWrong) return fromWrong;
       const poolL = getQuizLessons();
@@ -544,14 +653,11 @@
       const allR = poolL.flatMap(l => (l.rhymes || []).map(r => ({ ...r, lTitle: l.title, lIcon: l.icon })));
       const qs = [];
 
-      // 8 題拼字
       shuffle(allV).slice(0, 8).forEach(v => qs.push({ type: 'spell', v, lTitle: v.lTitle, lIcon: v.lIcon }));
-      // 4 題英翻中
       shuffle(allV).slice(0, 4).forEach(v => {
         const opts = shuffle([v.zh, ...shuffle(allV.filter(x => x.zh !== v.zh).map(x => x.zh)).slice(0, 3)]);
         qs.push({ type: 'mc', v, opts, ans: v.zh, lTitle: v.lTitle, lIcon: v.lIcon });
       });
-      // 4 題押韻
       const rPool = allR.length ? allR : LESSONS.flatMap(l => (l.rhymes || []).map(r => ({ ...r, lTitle: l.title, lIcon: l.icon })));
       shuffle(rPool).slice(0, 4).forEach(r => {
         const distractors = shuffle(rPool.filter(x => x.b !== r.b && x.a !== r.a).map(x => x.b)).slice(0, 3);
@@ -572,18 +678,21 @@
       if (quizIdx >= quizList.length) {
         const score = quizList.length - quizWrong.length;
         addStars(score >= 12 ? 5 : 2);
+        logQuiz(getQuizScopeLabel(), score, quizList.length, quizWrong);
         box.innerHTML = `
           <div class="text-center space-y-3 py-4">
             <div class="text-5xl">${score === quizList.length ? '🏆' : '🎉'}</div>
             <h2 class="text-2xl font-extrabold text-amber-800">第 ${quizRound - 1} 回合完成！</h2>
-            <p class="text-lg font-bold">答對 <span class="text-emerald-600">${score}</span> / ${quizList.length} 題</p>
+            <p class="text-lg font-bold">答對 <span class="text-emerald-600">${score}</span> / ${quizList.length} 題（已寫入測驗紀錄）</p>
             <div class="flex flex-wrap justify-center gap-2 pt-2">
               ${quizWrong.length ? `<button id="retryWrongBtn" class="px-4 py-2.5 rounded-2xl bg-rose-500 text-white font-bold">🔁 重練錯題 (${quizWrong.length}題)</button>` : ''}
               <button id="againQuizBtn" class="px-4 py-2.5 rounded-2xl bg-amber-500 text-white font-bold">🎲 隨機產生新題目</button>
+              <button id="goRecBtn" class="px-4 py-2.5 rounded-2xl bg-indigo-100 text-indigo-800 font-bold">📊 查看紀錄</button>
             </div>
           </div>`;
         if ($('retryWrongBtn')) $('retryWrongBtn').onclick = () => startQuiz([...quizWrong]);
         $('againQuizBtn').onclick = () => startQuiz();
+        $('goRecBtn').onclick = () => switchTab('records');
         return;
       }
 
@@ -785,6 +894,80 @@
       $('mkCopy').onclick = () => { const r = update(); navigator.clipboard?.writeText(`${r.en}\n${r.zh}`); $('mkCopy').textContent = '✅ 已複製！'; setTimeout(() => $('mkCopy').textContent = '📋 複製文字', 1200); };
     }
     document.querySelectorAll('.maker-btn').forEach(b => b.onclick = () => { curMaker = b.dataset.maker; renderMaker(); });
+
+    // ===== 5. 個人紀錄 =====
+    function renderRecords() {
+      const totalVocab = LESSONS.reduce((s, l) => s + l.vocab.length, 0);
+      const totalLearned = LESSONS.reduce((s, l) => s + (store.learned[l.id]?.length || 0), 0);
+      $('recStars').textContent = store.stars || 0;
+      $('recVocab').textContent = `${totalLearned} / ${totalVocab}`;
+      $('recReads').textContent = store.readLogs.length;
+
+      if (store.quizLogs.length) {
+        const avg = Math.round(store.quizLogs.reduce((s, q) => s + q.rate, 0) / store.quizLogs.length);
+        $('recQuizAvg').textContent = `${avg}%`;
+      } else {
+        $('recQuizAvg').textContent = '--';
+      }
+
+      // 各課進度
+      $('lessonProgressList').innerHTML = LESSONS.map((l, i) => {
+        const lCnt = store.learned[l.id]?.length || 0;
+        const pct = Math.round((lCnt / l.vocab.length) * 100);
+        const rCnt = store.readLogs.filter(x => x.lessonId === l.id).length;
+        return `
+          <div class="p-2.5 rounded-xl bg-amber-50/50 border border-amber-100 space-y-1">
+            <div class="flex items-center justify-between text-xs font-bold">
+              <span class="truncate">${l.icon} L${i + 1}: ${l.title}</span>
+              <span class="text-sky-700 whitespace-nowrap ml-2">📖 ${rCnt}次</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <div class="flex-1 h-2 rounded-full bg-amber-100 overflow-hidden">
+                <div class="h-full bg-emerald-500 rounded-full" style="width:${pct}%"></div>
+              </div>
+              <span class="text-[11px] font-bold text-slate-500">${lCnt}/${l.vocab.length}字</span>
+            </div>
+          </div>`;
+      }).join('');
+
+      // 閱讀紀錄
+      $('readLogCount').textContent = `共 ${store.readLogs.length} 筆`;
+      $('readLogsList').innerHTML = store.readLogs.length
+        ? store.readLogs.map(r => `
+            <div class="p-2.5 rounded-xl bg-sky-50/60 border border-sky-100 flex items-center justify-between gap-2 text-xs">
+              <div>
+                <div class="font-bold text-slate-800">${r.icon} ${r.title}</div>
+                <div class="text-[11px] text-slate-500">${r.date}</div>
+              </div>
+              <span class="px-2 py-0.5 rounded-full bg-white border border-sky-200 text-sky-700 font-bold whitespace-nowrap">${r.mode}</span>
+            </div>`).join('')
+        : '<div class="text-xs text-slate-400 text-center py-6">尚無閱讀紀錄，到「課文朗讀」播放全文或點完成閱讀就會記錄喔！</div>';
+
+      // 測驗紀錄
+      $('quizLogCount').textContent = `共 ${store.quizLogs.length} 筆`;
+      $('quizLogsList').innerHTML = store.quizLogs.length
+        ? store.quizLogs.map(q => {
+            const cls = q.rate >= 80 ? 'bg-emerald-100 text-emerald-800' : (q.rate >= 60 ? 'bg-amber-100 text-amber-800' : 'bg-rose-100 text-rose-700');
+            return `
+              <div class="p-2.5 rounded-xl bg-indigo-50/50 border border-indigo-100 space-y-1 text-xs">
+                <div class="flex items-center justify-between gap-2">
+                  <div class="font-bold text-slate-800 truncate">${q.scope}</div>
+                  <span class="px-2 py-0.5 rounded-full font-extrabold whitespace-nowrap ${cls}">${q.score}/${q.total} (${q.rate}%)</span>
+                </div>
+                <div class="text-[11px] text-slate-500">${q.date}</div>
+                ${q.wrongWords && q.wrongWords.length ? `<div class="text-[11px] text-rose-600">需複習：${q.wrongWords.join('、')}</div>` : '<div class="text-[11px] text-emerald-600">🏆 全部答對！</div>'}
+              </div>`;
+          }).join('')
+        : '<div class="text-xs text-slate-400 text-center py-6">尚無測驗紀錄，完成一次「16題小考」就會自動記錄分數與錯題！</div>';
+    }
+
+    $('clearRecordsBtn').onclick = () => {
+      if (!confirm('確定要清除所有的閱讀紀錄與測驗紀錄嗎？（已學會的單字與星星會保留）')) return;
+      store.readLogs = [];
+      store.quizLogs = [];
+      saveStore();
+      renderRecords();
+    };
 
     // ===== 語音控制列事件 =====
     const updateRateUI = () => document.querySelectorAll('.rate-btn').forEach(b => {
