@@ -700,5 +700,94 @@ window.LESSONS = [
       { a: 'laugh', b: '😄 大笑' },
       { a: 'everything', b: '🌟 每一件事' }
     ]
+  },
+  {
+    id: 'lesson-8',
+    date: '2026/11/29',
+    title: 'The Picnic',
+    subtitle: '去野餐（Written by Ned Jensen）',
+    icon: '🧺',
+    defaultCard: 'dream',
+    focusQuestion: {
+      en: 'What do Ted and Peg put in the picnic basket?',
+      zh: 'Ted 和 Peg 在野餐籃裡放了什麼呢？'
+    },
+    stanzas: [
+      {
+        title: '第 1 組 · 準備去野餐',
+        emoji: '🧺🌿',
+        lines: [
+          { en: 'Ted and Peg go on a picnic.', zh: 'Ted 和 Peg 去野餐。' },
+          { en: 'Peg gets a picnic basket.', zh: 'Peg 拿了一個野餐籃。' }
+        ],
+        rh: ['picnic', 'basket']
+      },
+      {
+        title: '第 2 組 · 起司與三明治',
+        emoji: '🧀🥪',
+        lines: [
+          { en: 'Ted puts in cheese.', zh: 'Ted 放進起司。' },
+          { en: 'Peg puts in sandwiches.', zh: 'Peg 放進三明治。' }
+        ],
+        rh: ['puts', 'cheese', 'sandwiches']
+      },
+      {
+        title: '第 3 組 · 洋芋片與飲料',
+        emoji: '🥔🥤',
+        lines: [
+          { en: 'Ted puts in chips.', zh: 'Ted 放進洋芋片。' },
+          { en: 'Peg puts in drinks.', zh: 'Peg 放進飲料。' }
+        ],
+        rh: ['puts', 'chips', 'drinks']
+      },
+      {
+        title: '第 4 組 · 蘋果、餅乾與小驚喜',
+        emoji: '🍎🍪🐭',
+        lines: [
+          { en: 'Ted puts in apples.', zh: 'Ted 放進蘋果。' },
+          { en: 'Peg puts in cookies.', zh: 'Peg 放進餅乾。' },
+          { en: 'Who put the mouse in the basket?', zh: '是誰把小老鼠放進籃子裡的？' }
+        ],
+        rh: ['apples', 'cookies', 'mouse', 'basket']
+      }
+    ],
+    vocab: [
+      { w: 'picnic', p: 'n. /ˈpɪknɪk/', zh: '野餐', e: '🧺', core: true, ex: 'Ted and Peg go on a picnic.', exZh: 'Ted 和 Peg 去野餐。' },
+      { w: 'basket', p: 'n. /ˈbæskɪt/', zh: '籃子', e: '🧺', core: true, ex: 'Peg gets a picnic basket.', exZh: 'Peg 拿了一個野餐籃。' },
+      { w: 'cheese', p: 'n. /tʃiːz/', zh: '起司', e: '🧀', core: true, ex: 'Ted puts in cheese.', exZh: 'Ted 放進起司。' },
+      { w: 'sandwiches', p: 'n. /ˈsænwɪtʃɪz/', zh: '三明治（複數）', e: '🥪', core: true, ex: 'Peg puts in sandwiches.', exZh: 'Peg 放進三明治。' },
+      { w: 'chips', p: 'n. /tʃɪps/', zh: '洋芋片', e: '🥔', core: true, ex: 'Ted puts in chips.', exZh: 'Ted 放進洋芋片。' },
+      { w: 'drinks', p: 'n. /drɪŋks/', zh: '飲料（複數）', e: '🥤', core: true, ex: 'Peg puts in drinks.', exZh: 'Peg 放進飲料。' },
+      { w: 'apples', p: 'n. /ˈæplz/', zh: '蘋果（複數）', e: '🍎', core: true, ex: 'Ted puts in apples.', exZh: 'Ted 放進蘋果。' },
+      { w: 'cookies', p: 'n. /ˈkʊkiz/', zh: '餅乾（複數）', e: '🍪', core: true, ex: 'Peg puts in cookies.', exZh: 'Peg 放進餅乾。' },
+      { w: 'mouse', p: 'n. /maʊs/', zh: '老鼠', e: '🐭', core: true, ex: 'Who put the mouse in the basket?', exZh: '是誰把小老鼠放進籃子裡的？' },
+      { w: 'put', p: 'v. /pʊt/', zh: '放、放置', e: '📥', ex: 'Ted puts in cheese.', exZh: 'Ted 放進起司。' },
+      { w: 'get', p: 'v. /ɡet/', zh: '拿、取得', e: '🤲', ex: 'Peg gets a picnic basket.', exZh: 'Peg 拿了一個野餐籃。' },
+      { w: 'who', p: 'pron. /huː/', zh: '誰', e: '❓', ex: 'Who put the mouse in the basket?', exZh: '是誰把小老鼠放進籃子裡的？' }
+    ],
+    rhymes: [
+      { a: 'cheese', b: 'please', snd: '/iːz/' },
+      { a: 'chips', b: 'lips', snd: '/ɪps/' },
+      { a: 'drinks', b: 'thinks', snd: '/ɪŋks/' },
+      { a: 'mouse', b: 'house', snd: '/aʊs/' },
+      { a: 'get', b: 'pet', snd: '/et/' },
+      { a: 'who', b: 'blue', snd: '/uː/' }
+    ],
+    matchMode: {
+      title: '🧺 野餐籃配對樂',
+      sub: '先點左邊英文單字、再點右邊對應的野餐物品配成一對！點英文就會發音喔！',
+      lHdr: '⬅️ 英文單字',
+      rHdr: '➡️ 野餐物品'
+    },
+    matchPairs: [
+      { a: 'basket', b: '🧺 籃子' },
+      { a: 'cheese', b: '🧀 起司' },
+      { a: 'sandwiches', b: '🥪 三明治' },
+      { a: 'chips', b: '🥔 洋芋片' },
+      { a: 'drinks', b: '🥤 飲料' },
+      { a: 'apples', b: '🍎 蘋果' },
+      { a: 'cookies', b: '🍪 餅乾' },
+      { a: 'mouse', b: '🐭 小老鼠' }
+    ]
   }
 ];
