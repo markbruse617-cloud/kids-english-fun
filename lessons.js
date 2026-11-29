@@ -1411,5 +1411,122 @@ window.LESSONS = [
       { a: 'hat', b: '🎩 帽子' },
       { a: 'snout', b: '🐽 長鼻子' }
     ]
+  },
+  {
+    id: 'lesson-15',
+    date: '2026/11/30',
+    title: 'All Kinds of Buttons',
+    subtitle: '各式各樣的鈕扣（Written by Edie Evans）',
+    icon: '🔘',
+    defaultCard: 'dream',
+    focusQuestion: {
+      en: 'Which words in the book tell how buttons can look?',
+      zh: '書中哪些詞用來形容鈕扣看起來的樣子呢？'
+    },
+    stanzas: [
+      {
+        title: '第 1 組 · 形狀比一比',
+        emoji: '⚪🟦',
+        lines: [
+          { en: 'This button is round.', zh: '這顆鈕扣是圓形的。' },
+          { en: 'This button is square.', zh: '這顆鈕扣是正方形的。' }
+        ],
+        rh: ['button', 'round', 'square']
+      },
+      {
+        title: '第 2 組 · 材質比一比',
+        emoji: '🪵🪙',
+        lines: [
+          { en: 'This button is wooden.', zh: '這顆鈕扣是木頭製的。' },
+          { en: 'This button is metal.', zh: '這顆鈕扣是金屬製的。' }
+        ],
+        rh: ['button', 'wooden', 'metal']
+      },
+      {
+        title: '第 3 組 · 顏色與光澤',
+        emoji: '🌑✨',
+        lines: [
+          { en: 'This button is dark.', zh: '這顆鈕扣是深色的。' },
+          { en: 'This button is shiny.', zh: '這顆鈕扣是閃亮亮的。' }
+        ],
+        rh: ['button', 'dark', 'shiny']
+      },
+      {
+        title: '第 4 組 · 大小比一比',
+        emoji: '🔹🔷',
+        lines: [
+          { en: 'This button is small.', zh: '這顆鈕扣很小。' },
+          { en: 'This button is large.', zh: '這顆鈕扣很大。' }
+        ],
+        rh: ['button', 'small', 'large']
+      }
+    ],
+    connections: [
+      {
+        icon: '🎨',
+        label: 'Writing and Art · 寫作與美術',
+        en: 'Draw your own button. Write this sentence: This button is ___.',
+        zh: '畫一顆屬於你自己的鈕扣，並寫下這個句子：「這顆鈕扣是 ___。」'
+      },
+      {
+        icon: '🔢',
+        label: 'Math · 數學分類',
+        en: 'How could you sort the buttons from this book into two groups? Share your ideas with a partner.',
+        zh: '你要怎麼把這本書裡的鈕扣分成兩組呢？和夥伴分享你的想法。'
+      }
+    ],
+    vocab: [
+      // 核心單字 (Words to Know)
+      { w: 'button', p: 'n. /ˈbʌtn/', zh: '鈕扣、按鈕', e: '🔘', core: true, ex: 'This button is round.', exZh: '這顆鈕扣是圓形的。' },
+      { w: 'dark', p: 'adj. /dɑːrk/', zh: '深色的、暗的', e: '🌑', core: true, ex: 'This button is dark.', exZh: '這顆鈕扣是深色的。' },
+      { w: 'large', p: 'adj. /lɑːrdʒ/', zh: '大的', e: '🔷', core: true, ex: 'This button is large.', exZh: '這顆鈕扣很大。' },
+      { w: 'metal', p: 'n. /ˈmetl/', zh: '金屬（的）', e: '🪙', core: true, ex: 'This button is metal.', exZh: '這顆鈕扣是金屬製的。' },
+      { w: 'round', p: 'adj. /raʊnd/', zh: '圓形的', e: '⚪', core: true, ex: 'This button is round.', exZh: '這顆鈕扣是圓形的。' },
+      { w: 'shiny', p: 'adj. /ˈʃaɪni/', zh: '閃亮的、有光澤的', e: '✨', core: true, ex: 'This button is shiny.', exZh: '這顆鈕扣是閃亮亮的。' },
+      { w: 'small', p: 'adj. /smɔːl/', zh: '小的', e: '🔹', core: true, ex: 'This button is small.', exZh: '這顆鈕扣很小。' },
+      { w: 'square', p: 'adj. /skwer/', zh: '正方形的', e: '🟦', core: true, ex: 'This button is square.', exZh: '這顆鈕扣是正方形的。' },
+      { w: 'wooden', p: 'adj. /ˈwʊdn/', zh: '木頭製的', e: '🪵', core: true, ex: 'This button is wooden.', exZh: '這顆鈕扣是木頭製的。' },
+      // 課文與 Connections 延伸單字
+      { w: 'kind', p: 'n. /kaɪnd/', zh: '種類', e: '🌈', ex: 'There are all kinds of buttons.', exZh: '有各式各樣的鈕扣。' },
+      { w: 'own', p: 'adj. /oʊn/', zh: '自己的', e: '🙋', ex: 'Draw your own button.', exZh: '畫一顆你自己的鈕扣。' },
+      { w: 'sentence', p: 'n. /ˈsentəns/', zh: '句子', e: '✍️', ex: 'Write this sentence.', exZh: '寫下這個句子。' },
+      { w: 'sort', p: 'v. /sɔːrt/', zh: '分類、整理', e: '🗂️', ex: 'Sort the buttons into two groups.', exZh: '把鈕扣分成兩組。' },
+      { w: 'group', p: 'n. /ɡruːp/', zh: '組、群組', e: '📦', ex: 'Put the round buttons in one group.', exZh: '把圓形鈕扣放在同一組。' },
+      { w: 'tell', p: 'v. /tel/', zh: '告訴、說明', e: '💬', ex: 'Words tell how buttons look.', exZh: '這些詞說明了鈕扣的樣子。' },
+      { w: 'book', p: 'n. /bʊk/', zh: '書本', e: '📖', ex: 'Look at the buttons in this book.', exZh: '看看這本書裡的鈕扣。' },
+      // 主題擴充（形狀、材質與外觀形容詞）
+      { w: 'plastic', p: 'n. /ˈplæstɪk/', zh: '塑膠（的）', e: '🧴', ex: 'Many buttons are made of plastic.', exZh: '很多鈕扣是塑膠做的。' },
+      { w: 'bright', p: 'adj. /braɪt/', zh: '明亮的、鮮豔的', e: '☀️', ex: 'This yellow button is bright.', exZh: '這顆黃色鈕扣很鮮豔。' },
+      { w: 'smooth', p: 'adj. /smuːð/', zh: '光滑的', e: '🫧', ex: 'The metal button feels smooth.', exZh: '金屬鈕扣摸起來很光滑。' },
+      { w: 'rough', p: 'adj. /rʌf/', zh: '粗糙的', e: '🪨', ex: 'Some wooden buttons feel rough.', exZh: '有些木頭鈕扣摸起來粗粗的。' },
+      { w: 'triangle', p: 'n. /ˈtraɪæŋɡl/', zh: '三角形', e: '🔺', ex: 'Can a button be a triangle?', exZh: '鈕扣可以是三角形的嗎？' },
+      { w: 'colorful', p: 'adj. /ˈkʌlərfəl/', zh: '五顏六色的', e: '🎨', ex: 'The buttons are very colorful.', exZh: '這些鈕扣五顏六色。' },
+      { w: 'shirt', p: 'n. /ʃɜːrt/', zh: '襯衫、上衣', e: '👔', ex: 'My shirt has five small buttons.', exZh: '我的襯衫有五顆小鈕扣。' },
+      { w: 'hole', p: 'n. /hoʊl/', zh: '洞、孔', e: '🕳️', ex: 'This button has four holes.', exZh: '這顆鈕扣有四個洞。' }
+    ],
+    rhymes: [
+      { a: 'round', b: 'sound', snd: '/aʊnd/' },
+      { a: 'square', b: 'bear', snd: '/er/' },
+      { a: 'dark', b: 'park', snd: '/ɑːrk/' },
+      { a: 'small', b: 'ball', snd: '/ɔːl/' },
+      { a: 'shiny', b: 'tiny', snd: '/aɪni/' },
+      { a: 'large', b: 'charge', snd: '/ɑːrdʒ/' }
+    ],
+    matchMode: {
+      title: '🔘 鈕扣特徵配對樂',
+      sub: '先點左邊英文形容詞、再點右邊對應的中文意思配成一對！點英文就會發音喔！',
+      lHdr: '⬅️ 英文特徵',
+      rHdr: '➡️ 中文意思'
+    },
+    matchPairs: [
+      { a: 'round', b: '⚪ 圓形的' },
+      { a: 'square', b: '🟦 正方形的' },
+      { a: 'wooden', b: '🪵 木頭製的' },
+      { a: 'metal', b: '🪙 金屬製的' },
+      { a: 'dark', b: '🌑 深色的' },
+      { a: 'shiny', b: '✨ 閃亮亮的' },
+      { a: 'small', b: '🔹 小的' },
+      { a: 'large', b: '🔷 大的' }
+    ]
   }
 ];
