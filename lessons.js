@@ -1072,5 +1072,217 @@ window.LESSONS = [
       { a: 'hair', b: '💇 頭髮' },
       { a: 'leaves', b: '🍃 葉子' }
     ]
+  },
+  {
+    id: 'lesson-12',
+    date: '2026/11/29',
+    title: 'You and I',
+    subtitle: '你和我（Written by Elizabeth Strauss）',
+    icon: '🚲',
+    defaultCard: 'dream',
+    focusQuestion: {
+      en: 'What fun things can you and I do together?',
+      zh: '你和我可以一起做哪些好玩的事呢？'
+    },
+    stanzas: [
+      {
+        title: '第 1 組 · 盪鞦韆與溜滑梯',
+        emoji: '🛝',
+        lines: [
+          { en: 'You and I swing.', zh: '你和我一起盪鞦韆。' },
+          { en: 'You and I slide.', zh: '你和我一起溜滑梯。' }
+        ],
+        rh: ['swing', 'slide']
+      },
+      {
+        title: '第 2 組 · 騎乘與健行',
+        emoji: '🛴🥾',
+        lines: [
+          { en: 'You and I ride.', zh: '你和我一起騎車（騎乘）。' },
+          { en: 'You and I hike.', zh: '你和我一起去健行。' }
+        ],
+        rh: ['ride', 'hike']
+      },
+      {
+        title: '第 3 組 · 騎腳踏車與跑步',
+        emoji: '🚲🏃',
+        lines: [
+          { en: 'You and I bike.', zh: '你和我一起騎腳踏車。' },
+          { en: 'You and I run.', zh: '你和我一起跑步。' }
+        ],
+        rh: ['bike', 'run']
+      },
+      {
+        title: '第 4 組 · 跳舞與玩得開心',
+        emoji: '💃🎉',
+        lines: [
+          { en: 'You and I dance.', zh: '你和我一起跳舞。' },
+          { en: 'You and I have lots of fun.', zh: '你和我玩得非常開心。' }
+        ],
+        rh: ['dance', 'fun']
+      }
+    ],
+    vocab: [
+      { w: 'swing', p: 'v. /swɪŋ/', zh: '盪鞦韆、擺動', e: '🎠', core: true, ex: 'You and I swing.', exZh: '你和我一起盪鞦韆。' },
+      { w: 'slide', p: 'v. /slaɪd/', zh: '溜滑梯、滑動', e: '🛝', core: true, ex: 'You and I slide.', exZh: '你和我一起溜滑梯。' },
+      { w: 'ride', p: 'v. /raɪd/', zh: '騎乘', e: '🛴', core: true, ex: 'You and I ride.', exZh: '你和我一起騎車。' },
+      { w: 'hike', p: 'v. /haɪk/', zh: '健行、爬山', e: '🥾', core: true, ex: 'You and I hike.', exZh: '你和我一起去健行。' },
+      { w: 'bike', p: 'v. /baɪk/', zh: '騎腳踏車', e: '🚲', core: true, ex: 'You and I bike.', exZh: '你和我一起騎腳踏車。' },
+      { w: 'run', p: 'v. /rʌn/', zh: '跑步', e: '🏃', core: true, ex: 'You and I run.', exZh: '你和我一起跑步。' },
+      { w: 'dance', p: 'v. /dæns/', zh: '跳舞', e: '💃', core: true, ex: 'You and I dance.', exZh: '你和我一起跳舞。' },
+      { w: 'fun', p: 'n. /fʌn/', zh: '樂趣、好玩', e: '🎉', core: true, ex: 'You and I have lots of fun.', exZh: '你和我玩得非常開心。' },
+      { w: 'lots of', p: 'phr. /lɑːts əv/', zh: '許多的', e: '✨', ex: 'You and I have lots of fun.', exZh: '你和我玩得非常開心。' },
+      { w: 'you', p: 'pron. /juː/', zh: '你、你們', e: '👉', ex: 'You and I bike.', exZh: '你和我一起騎腳踏車。' }
+    ],
+    rhymes: [
+      { a: 'slide', b: 'ride', snd: '/aɪd/' },
+      { a: 'hike', b: 'bike', snd: '/aɪk/' },
+      { a: 'run', b: 'fun', snd: '/ʌn/' },
+      { a: 'swing', b: 'sing', snd: '/ɪŋ/' },
+      { a: 'dance', b: 'chance', snd: '/æns/' },
+      { a: 'I', b: 'sky', snd: '/aɪ/' }
+    ],
+    matchMode: {
+      title: '🚲 你和我的玩樂配對樂',
+      sub: '先點左邊英文動作、再點右邊對應的中文意思配成一對！點英文就會發音喔！',
+      lHdr: '⬅️ 英文動作',
+      rHdr: '➡️ 活動名稱'
+    },
+    matchPairs: [
+      { a: 'swing', b: '🎠 盪鞦韆' },
+      { a: 'slide', b: '🛝 溜滑梯' },
+      { a: 'ride', b: '🛴 騎乘' },
+      { a: 'hike', b: '🥾 健行' },
+      { a: 'bike', b: '🚲 騎腳踏車' },
+      { a: 'run', b: '🏃 跑步' },
+      { a: 'dance', b: '💃 跳舞' },
+      { a: 'fun', b: '🎉 樂趣、好玩' }
+    ]
+  },
+  {
+    id: 'lesson-13',
+    date: '2026/11/29',
+    title: 'Abby and Zots',
+    subtitle: '艾比與外星朋友（Written by Rus Buyok）',
+    icon: '👽',
+    defaultCard: 'dream',
+    focusQuestion: {
+      en: 'How are Abby and Zots similar? How are they different?',
+      zh: 'Abby 和 Zots 有什麼相似的地方？又有什麼不同呢？'
+    },
+    stanzas: [
+      {
+        title: '第 1 組 · 好朋友登場',
+        emoji: '👧👽',
+        lines: [
+          { en: 'Abby and Zots are best friends.', zh: 'Abby 和 Zots 是最好的朋友。' },
+          { en: 'Zots is from outer space.', zh: 'Zots 來自外太空。' }
+        ],
+        rh: ['friends', 'space']
+      },
+      {
+        title: '第 2 組 · 眼睛比一比',
+        emoji: '👀',
+        lines: [
+          { en: 'Abby has two eyes.', zh: 'Abby 有兩隻眼睛。' },
+          { en: 'Zots can have many eyes.', zh: 'Zots 可以有很多隻眼睛。' }
+        ],
+        rh: ['two', 'many', 'eyes']
+      },
+      {
+        title: '第 3 組 · 手臂比一比',
+        emoji: '💪',
+        lines: [
+          { en: 'Abby has two arms.', zh: 'Abby 有兩隻手臂。' },
+          { en: 'Zots can have many arms.', zh: 'Zots 可以有很多隻手臂。' }
+        ],
+        rh: ['two', 'many', 'arms']
+      },
+      {
+        title: '第 4 組 · 雙腿比一比',
+        emoji: '🦵',
+        lines: [
+          { en: 'Abby has two legs.', zh: 'Abby 有兩條腿。' },
+          { en: 'Zots can have many legs.', zh: 'Zots 可以有很多條腿。' }
+        ],
+        rh: ['two', 'many', 'legs']
+      },
+      {
+        title: '第 5 組 · 永遠的好朋友',
+        emoji: '🤝✨',
+        lines: [
+          { en: 'Abby and Zots are different.', zh: 'Abby 和 Zots 很不一樣。' },
+          { en: 'They are still best friends!', zh: '他們依然是最好的朋友！' }
+        ],
+        rh: ['different', 'still', 'friends']
+      }
+    ],
+    connections: [
+      {
+        icon: '🎨',
+        label: 'Writing and Art · 寫作與美術',
+        en: 'Draw a picture of one of your friends and write five words to describe him or her.',
+        zh: '畫一張你其中一位朋友的畫，並寫下五個字來形容他或她。'
+      },
+      {
+        icon: '🤝',
+        label: 'Social Studies · 社會探索',
+        en: 'What are some ways that you can be a good friend? Share your ideas with your class.',
+        zh: '有哪些方法可以讓你成為一位好朋友呢？和全班分享你的想法。'
+      }
+    ],
+    vocab: [
+      // 核心單字 (Words to Know)
+      { w: 'arms', p: 'n. /ɑːrmz/', zh: '手臂（複數）', e: '💪', core: true, ex: 'Abby has two arms.', exZh: 'Abby 有兩隻手臂。' },
+      { w: 'different', p: 'adj. /ˈdɪfrənt/', zh: '不同的', e: '🔀', core: true, ex: 'Abby and Zots are different.', exZh: 'Abby 和 Zots 很不一樣。' },
+      { w: 'eyes', p: 'n. /aɪz/', zh: '眼睛（複數）', e: '👀', core: true, ex: 'Zots can have many eyes.', exZh: 'Zots 可以有很多隻眼睛。' },
+      { w: 'friends', p: 'n. /frendz/', zh: '朋友（複數）', e: '🤝', core: true, ex: 'Abby and Zots are best friends.', exZh: 'Abby 和 Zots 是最好的朋友。' },
+      { w: 'legs', p: 'n. /leɡz/', zh: '腿（複數）', e: '🦵', core: true, ex: 'Abby has two legs.', exZh: 'Abby 有兩條腿。' },
+      { w: 'space', p: 'n. /speɪs/', zh: '太空、空間', e: '🌌', core: true, ex: 'Zots is from outer space.', exZh: 'Zots 來自外太空。' },
+      // 課文與 Connections 延伸單字
+      { w: 'outer space', p: 'n. /ˌaʊtər ˈspeɪs/', zh: '外太空', e: '🚀', ex: 'Zots is from outer space.', exZh: 'Zots 來自外太空。' },
+      { w: 'many', p: 'adj. /ˈmeni/', zh: '許多的', e: '🔢', ex: 'Zots can have many arms.', exZh: 'Zots 可以有很多隻手臂。' },
+      { w: 'two', p: 'num. /tuː/', zh: '二、兩個', e: '✌️', ex: 'Abby has two eyes.', exZh: 'Abby 有兩隻眼睛。' },
+      { w: 'best', p: 'adj. /best/', zh: '最好的', e: '🏆', ex: 'They are still best friends!', exZh: '他們依然是最好的朋友！' },
+      { w: 'still', p: 'adv. /stɪl/', zh: '依然、仍然', e: '💖', ex: 'They are still best friends!', exZh: '他們依然是最好的朋友！' },
+      { w: 'similar', p: 'adj. /ˈsɪmələr/', zh: '相似的', e: '👯', ex: 'How are Abby and Zots similar?', exZh: 'Abby 和 Zots 有什麼相似的地方？' },
+      { w: 'from', p: 'prep. /frʌm/', zh: '來自、從', e: '📍', ex: 'Zots is from outer space.', exZh: 'Zots 來自外太空。' },
+      { w: 'describe', p: 'v. /dɪˈskraɪb/', zh: '形容、描述', e: '📝', ex: 'Write five words to describe your friend.', exZh: '寫下五個字來形容你的朋友。' },
+      { w: 'picture', p: 'n. /ˈpɪktʃər/', zh: '圖畫、照片', e: '🖼️', ex: 'Draw a picture of your friend.', exZh: '畫一張你朋友的畫。' },
+      { w: 'share', p: 'v. /ʃer/', zh: '分享', e: '🤲', ex: 'Share your ideas with your class.', exZh: '和全班分享你的想法。' },
+      { w: 'idea', p: 'n. /aɪˈdiːə/', zh: '想法、點子', e: '💡', ex: 'That is a good idea!', exZh: '那是個好點子！' },
+      { w: 'class', p: 'n. /klæs/', zh: '班級、課堂', e: '🏫', ex: 'Share your ideas with your class.', exZh: '和全班分享你的想法。' },
+      // 主題擴充（外星人與身體部位）
+      { w: 'alien', p: 'n. /ˈeɪliən/', zh: '外星人', e: '👽', ex: 'Zots is a friendly alien.', exZh: 'Zots 是一位友善的外星人。' },
+      { w: 'planet', p: 'n. /ˈplænɪt/', zh: '行星、星球', e: '🪐', ex: 'He comes from another planet.', exZh: '他來自另一個星球。' },
+      { w: 'head', p: 'n. /hed/', zh: '頭', e: '🗣️', ex: 'Abby has one head.', exZh: 'Abby 有一顆頭。' },
+      { w: 'hands', p: 'n. /hændz/', zh: '手（複數）', e: '🙌', ex: 'Clap your hands!', exZh: '拍拍你的手！' },
+      { w: 'feet', p: 'n. /fiːt/', zh: '腳（foot 的複數）', e: '🦶', ex: 'Zots has many feet.', exZh: 'Zots 有很多隻腳。' },
+      { w: 'mouth', p: 'n. /maʊθ/', zh: '嘴巴', e: '👄', ex: 'Zots has a big mouth.', exZh: 'Zots 有一張大嘴巴。' }
+    ],
+    rhymes: [
+      { a: 'eyes', b: 'skies', snd: '/aɪz/' },
+      { a: 'arms', b: 'farms', snd: '/ɑːrmz/' },
+      { a: 'legs', b: 'eggs', snd: '/eɡz/' },
+      { a: 'space', b: 'face', snd: '/eɪs/' },
+      { a: 'best', b: 'rest', snd: '/est/' },
+      { a: 'still', b: 'hill', snd: '/ɪl/' }
+    ],
+    matchMode: {
+      title: '👽 外星好朋友配對樂',
+      sub: '先點左邊英文單字、再點右邊對應的中文意思配成一對！點英文就會發音喔！',
+      lHdr: '⬅️ 英文單字',
+      rHdr: '➡️ 中文意思'
+    },
+    matchPairs: [
+      { a: 'eyes', b: '👀 眼睛' },
+      { a: 'arms', b: '💪 手臂' },
+      { a: 'legs', b: '🦵 雙腿' },
+      { a: 'friends', b: '🤝 朋友' },
+      { a: 'space', b: '🌌 太空' },
+      { a: 'different', b: '🔀 不同的' },
+      { a: 'many', b: '🔢 許多的' },
+      { a: 'two', b: '✌️ 兩個' }
+    ]
   }
 ];
