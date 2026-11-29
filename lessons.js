@@ -393,5 +393,108 @@ window.LESSONS = [
       { a: 'bird', b: '🕊️ fly（飛翔）' },
       { a: 'bug', b: '🪲 crawl（爬行）' }
     ]
+  },
+  {
+    id: 'lesson-5',
+    date: '2026/11/29',
+    title: 'The Kids Built It',
+    subtitle: '小小建築師（Written by Racheal Rice）',
+    icon: '🏙️',
+    defaultCard: 'dream',
+    focusQuestion: {
+      en: 'What did the kids build?',
+      zh: '小朋友們建造了什麼呢？'
+    },
+    stanzas: [
+      {
+        title: '第 1 組 · 道路與交通',
+        emoji: '🛣️🚗🚌',
+        lines: [
+          { en: 'The kids built a road.', zh: '小朋友們建造了一條道路。' },
+          { en: 'The kids built a car.', zh: '小朋友們建造了一台汽車。' },
+          { en: 'The kids built a bus.', zh: '小朋友們建造了一台公車。' }
+        ],
+        rh: ['built', 'road', 'car', 'bus']
+      },
+      {
+        title: '第 2 組 · 房子與學校',
+        emoji: '🏠🏫',
+        lines: [
+          { en: 'The kids built a house.', zh: '小朋友們建造了一棟房子。' },
+          { en: 'The kids built a school.', zh: '小朋友們建造了一間學校。' }
+        ],
+        rh: ['built', 'house', 'school']
+      },
+      {
+        title: '第 3 組 · 公園與商店',
+        emoji: '🌳🏪',
+        lines: [
+          { en: 'The kids built a park.', zh: '小朋友們建造了一座公園。' },
+          { en: 'The kids built a store.', zh: '小朋友們建造了一間商店。' }
+        ],
+        rh: ['built', 'park', 'store']
+      },
+      {
+        title: '第 4 組 · 美麗的城市',
+        emoji: '🏙️✨',
+        lines: [
+          { en: 'Look at what the kids built!', zh: '快看看小朋友們建造了什麼！' },
+          { en: 'The kids built a city.', zh: '小朋友們建造了一座城市。' }
+        ],
+        rh: ['built', 'city']
+      }
+    ],
+    connections: [
+      {
+        icon: '🎨',
+        label: 'Writing and Art · 寫作與美術',
+        en: 'If the kids wanted to build a farm, what could they include? Draw a picture and write about it.',
+        zh: '如果小朋友們想建造一座農場，裡面可以有哪些東西？畫一張圖並寫下來。'
+      },
+      {
+        icon: '🏙️',
+        label: 'Social Studies · 社會探索',
+        en: 'What other things could you find in a city? Share your ideas with a partner.',
+        zh: '你在城市裡還能找到哪些其他東西？和夥伴分享你的想法。'
+      }
+    ],
+    vocab: [
+      { w: 'built', p: 'v. /bɪlt/', zh: '建造（build 的過去式）', e: '🔨', core: true, ex: 'The kids built a city.', exZh: '小朋友們建造了一座城市。' },
+      { w: 'city', p: 'n. /ˈsɪti/', zh: '城市', e: '🏙️', core: true, ex: 'The kids built a city.', exZh: '小朋友們建造了一座城市。' },
+      { w: 'house', p: 'n. /haʊs/', zh: '房子', e: '🏠', core: true, ex: 'The kids built a house.', exZh: '小朋友們建造了一棟房子。' },
+      { w: 'park', p: 'n. /pɑːrk/', zh: '公園', e: '🌳', core: true, ex: 'The kids built a park.', exZh: '小朋友們建造了一座公園。' },
+      { w: 'road', p: 'n. /roʊd/', zh: '道路、馬路', e: '🛣️', core: true, ex: 'The kids built a road.', exZh: '小朋友們建造了一條道路。' },
+      { w: 'store', p: 'n. /stɔːr/', zh: '商店', e: '🏪', core: true, ex: 'The kids built a store.', exZh: '小朋友們建造了一間商店。' },
+      { w: 'kids', p: 'n. /kɪdz/', zh: '小朋友們', e: '👧👦', ex: 'Look at what the kids built!', exZh: '快看看小朋友們建造了什麼！' },
+      { w: 'car', p: 'n. /kɑːr/', zh: '汽車', e: '🚗', ex: 'The kids built a car.', exZh: '小朋友們建造了一台汽車。' },
+      { w: 'bus', p: 'n. /bʌs/', zh: '公車', e: '🚌', ex: 'The kids built a bus.', exZh: '小朋友們建造了一台公車。' },
+      { w: 'school', p: 'n. /skuːl/', zh: '學校', e: '🏫', ex: 'The kids built a school.', exZh: '小朋友們建造了一間學校。' },
+      { w: 'farm', p: 'n. /fɑːrm/', zh: '農場', e: '🚜', ex: 'The kids wanted to build a farm.', exZh: '小朋友們想建造一座農場。' },
+      { w: 'build', p: 'v. /bɪld/', zh: '建造（原形）', e: '🧱', ex: 'What did the kids build?', exZh: '小朋友們建造了什麼？' }
+    ],
+    rhymes: [
+      { a: 'road', b: 'toad', snd: '/oʊd/' },
+      { a: 'car', b: 'star', snd: '/ɑːr/' },
+      { a: 'house', b: 'mouse', snd: '/aʊs/' },
+      { a: 'school', b: 'cool', snd: '/uːl/' },
+      { a: 'park', b: 'dark', snd: '/ɑːrk/' },
+      { a: 'store', b: 'door', snd: '/ɔːr/' }
+    ],
+    matchMode: {
+      title: '🏙️ 城市建築配對樂',
+      sub: '先點左邊英文單字、再點右邊對應的城市設施配成一對！點英文就會發音喔！',
+      lHdr: '⬅️ 英文單字',
+      rHdr: '➡️ 城市設施'
+    },
+    matchPairs: [
+      { a: 'road', b: '🛣️ 道路、馬路' },
+      { a: 'car', b: '🚗 汽車' },
+      { a: 'bus', b: '🚌 公車' },
+      { a: 'house', b: '🏠 房子' },
+      { a: 'school', b: '🏫 學校' },
+      { a: 'park', b: '🌳 公園' },
+      { a: 'store', b: '🏪 商店' },
+      { a: 'city', b: '🏙️ 城市' }
+    ]
   }
 ];
