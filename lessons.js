@@ -1284,5 +1284,132 @@ window.LESSONS = [
       { a: 'many', b: '🔢 許多的' },
       { a: 'two', b: '✌️ 兩個' }
     ]
+  },
+  {
+    id: 'lesson-14',
+    date: '2026/11/29',
+    title: 'Animal Costumes',
+    subtitle: '動物變裝秀',
+    icon: '🐾',
+    defaultCard: 'animal',
+    focusQuestion: {
+      en: 'What are some costumes animals can wear?',
+      zh: '動物可以穿戴哪些變裝服呢？'
+    },
+    stanzas: [
+      {
+        title: '第 1 組 · 大家一起來變裝',
+        emoji: '🎭🪽',
+        lines: [
+          { en: 'People wear costumes.', zh: '人們穿變裝服。' },
+          { en: 'Animals can wear costumes too.', zh: '動物也可以穿變裝服喔。' },
+          { en: 'A dog can wear wings.', zh: '狗狗可以戴翅膀。' }
+        ],
+        rh: ['wear', 'costumes', 'wings']
+      },
+      {
+        title: '第 2 組 · 鬃毛與皇冠',
+        emoji: '🦁👑',
+        lines: [
+          { en: 'A dog can wear a mane.', zh: '狗狗可以戴獅子鬃毛。' },
+          { en: 'A goat can wear a crown.', zh: '山羊可以戴皇冠。' }
+        ],
+        rh: ['mane', 'goat', 'crown']
+      },
+      {
+        title: '第 3 組 · 領巾與面具',
+        emoji: '🐱🎭',
+        lines: [
+          { en: 'A cat can wear a bandanna.', zh: '貓咪可以戴方巾（領巾）。' },
+          { en: 'A dog can wear a mask.', zh: '狗狗可以戴面具。' }
+        ],
+        rh: ['cat', 'bandanna', 'mask']
+      },
+      {
+        title: '第 4 組 · 魚鰭與帽子',
+        emoji: '🦈🎩',
+        lines: [
+          { en: 'A dog can wear fins.', zh: '狗狗可以戴魚鰭。' },
+          { en: 'A rabbit can wear a hat.', zh: '兔子可以戴帽子。' }
+        ],
+        rh: ['fins', 'rabbit', 'hat']
+      },
+      {
+        title: '第 5 組 · 豬鼻子與猜猜看',
+        emoji: '🐽🐶',
+        lines: [
+          { en: 'A dog can wear a snout.', zh: '狗狗可以戴（豬的）長鼻子。' },
+          { en: 'What is this dog wearing?', zh: '這隻狗狗正穿著什麼呢？' }
+        ],
+        rh: ['snout', 'wearing']
+      }
+    ],
+    connections: [
+      {
+        icon: '🎨',
+        label: 'Writing and Art · 寫作與美術',
+        en: 'Imagine you are dressing up an animal in a costume. Draw a picture of the animal in its costume and write about it.',
+        zh: '想像你正在幫一隻動物穿上變裝服。畫一張這隻動物穿著變裝服的圖並寫下來。'
+      },
+      {
+        icon: '🤝',
+        label: 'Social Studies · 社會探索',
+        en: 'When do people like to dress animals in costumes? Share your ideas with a partner.',
+        zh: '人們通常在什麼時候喜歡幫動物穿變裝服？和夥伴分享你的想法。'
+      }
+    ],
+    vocab: [
+      // 核心單字 (Words to Know)
+      { w: 'bandanna', p: 'n. /bænˈdænə/', zh: '方巾、領巾', e: '🧣', core: true, ex: 'A cat can wear a bandanna.', exZh: '貓咪可以戴領巾。' },
+      { w: 'costumes', p: 'n. /ˈkɑːstuːmz/', zh: '變裝服（複數）', e: '🎭', core: true, ex: 'Animals can wear costumes too.', exZh: '動物也可以穿變裝服喔。' },
+      { w: 'fins', p: 'n. /fɪnz/', zh: '魚鰭（複數）', e: '🦈', core: true, ex: 'A dog can wear fins.', exZh: '狗狗可以戴魚鰭。' },
+      { w: 'mane', p: 'n. /meɪn/', zh: '鬃毛', e: '🦁', core: true, ex: 'A dog can wear a mane.', exZh: '狗狗可以戴獅子鬃毛。' },
+      { w: 'snout', p: 'n. /snaʊt/', zh: '（動物的）長鼻子、口鼻部', e: '🐽', core: true, ex: 'A dog can wear a snout.', exZh: '狗狗可以戴長鼻子。' },
+      { w: 'wear', p: 'v. /wer/', zh: '穿、戴', e: '👕', core: true, ex: 'People wear costumes.', exZh: '人們穿變裝服。' },
+      // 課文與 Connections 延伸單字
+      { w: 'wings', p: 'n. /wɪŋz/', zh: '翅膀（複數）', e: '🪽', ex: 'A dog can wear wings.', exZh: '狗狗可以戴翅膀。' },
+      { w: 'crown', p: 'n. /kraʊn/', zh: '皇冠', e: '👑', ex: 'A goat can wear a crown.', exZh: '山羊可以戴皇冠。' },
+      { w: 'mask', p: 'n. /mæsk/', zh: '面具、口罩', e: '😷', ex: 'A dog can wear a mask.', exZh: '狗狗可以戴面具。' },
+      { w: 'hat', p: 'n. /hæt/', zh: '帽子', e: '🎩', ex: 'A rabbit can wear a hat.', exZh: '兔子可以戴帽子。' },
+      { w: 'goat', p: 'n. /ɡoʊt/', zh: '山羊', e: '🐐', ex: 'A goat can wear a crown.', exZh: '山羊可以戴皇冠。' },
+      { w: 'rabbit', p: 'n. /ˈræbɪt/', zh: '兔子', e: '🐇', ex: 'A rabbit can wear a hat.', exZh: '兔子可以戴帽子。' },
+      { w: 'dog', p: 'n. /dɔːɡ/', zh: '狗', e: '🐶', ex: 'What is this dog wearing?', exZh: '這隻狗狗正穿著什麼呢？' },
+      { w: 'cat', p: 'n. /kæt/', zh: '貓', e: '🐱', ex: 'A cat can wear a bandanna.', exZh: '貓咪可以戴領巾。' },
+      { w: 'people', p: 'n. /ˈpiːpl/', zh: '人們', e: '👨‍👩‍👧‍👦', ex: 'People wear costumes.', exZh: '人們穿變裝服。' },
+      { w: 'imagine', p: 'v. /ɪˈmædʒɪn/', zh: '想像', e: '💭', ex: 'Imagine you are dressing up an animal.', exZh: '想像你正在幫動物打扮。' },
+      { w: 'dress up', p: 'v. /dres ʌp/', zh: '裝扮、盛裝打扮', e: '✨', ex: 'People like to dress up their pets.', exZh: '人們喜歡幫他們的寵物裝扮。' },
+      { w: 'partner', p: 'n. /ˈpɑːrtnər/', zh: '夥伴', e: '🤝', ex: 'Share your ideas with a partner.', exZh: '和夥伴分享你的想法。' },
+      // 主題擴充（變裝與配件）
+      { w: 'cape', p: 'n. /keɪp/', zh: '披風、斗篷', e: '🦸', ex: 'The dog wears a red cape.', exZh: '這隻狗穿著紅色披風。' },
+      { w: 'glasses', p: 'n. /ˈɡlæsɪz/', zh: '眼鏡', e: '🕶️', ex: 'The cat looks cool in glasses.', exZh: '這隻貓戴眼鏡看起來很酷。' },
+      { w: 'bow tie', p: 'n. /ˌboʊ ˈtaɪ/', zh: '領結、蝴蝶結', e: '🎀', ex: 'The rabbit has a cute bow tie.', exZh: '這隻兔子有一個可愛的領結。' },
+      { w: 'gloves', p: 'n. /ɡlʌvz/', zh: '手套（複數）', e: '🥊', ex: 'The bird wears boxing gloves.', exZh: '這隻鳥戴著拳擊手套。' },
+      { w: 'tail', p: 'n. /teɪl/', zh: '尾巴', e: '🐕', ex: 'The dog wags its tail.', exZh: '狗狗搖著牠的尾巴。' },
+      { w: 'party', p: 'n. /ˈpɑːrti/', zh: '派對', e: '🎉', ex: 'Animals go to a costume party.', exZh: '動物們去參加變裝派對。' }
+    ],
+    rhymes: [
+      { a: 'wear', b: 'bear', snd: '/er/' },
+      { a: 'mane', b: 'rain', snd: '/eɪn/' },
+      { a: 'crown', b: 'clown', snd: '/aʊn/' },
+      { a: 'hat', b: 'cat', snd: '/æt/' },
+      { a: 'snout', b: 'out', snd: '/aʊt/' },
+      { a: 'fins', b: 'wins', snd: '/ɪnz/' }
+    ],
+    matchMode: {
+      title: '🐾 動物變裝配件配對樂',
+      sub: '先點左邊英文配件、再點右邊對應的中文意思配成一對！點英文就會發音喔！',
+      lHdr: '⬅️ 變裝配件',
+      rHdr: '➡️ 中文意思'
+    },
+    matchPairs: [
+      { a: 'wings', b: '🪽 翅膀' },
+      { a: 'mane', b: '🦁 鬃毛' },
+      { a: 'crown', b: '👑 皇冠' },
+      { a: 'bandanna', b: '🧣 領巾' },
+      { a: 'mask', b: '🎭 面具' },
+      { a: 'fins', b: '🦈 魚鰭' },
+      { a: 'hat', b: '🎩 帽子' },
+      { a: 'snout', b: '🐽 長鼻子' }
+    ]
   }
 ];
