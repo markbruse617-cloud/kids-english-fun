@@ -876,5 +876,201 @@ window.LESSONS = [
       { a: 'sleds', b: '🛷 雪橇' },
       { a: 'winter', b: '❄️ 冬天' }
     ]
+  },
+  {
+    id: 'lesson-10',
+    date: '2026/11/29',
+    title: 'My Pet Dinosaur',
+    subtitle: '我的寵物恐龍（Written by Anthony Curran）',
+    icon: '🦕',
+    defaultCard: 'animal',
+    focusQuestion: {
+      en: 'What can the pet dinosaur do?',
+      zh: '這隻寵物恐龍會做什麼呢？'
+    },
+    stanzas: [
+      {
+        title: '第 1 組 · 撿球與坐下',
+        emoji: '🎾🪑',
+        lines: [
+          { en: 'My pet dinosaur can fetch.', zh: '我的寵物恐龍會撿東西回來。' },
+          { en: 'My pet dinosaur can sit.', zh: '我的寵物恐龍會坐下。' }
+        ],
+        rh: ['pet', 'dinosaur', 'fetch', 'sit']
+      },
+      {
+        title: '第 2 組 · 握手與乞討',
+        emoji: '🤝🦴',
+        lines: [
+          { en: 'My pet dinosaur can shake hands.', zh: '我的寵物恐龍會握手。' },
+          { en: 'My pet dinosaur can beg.', zh: '我的寵物恐龍會乞討（討零食）。' }
+        ],
+        rh: ['shake hands', 'beg']
+      },
+      {
+        title: '第 3 組 · 趴下與吼叫',
+        emoji: '🛌🦖',
+        lines: [
+          { en: 'My pet dinosaur can lie down.', zh: '我的寵物恐龍會趴下。' },
+          { en: 'My pet dinosaur can roar.', zh: '我的寵物恐龍會吼叫。' }
+        ],
+        rh: ['lie down', 'roar']
+      },
+      {
+        title: '第 4 組 · 舔舔與躲貓貓',
+        emoji: '👅🌳',
+        lines: [
+          { en: 'My pet dinosaur can lick.', zh: '我的寵物恐龍會舔人。' },
+          { en: 'My pet dinosaur cannot hide.', zh: '我的寵物恐龍沒辦法躲起來。' }
+        ],
+        rh: ['lick', 'cannot', 'hide']
+      }
+    ],
+    connections: [
+      {
+        icon: '🎨',
+        label: 'Writing and Art · 寫作與美術',
+        en: 'If you could have a pet dinosaur, what trick would you teach it to do? Draw a picture and write about it.',
+        zh: '如果你可以養一隻寵物恐龍，你想教牠什麼才藝？畫一張圖並寫下來。'
+      },
+      {
+        icon: '🔬',
+        label: 'Science · 科學探索',
+        en: 'How is the pet dinosaur the same as a pet dog? How is it different? Share your ideas with a partner.',
+        zh: '寵物恐龍和寵物狗有什麼相同的地方？又有什麼不同呢？和夥伴分享你的想法。'
+      }
+    ],
+    vocab: [
+      { w: 'beg', p: 'v. /beɡ/', zh: '乞討、懇求', e: '🦴', core: true, ex: 'My pet dinosaur can beg.', exZh: '我的寵物恐龍會討零食。' },
+      { w: 'dinosaur', p: 'n. /ˈdaɪnəsɔːr/', zh: '恐龍', e: '🦕', core: true, ex: 'My pet dinosaur can roar.', exZh: '我的寵物恐龍會吼叫。' },
+      { w: 'fetch', p: 'v. /fetʃ/', zh: '去拿來、撿回', e: '🎾', core: true, ex: 'My pet dinosaur can fetch.', exZh: '我的寵物恐龍會撿東西回來。' },
+      { w: 'pet', p: 'n. /pet/', zh: '寵物', e: '🐾', core: true, ex: 'What can the pet dinosaur do?', exZh: '這隻寵物恐龍會做什麼呢？' },
+      { w: 'roar', p: 'v. /rɔːr/', zh: '吼叫、咆哮', e: '🦖', core: true, ex: 'My pet dinosaur can roar.', exZh: '我的寵物恐龍會吼叫。' },
+      { w: 'shake hands', p: 'v. /ʃeɪk hændz/', zh: '握手', e: '🤝', core: true, ex: 'My pet dinosaur can shake hands.', exZh: '我的寵物恐龍會握手。' },
+      { w: 'sit', p: 'v. /sɪt/', zh: '坐下', e: '🪑', ex: 'My pet dinosaur can sit.', exZh: '我的寵物恐龍會坐下。' },
+      { w: 'lie down', p: 'v. /laɪ daʊn/', zh: '躺下、趴下', e: '🛌', ex: 'My pet dinosaur can lie down.', exZh: '我的寵物恐龍會趴下。' },
+      { w: 'lick', p: 'v. /lɪk/', zh: '舔', e: '👅', ex: 'My pet dinosaur can lick.', exZh: '我的寵物恐龍會舔人。' },
+      { w: 'hide', p: 'v. /haɪd/', zh: '躲藏', e: '🫣', ex: 'My pet dinosaur cannot hide.', exZh: '我的寵物恐龍沒辦法躲起來。' },
+      { w: 'cannot', p: 'aux. /ˈkænɑːt/', zh: '不能、沒辦法', e: '🚫', ex: 'My pet dinosaur cannot hide.', exZh: '我的寵物恐龍沒辦法躲起來。' },
+      { w: 'trick', p: 'n. /trɪk/', zh: '把戲、才藝', e: '🎪', ex: 'What trick would you teach it to do?', exZh: '你想教牠什麼才藝？' }
+    ],
+    rhymes: [
+      { a: 'pet', b: 'vet', snd: '/et/' },
+      { a: 'sit', b: 'hit', snd: '/ɪt/' },
+      { a: 'beg', b: 'leg', snd: '/eɡ/' },
+      { a: 'roar', b: 'door', snd: '/ɔːr/' },
+      { a: 'lick', b: 'kick', snd: '/ɪk/' },
+      { a: 'hide', b: 'ride', snd: '/aɪd/' }
+    ],
+    matchMode: {
+      title: '🦕 恐龍才藝配對樂',
+      sub: '先點左邊英文動作、再點右邊對應的中文意思配成一對！點英文就會發音喔！',
+      lHdr: '⬅️ 英文動作',
+      rHdr: '➡️ 恐龍才藝'
+    },
+    matchPairs: [
+      { a: 'fetch', b: '🎾 撿東西回來' },
+      { a: 'sit', b: '🪑 坐下' },
+      { a: 'shake hands', b: '🤝 握手' },
+      { a: 'beg', b: '🦴 乞討（討零食）' },
+      { a: 'lie down', b: '🛌 趴下' },
+      { a: 'roar', b: '🦖 吼叫' },
+      { a: 'lick', b: '👅 舔人' },
+      { a: 'hide', b: '🫣 躲藏' }
+    ]
+  },
+  {
+    id: 'lesson-11',
+    date: '2026/11/29',
+    title: 'Wind Blows',
+    subtitle: '風兒吹',
+    icon: '💨',
+    defaultCard: 'season',
+    focusQuestion: {
+      en: 'How does the wind blow things?',
+      zh: '風是怎麼吹動東西的呢？'
+    },
+    stanzas: [
+      {
+        title: '第 1 組 · 樹木與沙子',
+        emoji: '🌳🏖️',
+        lines: [
+          { en: 'Wind blows on the trees.', zh: '風吹在樹上。' },
+          { en: 'Wind blows up the sand.', zh: '風吹起沙子。' }
+        ],
+        rh: ['Wind', 'blows', 'trees', 'sand']
+      },
+      {
+        title: '第 2 組 · 水面與白雪',
+        emoji: '🌊❄️',
+        lines: [
+          { en: 'Wind blows over the water.', zh: '風吹過水面。' },
+          { en: 'Wind blows across the snow.', zh: '風吹過雪地。' }
+        ],
+        rh: ['over', 'water', 'across', 'snow']
+      },
+      {
+        title: '第 3 組 · 小鳥、頭髮與我',
+        emoji: '🐦🌬️',
+        lines: [
+          { en: 'Wind blows against the birds.', zh: '風迎面吹向小鳥。' },
+          { en: 'Wind blows through the hair.', zh: '風吹過頭髮。' },
+          { en: 'Wind blows into me!', zh: '風吹進我懷裡（迎面吹向我）！' }
+        ],
+        rh: ['against', 'birds', 'through', 'hair']
+      }
+    ],
+    connections: [
+      {
+        icon: '🎨',
+        label: 'Writing and Art · 寫作與美術',
+        en: 'How does the wind make you feel? Draw a picture and write about it.',
+        zh: '風讓你覺得怎麼樣？畫一張圖並寫下來。'
+      },
+      {
+        icon: '🔬',
+        label: 'Science · 科學探索',
+        en: 'Sort the things the wind blows into groups. Share your groups with a partner.',
+        zh: '把風會吹動的東西分類，並和夥伴分享你的分組方式。'
+      }
+    ],
+    vocab: [
+      { w: 'across', p: 'prep. /əˈkrɔːs/', zh: '橫過、穿過', e: '➡️', core: true, ex: 'Wind blows across the snow.', exZh: '風吹過雪地。' },
+      { w: 'against', p: 'prep. /əˈɡenst/', zh: '迎著、靠著', e: '🛡️', core: true, ex: 'Wind blows against the birds.', exZh: '風迎面吹向小鳥。' },
+      { w: 'blows', p: 'v. /bloʊz/', zh: '吹（blow 的第三人稱單數）', e: '🌬️', core: true, ex: 'Wind blows on the trees.', exZh: '風吹在樹上。' },
+      { w: 'leaves', p: 'n. /liːvz/', zh: '葉子（複數）', e: '🍃', core: true, ex: 'Wind blows the leaves.', exZh: '風吹動葉子。' },
+      { w: 'sand', p: 'n. /sænd/', zh: '沙子', e: '🏖️', core: true, ex: 'Wind blows up the sand.', exZh: '風吹起沙子。' },
+      { w: 'wind', p: 'n. /wɪnd/', zh: '風', e: '💨', core: true, ex: 'How does the wind blow things?', exZh: '風是怎麼吹動東西的呢？' },
+      { w: 'trees', p: 'n. /triːz/', zh: '樹木（複數）', e: '🌳', ex: 'Wind blows on the trees.', exZh: '風吹在樹上。' },
+      { w: 'water', p: 'n. /ˈwɔːtər/', zh: '水', e: '🌊', ex: 'Wind blows over the water.', exZh: '風吹過水面。' },
+      { w: 'snow', p: 'n. /snoʊ/', zh: '雪', e: '❄️', ex: 'Wind blows across the snow.', exZh: '風吹過雪地。' },
+      { w: 'birds', p: 'n. /bɜːrdz/', zh: '小鳥（複數）', e: '🐦', ex: 'Wind blows against the birds.', exZh: '風迎面吹向小鳥。' },
+      { w: 'hair', p: 'n. /her/', zh: '頭髮', e: '💇', ex: 'Wind blows through the hair.', exZh: '風吹過頭髮。' },
+      { w: 'through', p: 'prep. /θruː/', zh: '穿過、透過', e: '🚇', ex: 'Wind blows through the hair.', exZh: '風吹過頭髮。' }
+    ],
+    rhymes: [
+      { a: 'sand', b: 'hand', snd: '/ænd/' },
+      { a: 'trees', b: 'bees', snd: '/iːz/' },
+      { a: 'snow', b: 'go', snd: '/oʊ/' },
+      { a: 'hair', b: 'bear', snd: '/er/' },
+      { a: 'blows', b: 'nose', snd: '/oʊz/' },
+      { a: 'me', b: 'see', snd: '/iː/' }
+    ],
+    matchMode: {
+      title: '💨 風兒吹配對樂',
+      sub: '先點左邊英文單字、再點右邊對應的中文意思配成一對！點英文就會發音喔！',
+      lHdr: '⬅️ 英文單字',
+      rHdr: '➡️ 中文意思'
+    },
+    matchPairs: [
+      { a: 'wind', b: '💨 風' },
+      { a: 'trees', b: '🌳 樹木' },
+      { a: 'sand', b: '🏖️ 沙子' },
+      { a: 'water', b: '🌊 水' },
+      { a: 'snow', b: '❄️ 雪' },
+      { a: 'birds', b: '🐦 小鳥' },
+      { a: 'hair', b: '💇 頭髮' },
+      { a: 'leaves', b: '🍃 葉子' }
+    ]
   }
 ];
