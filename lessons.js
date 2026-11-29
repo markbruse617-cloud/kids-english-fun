@@ -789,5 +789,92 @@ window.LESSONS = [
       { a: 'cookies', b: '🍪 餅乾' },
       { a: 'mouse', b: '🐭 小老鼠' }
     ]
+  },
+  {
+    id: 'lesson-9',
+    date: '2026/11/29',
+    title: 'Winter Fun',
+    subtitle: '冬天的樂趣（Written by Katalina Page）',
+    icon: '⛄',
+    defaultCard: 'season',
+    focusQuestion: {
+      en: 'What do people wear and use for winter fun?',
+      zh: '人們在冬天玩樂時會穿戴和使用什麼呢？'
+    },
+    stanzas: [
+      {
+        title: '第 1 組 · 帽子與靴子',
+        emoji: '🧶🥾',
+        lines: [
+          { en: 'These are winter hats.', zh: '這些是冬天的帽子。' },
+          { en: 'These are winter boots.', zh: '這些是冬天的靴子。' }
+        ],
+        rh: ['winter', 'hats', 'boots']
+      },
+      {
+        title: '第 2 組 · 圍巾與手套',
+        emoji: '🧣🧤',
+        lines: [
+          { en: 'These are winter scarves.', zh: '這些是冬天的圍巾。' },
+          { en: 'These are winter mittens.', zh: '這些是冬天的連指手套。' }
+        ],
+        rh: ['winter', 'scarves', 'mittens']
+      },
+      {
+        title: '第 3 組 · 雪褲與外套',
+        emoji: '👖🧥',
+        lines: [
+          { en: 'These are winter pants.', zh: '這些是冬天的長褲。' },
+          { en: 'These are winter coats.', zh: '這些是冬天的外套。' }
+        ],
+        rh: ['winter', 'pants', 'coats']
+      },
+      {
+        title: '第 4 組 · 雪橇與冬日樂趣',
+        emoji: '🛷⛄',
+        lines: [
+          { en: 'These are winter sleds.', zh: '這些是冬天的雪橇。' },
+          { en: 'This is winter fun!', zh: '這就是冬天的樂趣！' }
+        ],
+        rh: ['winter', 'sleds', 'fun']
+      }
+    ],
+    vocab: [
+      { w: 'winter', p: 'n. /ˈwɪntər/', zh: '冬天', e: '❄️', core: true, ex: 'This is winter fun!', exZh: '這就是冬天的樂趣！' },
+      { w: 'hats', p: 'n. /hæts/', zh: '帽子（複數）', e: '🧶', core: true, ex: 'These are winter hats.', exZh: '這些是冬天的帽子。' },
+      { w: 'boots', p: 'n. /buːts/', zh: '靴子（複數）', e: '🥾', core: true, ex: 'These are winter boots.', exZh: '這些是冬天的靴子。' },
+      { w: 'scarves', p: 'n. /skɑːrvz/', zh: '圍巾（複數）', e: '🧣', core: true, ex: 'These are winter scarves.', exZh: '這些是冬天的圍巾。' },
+      { w: 'mittens', p: 'n. /ˈmɪtnz/', zh: '連指手套（複數）', e: '🧤', core: true, ex: 'These are winter mittens.', exZh: '這些是冬天的連指手套。' },
+      { w: 'pants', p: 'n. /pænts/', zh: '長褲', e: '👖', core: true, ex: 'These are winter pants.', exZh: '這些是冬天的長褲。' },
+      { w: 'coats', p: 'n. /koʊts/', zh: '外套、大衣（複數）', e: '🧥', core: true, ex: 'These are winter coats.', exZh: '這些是冬天的外套。' },
+      { w: 'sleds', p: 'n. /sledz/', zh: '雪橇（複數）', e: '🛷', core: true, ex: 'These are winter sleds.', exZh: '這些是冬天的雪橇。' },
+      { w: 'fun', p: 'n. /fʌn/', zh: '樂趣、好玩的事', e: '⛄', core: true, ex: 'This is winter fun!', exZh: '這就是冬天的樂趣！' },
+      { w: 'these', p: 'pron. /ðiːz/', zh: '這些', e: '👉', ex: 'These are winter hats.', exZh: '這些是冬天的帽子。' },
+      { w: 'this', p: 'pron. /ðɪs/', zh: '這個', e: '👆', ex: 'This is winter fun!', exZh: '這就是冬天的樂趣！' }
+    ],
+    rhymes: [
+      { a: 'hats', b: 'cats', snd: '/æts/' },
+      { a: 'boots', b: 'suits', snd: '/uːts/' },
+      { a: 'coats', b: 'boats', snd: '/oʊts/' },
+      { a: 'sleds', b: 'beds', snd: '/edz/' },
+      { a: 'fun', b: 'sun', snd: '/ʌn/' },
+      { a: 'pants', b: 'ants', snd: '/ænts/' }
+    ],
+    matchMode: {
+      title: '⛄ 冬天保暖裝備配對樂',
+      sub: '先點左邊英文單字、再點右邊對應的冬天用品配成一對！點英文就會發音喔！',
+      lHdr: '⬅️ 英文單字',
+      rHdr: '➡️ 冬天用品'
+    },
+    matchPairs: [
+      { a: 'hats', b: '🧶 帽子' },
+      { a: 'boots', b: '🥾 靴子' },
+      { a: 'scarves', b: '🧣 圍巾' },
+      { a: 'mittens', b: '🧤 連指手套' },
+      { a: 'pants', b: '👖 長褲' },
+      { a: 'coats', b: '🧥 外套' },
+      { a: 'sleds', b: '🛷 雪橇' },
+      { a: 'winter', b: '❄️ 冬天' }
+    ]
   }
 ];
