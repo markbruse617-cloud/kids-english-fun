@@ -1839,106 +1839,106 @@ window.LESSONS = [
     ]
   },
   {
-    id: 'lesson-18',
+    id: 'lesson-19',
     date: '2026/11/30',
-    title: 'Baby Animals',
-    subtitle: '動物寶寶們',
-    icon: '🐣',
-    defaultCard: 'animal',
+    title: 'Bedtime Counting',
+    subtitle: '睡前數羊',
+    icon: '🐑',
+    defaultCard: 'dream',
     focusQuestion: {
-      en: 'What are some names for baby animals?',
-      zh: '動物寶寶們有哪些專屬的名稱呢？'
+      en: 'How many sheep can you count before bedtime?',
+      zh: '睡前你可以數到幾隻綿羊呢？'
     },
     stanzas: [
       {
-        title: '第 1 組 · 小貓與小狗',
-        emoji: '🐱🐶',
+        title: '第 1 組 · 一隻與兩隻',
+        emoji: '1️⃣2️⃣',
         lines: [
-          { en: 'This is a kitten.', zh: '這是一隻小貓。' },
-          { en: 'This is a puppy.', zh: '這是一隻小狗。' }
+          { en: 'I count one sheep.', zh: '我數了一隻綿羊。' },
+          { en: 'I count two sheep.', zh: '我數了兩隻綿羊。' }
         ],
-        rh: ['kitten', 'puppy']
+        rh: ['count', 'one', 'two', 'sheep']
       },
       {
-        title: '第 2 組 · 小雞與小熊',
-        emoji: '🐣🐻',
+        title: '第 2 組 · 三隻與四隻',
+        emoji: '3️⃣4️⃣',
         lines: [
-          { en: 'This is a chick.', zh: '這是一隻小雞。' },
-          { en: 'This is a cub.', zh: '這是一隻小熊（或小獅子）。' }
+          { en: 'I count three sheep.', zh: '我數了三隻綿羊。' },
+          { en: 'I count four sheep.', zh: '我數了四隻綿羊。' }
         ],
-        rh: ['chick', 'cub']
+        rh: ['count', 'three', 'four', 'sheep']
       },
       {
-        title: '第 3 組 · 小牛與小山羊',
-        emoji: '🐮🐐',
+        title: '第 3 組 · 五隻與六隻',
+        emoji: '5️⃣6️⃣',
         lines: [
-          { en: 'This is a calf.', zh: '這是一隻小牛。' },
-          { en: 'This is a kid.', zh: '這是一隻小山羊。' }
+          { en: 'I count five sheep.', zh: '我數了五隻綿羊。' },
+          { en: 'I count six sheep.', zh: '我數了六隻綿羊。' }
         ],
-        rh: ['calf', 'kid']
+        rh: ['count', 'five', 'six', 'sheep']
       },
       {
-        title: '第 4 組 · 小綿羊與小馬',
-        emoji: '🐑🐴',
+        title: '第 4 組 · 七隻與好多隻',
+        emoji: '7️⃣🐑',
         lines: [
-          { en: 'This is a lamb.', zh: '這是一隻小綿羊。' },
-          { en: 'This is a foal.', zh: '這是一隻小馬。' }
+          { en: 'I count seven sheep.', zh: '我數了七隻綿羊。' },
+          { en: 'I count many sheep!', zh: '我數了好多隻綿羊！' }
         ],
-        rh: ['lamb', 'foal']
+        rh: ['count', 'seven', 'many', 'sheep']
       }
     ],
     vocab: [
       // 課文核心單字
-      { w: 'baby', p: 'n. /ˈbeɪbi/', zh: '寶寶、幼獸', e: '👶', core: true, ex: 'Baby animals are very cute.', exZh: '動物寶寶們都非常可愛。' },
-      { w: 'kitten', p: 'n. /ˈkɪtn/', zh: '小貓', e: '🐱', core: true, ex: 'This is a kitten.', exZh: '這是一隻小貓。' },
-      { w: 'puppy', p: 'n. /ˈpʌpi/', zh: '小狗', e: '🐶', core: true, ex: 'This is a puppy.', exZh: '這是一隻小狗。' },
-      { w: 'chick', p: 'n. /tʃɪk/', zh: '小雞、雛鳥', e: '🐣', core: true, ex: 'This is a chick.', exZh: '這是一隻小雞。' },
-      { w: 'cub', p: 'n. /kʌb/', zh: '幼獸（小熊、小獅、小虎）', e: '🐻', core: true, ex: 'This is a cub.', exZh: '這是一隻小熊。' },
-      { w: 'calf', p: 'n. /kæf/', zh: '小牛', e: '🐮', core: true, ex: 'This is a calf.', exZh: '這是一隻小牛。' },
-      { w: 'kid', p: 'n. /kɪd/', zh: '小山羊（也指小孩）', e: '🐐', core: true, ex: 'This is a kid.', exZh: '這是一隻小山羊。' },
-      { w: 'lamb', p: 'n. /læm/', zh: '小綿羊', e: '🐑', core: true, ex: 'This is a lamb.', exZh: '這是一隻小綿羊。' },
-      { w: 'foal', p: 'n. /foʊl/', zh: '小馬', e: '🐴', core: true, ex: 'This is a foal.', exZh: '這是一隻小馬。' },
-      // 對應的動物爸媽（成獸）
-      { w: 'cat', p: 'n. /kæt/', zh: '貓', e: '🐈', ex: 'A kitten grows into a cat.', exZh: '小貓長大後變成貓。' },
-      { w: 'dog', p: 'n. /dɔːɡ/', zh: '狗', e: '🐕', ex: 'A puppy grows into a dog.', exZh: '小狗長大後變成狗。' },
-      { w: 'chicken', p: 'n. /ˈtʃɪkɪn/', zh: '雞', e: '🐔', ex: 'A chick grows into a chicken.', exZh: '小雞長大後變成雞。' },
-      { w: 'bear', p: 'n. /ber/', zh: '熊', e: '🐻', ex: 'The bear cub likes honey.', exZh: '這隻小熊喜歡蜂蜜。' },
-      { w: 'cow', p: 'n. /kaʊ/', zh: '乳牛、母牛', e: '🐄', ex: 'The calf stays with the mother cow.', exZh: '小牛待在母牛身邊。' },
-      { w: 'goat', p: 'n. /ɡoʊt/', zh: '山羊', e: '🐐', ex: 'A baby goat is called a kid.', exZh: '山羊寶寶叫做 kid。' },
-      { w: 'sheep', p: 'n. /ʃiːp/', zh: '綿羊', e: '🐑', ex: 'The lamb has soft wool like a sheep.', exZh: '小綿羊像綿羊一樣有柔軟的毛。' },
-      { w: 'horse', p: 'n. /hɔːrs/', zh: '馬', e: '🐎', ex: 'A foal can run with the horse.', exZh: '小馬可以跟著馬一起奔跑。' },
-      // 主題擴充（更多動物寶寶與形容詞）
-      { w: 'duckling', p: 'n. /ˈdʌklɪŋ/', zh: '小鴨', e: '🦆', ex: 'The yellow duckling swims in the pond.', exZh: '黃色的小鴨在池塘裡游泳。' },
-      { w: 'piglet', p: 'n. /ˈpɪɡlət/', zh: '小豬', e: '🐷', ex: 'The pink piglet plays in the mud.', exZh: '粉紅色的小豬在泥巴裡玩。' },
-      { w: 'bunny', p: 'n. /ˈbʌni/', zh: '小兔子', e: '🐰', ex: 'The little bunny hops on the grass.', exZh: '小兔子在草地上跳來跳去。' },
-      { w: 'fawn', p: 'n. /fɔːn/', zh: '小鹿', e: '🦌', ex: 'The fawn has white spots.', exZh: '這隻小鹿身上有白色的斑點。' },
-      { w: 'joey', p: 'n. /ˈdʒoʊi/', zh: '小袋鼠', e: '🦘', ex: 'A joey lives in its mother’s pouch.', exZh: '小袋鼠住在媽媽的育兒袋裡。' },
-      { w: 'cute', p: 'adj. /kjuːt/', zh: '可愛的', e: '🥰', ex: 'The little puppy is so cute!', exZh: '這隻小狗好可愛！' },
-      { w: 'grow', p: 'v. /ɡroʊ/', zh: '長大、成長', e: '🌱', ex: 'Baby animals grow fast.', exZh: '動物寶寶長得很快。' }
+      { w: 'bedtime', p: 'n. /ˈbedtaɪm/', zh: '就寢時間、睡覺時間', e: '🛏️', core: true, ex: 'It is bedtime now.', exZh: '現在是睡覺時間了。' },
+      { w: 'count', p: 'v. /kaʊnt/', zh: '數數、計算', e: '🔢', core: true, ex: 'I count one sheep.', exZh: '我數了一隻綿羊。' },
+      { w: 'sheep', p: 'n. /ʃiːp/', zh: '綿羊（單複數同形）', e: '🐑', core: true, ex: 'I count many sheep!', exZh: '我數了好多隻綿羊！' },
+      { w: 'one', p: 'num. /wʌn/', zh: '一', e: '1️⃣', core: true, ex: 'I count one sheep.', exZh: '我數了一隻綿羊。' },
+      { w: 'two', p: 'num. /tuː/', zh: '二', e: '2️⃣', core: true, ex: 'I count two sheep.', exZh: '我數了兩隻綿羊。' },
+      { w: 'three', p: 'num. /θriː/', zh: '三', e: '3️⃣', core: true, ex: 'I count three sheep.', exZh: '我數了三隻綿羊。' },
+      { w: 'four', p: 'num. /fɔːr/', zh: '四', e: '4️⃣', core: true, ex: 'I count four sheep.', exZh: '我數了四隻綿羊。' },
+      { w: 'five', p: 'num. /faɪv/', zh: '五', e: '5️⃣', core: true, ex: 'I count five sheep.', exZh: '我數了五隻綿羊。' },
+      { w: 'six', p: 'num. /sɪks/', zh: '六', e: '6️⃣', core: true, ex: 'I count six sheep.', exZh: '我數了六隻綿羊。' },
+      { w: 'seven', p: 'num. /ˈsevn/', zh: '七', e: '7️⃣', core: true, ex: 'I count seven sheep.', exZh: '我數了七隻綿羊。' },
+      { w: 'many', p: 'adj. /ˈmeni/', zh: '許多的', e: '✨', core: true, ex: 'I count many sheep!', exZh: '我數了好多隻綿羊！' },
+      // 主題擴充（數字 8～10）
+      { w: 'eight', p: 'num. /eɪt/', zh: '八', e: '8️⃣', ex: 'I count eight stars.', exZh: '我數了八顆星星。' },
+      { w: 'nine', p: 'num. /naɪn/', zh: '九', e: '9️⃣', ex: 'It is nine o’clock.', exZh: '現在是九點鐘。' },
+      { w: 'ten', p: 'num. /ten/', zh: '十', e: '🔟', ex: 'Count from one to ten.', exZh: '從一數到十。' },
+      // 主題擴充（睡前與夜晚）
+      { w: 'bed', p: 'n. /bed/', zh: '床', e: '🛏️', ex: 'I lie in my warm bed.', exZh: '我躺在溫暖的床上。' },
+      { w: 'pillow', p: 'n. /ˈpɪloʊ/', zh: '枕頭', e: '☁️', ex: 'My pillow is very soft.', exZh: '我的枕頭非常柔軟。' },
+      { w: 'blanket', p: 'n. /ˈblæŋkɪt/', zh: '棉被、毛毯', e: '🧣', ex: 'Pull up your blanket.', exZh: '把棉被拉上來蓋好。' },
+      { w: 'pajamas', p: 'n. /pəˈdʒɑːməz/', zh: '睡衣', e: '👚', ex: 'Put on your pajamas.', exZh: '穿上你的睡衣。' },
+      { w: 'moon', p: 'n. /muːn/', zh: '月亮', e: '🌙', ex: 'The moon shines at night.', exZh: '月亮在夜晚發光。' },
+      { w: 'star', p: 'n. /stɑːr/', zh: '星星', e: '⭐', ex: 'Look at the bright star.', exZh: '看那顆明亮的星星。' },
+      { w: 'night', p: 'n. /naɪt/', zh: '夜晚', e: '🌃', ex: 'The night is quiet.', exZh: '夜晚很安靜。' },
+      { w: 'dream', p: 'n. /driːm/', zh: '夢、作夢', e: '💭', ex: 'Have a sweet dream!', exZh: '祝你有個甜美的夢！' },
+      { w: 'sleep', p: 'v. /sliːp/', zh: '睡覺', e: '😴', ex: 'Time to go to sleep.', exZh: '該去睡覺囉。' },
+      { w: 'goodnight', p: 'int. /ˌɡʊdˈnaɪt/', zh: '晚安', e: '🌜', ex: 'Goodnight, Mom and Dad!', exZh: '晚安，爸爸媽媽！' }
     ],
     rhymes: [
-      { a: 'kitten', b: 'mitten', snd: '/ɪtn/' },
-      { a: 'chick', b: 'quick', snd: '/ɪk/' },
-      { a: 'cub', b: 'tub', snd: '/ʌb/' },
-      { a: 'kid', b: 'hid', snd: '/ɪd/' },
-      { a: 'lamb', b: 'jam', snd: '/æm/' },
-      { a: 'foal', b: 'bowl', snd: '/oʊl/' }
+      { a: 'sheep', b: 'sleep', snd: '/iːp/' },
+      { a: 'one', b: 'sun', snd: '/ʌn/' },
+      { a: 'two', b: 'blue', snd: '/uː/' },
+      { a: 'three', b: 'tree', snd: '/iː/' },
+      { a: 'four', b: 'door', snd: '/ɔːr/' },
+      { a: 'night', b: 'light', snd: '/aɪt/' }
     ],
     matchMode: {
-      title: '🐣 動物寶寶配對樂',
-      sub: '先點左邊英文單字、再點右邊對應的動物寶寶配成一對！點英文就會發音喔！',
-      lHdr: '⬅️ 英文名稱',
-      rHdr: '➡️ 動物寶寶'
+      title: '🐑 睡前數羊配對樂',
+      sub: '先點左邊英文數字、再點右邊對應的中文意思配成一對！點英文就會發音喔！',
+      lHdr: '⬅️ 英文數字',
+      rHdr: '➡️ 中文意思'
     },
     matchPairs: [
-      { a: 'kitten', b: '🐱 小貓' },
-      { a: 'puppy', b: '🐶 小狗' },
-      { a: 'chick', b: '🐣 小雞' },
-      { a: 'cub', b: '🐻 小熊 / 小獅' },
-      { a: 'calf', b: '🐮 小牛' },
-      { a: 'kid', b: '🐐 小山羊' },
-      { a: 'lamb', b: '🐑 小綿羊' },
-      { a: 'foal', b: '🐴 小馬' }
+      { a: 'one', b: '1️⃣ 一' },
+      { a: 'two', b: '2️⃣ 二' },
+      { a: 'three', b: '3️⃣ 三' },
+      { a: 'four', b: '4️⃣ 四' },
+      { a: 'five', b: '5️⃣ 五' },
+      { a: 'six', b: '6️⃣ 六' },
+      { a: 'seven', b: '7️⃣ 七' },
+      { a: 'many', b: '🐑 許多的' }
     ]
   }
 ];
