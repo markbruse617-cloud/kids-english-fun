@@ -1528,5 +1528,211 @@ window.LESSONS = [
       { a: 'small', b: '🔹 小的' },
       { a: 'large', b: '🔷 大的' }
     ]
+  },
+  {
+    id: 'lesson-16',
+    date: '2026/11/30',
+    title: 'All Kinds of Faces',
+    subtitle: '各式各樣的表情',
+    icon: '😊',
+    defaultCard: 'dream',
+    focusQuestion: {
+      en: 'What kinds of feelings can a face show?',
+      zh: '臉部表情可以展現出哪些不同的感受呢？'
+    },
+    stanzas: [
+      {
+        title: '第 1 組 · 開心與難過',
+        emoji: '😊😢',
+        lines: [
+          { en: 'This face is happy.', zh: '這張臉很開心。' },
+          { en: 'This face is sad.', zh: '這張臉很難過。' }
+        ],
+        rh: ['face', 'happy', 'sad']
+      },
+      {
+        title: '第 2 組 · 抱歉與興奮',
+        emoji: '😔🤩',
+        lines: [
+          { en: 'This face is sorry.', zh: '這張臉很抱歉。' },
+          { en: 'This face is excited.', zh: '這張臉很興奮。' }
+        ],
+        rh: ['face', 'sorry', 'excited']
+      },
+      {
+        title: '第 3 組 · 害怕與害羞',
+        emoji: '😱😳',
+        lines: [
+          { en: 'This face is scared.', zh: '這張臉很害怕。' },
+          { en: 'This face is shy.', zh: '這張臉很害羞。' }
+        ],
+        rh: ['face', 'scared', 'shy']
+      },
+      {
+        title: '第 4 組 · 生氣與想睡',
+        emoji: '😠😴',
+        lines: [
+          { en: 'This face is mad.', zh: '這張臉很生氣。' },
+          { en: 'This face is sleepy.', zh: '這張臉很想睡覺。' }
+        ],
+        rh: ['face', 'mad', 'sleepy']
+      }
+    ],
+    vocab: [
+      // 課文核心單字
+      { w: 'face', p: 'n. /feɪs/', zh: '臉、表情', e: '🙂', core: true, ex: 'This face is happy.', exZh: '這張臉很開心。' },
+      { w: 'happy', p: 'adj. /ˈhæpi/', zh: '開心的、快樂的', e: '😊', core: true, ex: 'This face is happy.', exZh: '這張臉很開心。' },
+      { w: 'sad', p: 'adj. /sæd/', zh: '難過的、傷心的', e: '😢', core: true, ex: 'This face is sad.', exZh: '這張臉很難過。' },
+      { w: 'sorry', p: 'adj. /ˈsɑːri/', zh: '抱歉的、對不起', e: '😔', core: true, ex: 'This face is sorry.', exZh: '這張臉很抱歉。' },
+      { w: 'excited', p: 'adj. /ɪkˈsaɪtɪd/', zh: '興奮的、激動的', e: '🤩', core: true, ex: 'This face is excited.', exZh: '這張臉很興奮。' },
+      { w: 'scared', p: 'adj. /skerd/', zh: '害怕的', e: '😱', core: true, ex: 'This face is scared.', exZh: '這張臉很害怕。' },
+      { w: 'shy', p: 'adj. /ʃaɪ/', zh: '害羞的', e: '😳', core: true, ex: 'This face is shy.', exZh: '這張臉很害羞。' },
+      { w: 'mad', p: 'adj. /mæd/', zh: '生氣的、發火的', e: '😠', core: true, ex: 'This face is mad.', exZh: '這張臉很生氣。' },
+      { w: 'sleepy', p: 'adj. /ˈsliːpi/', zh: '想睡的、愛睏的', e: '😴', core: true, ex: 'This face is sleepy.', exZh: '這張臉很想睡覺。' },
+      // 主題擴充（情緒與表情）
+      { w: 'angry', p: 'adj. /ˈæŋɡri/', zh: '生氣的、憤怒的', e: '😡', ex: 'He looks very angry.', exZh: '他看起來很生氣。' },
+      { w: 'surprised', p: 'adj. /sərˈpraɪzd/', zh: '驚訝的', e: '😮', ex: 'She is surprised by the gift.', exZh: '她對這個禮物感到很驚訝。' },
+      { w: 'tired', p: 'adj. /ˈtaɪərd/', zh: '疲累的', e: '🥱', ex: 'I feel tired after running.', exZh: '跑完步我覺得好累。' },
+      { w: 'bored', p: 'adj. /bɔːrd/', zh: '無聊的', e: '😒', ex: 'The boy looks bored.', exZh: '這個男孩看起來很無聊。' },
+      { w: 'proud', p: 'adj. /praʊd/', zh: '驕傲的、自豪的', e: '😎', ex: 'I am proud of myself.', exZh: '我為自己感到驕傲。' },
+      { w: 'silly', p: 'adj. /ˈsɪli/', zh: '傻氣的、搞笑的', e: '😜', ex: 'Make a silly face!', exZh: '做一個鬼臉！' },
+      { w: 'worried', p: 'adj. /ˈwɜːrid/', zh: '擔心的', e: '😟', ex: 'Do not be worried.', exZh: '不要擔心。' },
+      { w: 'calm', p: 'adj. /kɑːm/', zh: '平靜的、冷靜的', e: '😌', ex: 'Take a deep breath and stay calm.', exZh: '深呼吸，保持冷靜。' },
+      { w: 'feeling', p: 'n. /ˈfiːlɪŋ/', zh: '感受、情緒', e: '💛', ex: 'Our faces show our feelings.', exZh: '我們的臉會展現出我們的情緒。' },
+      // 臉部動作與特徵
+      { w: 'smile', p: 'v. /smaɪl/', zh: '微笑', e: '😄', ex: 'Smile when you are happy!', exZh: '開心的時候就微笑吧！' },
+      { w: 'cry', p: 'v. /kraɪ/', zh: '哭泣', e: '😭', ex: 'The baby started to cry.', exZh: '小寶寶開始哭了。' },
+      { w: 'yawn', p: 'v. /jɔːn/', zh: '打哈欠', e: '🥱', ex: 'I yawn when I am sleepy.', exZh: '我想睡覺的時候會打哈欠。' },
+      { w: 'frown', p: 'v. /fraʊn/', zh: '皺眉頭', e: '🙁', ex: 'He frowns when he is mad.', exZh: '他生氣的時候會皺眉頭。' },
+      { w: 'blush', p: 'v. /blʌʃ/', zh: '臉紅', e: '😊', ex: 'She blushes when she is shy.', exZh: '她害羞的時候會臉紅。' },
+      { w: 'tear', p: 'n. /tɪr/', zh: '眼淚', e: '💧', ex: 'A tear fell down his cheek.', exZh: '一滴眼淚滑落他的臉頰。' }
+    ],
+    rhymes: [
+      { a: 'sad', b: 'mad', snd: '/æd/' },
+      { a: 'face', b: 'space', snd: '/eɪs/' },
+      { a: 'shy', b: 'cry', snd: '/aɪ/' },
+      { a: 'smile', b: 'while', snd: '/aɪl/' },
+      { a: 'frown', b: 'clown', snd: '/aʊn/' },
+      { a: 'tear', b: 'near', snd: '/ɪr/' }
+    ],
+    matchMode: {
+      title: '😊 情緒表情配對樂',
+      sub: '先點左邊英文單字、再點右邊對應的表情意思配成一對！點英文就會發音喔！',
+      lHdr: '⬅️ 英文情緒',
+      rHdr: '➡️ 表情意思'
+    },
+    matchPairs: [
+      { a: 'happy', b: '😊 開心的' },
+      { a: 'sad', b: '😢 難過的' },
+      { a: 'sorry', b: '😔 抱歉的' },
+      { a: 'excited', b: '🤩 興奮的' },
+      { a: 'scared', b: '😱 害怕的' },
+      { a: 'shy', b: '😳 害羞的' },
+      { a: 'mad', b: '😠 生氣的' },
+      { a: 'sleepy', b: '😴 想睡的' }
+    ]
+  },
+  {
+    id: 'lesson-17',
+    date: '2026/11/30',
+    title: 'Athletes',
+    subtitle: '運動員們',
+    icon: '🏅',
+    defaultCard: 'dream',
+    focusQuestion: {
+      en: 'What kinds of sports and actions do athletes do?',
+      zh: '運動員們會進行哪些運動與動作呢？'
+    },
+    stanzas: [
+      {
+        title: '第 1 組 · 跑步與踢球',
+        emoji: '🏃⚽',
+        lines: [
+          { en: 'Some athletes run.', zh: '有些運動員跑步。' },
+          { en: 'Some athletes kick.', zh: '有些運動員踢球。' }
+        ],
+        rh: ['athletes', 'run', 'kick']
+      },
+      {
+        title: '第 2 組 · 游泳與跳水',
+        emoji: '🏊🤿',
+        lines: [
+          { en: 'Some athletes swim.', zh: '有些運動員游泳。' },
+          { en: 'Some athletes dive.', zh: '有些運動員跳水。' }
+        ],
+        rh: ['athletes', 'swim', 'dive']
+      },
+      {
+        title: '第 3 組 · 投擲與騎車',
+        emoji: '⚾🚴',
+        lines: [
+          { en: 'Some athletes throw.', zh: '有些運動員投擲。' },
+          { en: 'Some athletes ride.', zh: '有些運動員騎車（騎馬）。' }
+        ],
+        rh: ['athletes', 'throw', 'ride']
+      },
+      {
+        title: '第 4 組 · 划船與獲勝',
+        emoji: '🚣🏆',
+        lines: [
+          { en: 'Some athletes row.', zh: '有些運動員划船。' },
+          { en: 'Some athletes win!', zh: '有些運動員贏得勝利！' }
+        ],
+        rh: ['athletes', 'row', 'win']
+      }
+    ],
+    vocab: [
+      // 課文核心單字
+      { w: 'athletes', p: 'n. /ˈæθliːts/', zh: '運動員（複數）', e: '🏅', core: true, ex: 'Some athletes run.', exZh: '有些運動員跑步。' },
+      { w: 'run', p: 'v. /rʌn/', zh: '跑步', e: '🏃', core: true, ex: 'Some athletes run.', exZh: '有些運動員跑步。' },
+      { w: 'kick', p: 'v. /kɪk/', zh: '踢', e: '⚽', core: true, ex: 'Some athletes kick.', exZh: '有些運動員踢球。' },
+      { w: 'swim', p: 'v. /swɪm/', zh: '游泳', e: '🏊', core: true, ex: 'Some athletes swim.', exZh: '有些運動員游泳。' },
+      { w: 'dive', p: 'v. /daɪv/', zh: '跳水、潛水', e: '🤿', core: true, ex: 'Some athletes dive.', exZh: '有些運動員跳水。' },
+      { w: 'throw', p: 'v. /θroʊ/', zh: '投、擲、丟', e: '⚾', core: true, ex: 'Some athletes throw.', exZh: '有些運動員投擲。' },
+      { w: 'ride', p: 'v. /raɪd/', zh: '騎乘', e: '🚴', core: true, ex: 'Some athletes ride.', exZh: '有些運動員騎車。' },
+      { w: 'row', p: 'v. /roʊ/', zh: '划船', e: '🚣', core: true, ex: 'Some athletes row.', exZh: '有些運動員划船。' },
+      { w: 'win', p: 'v. /wɪn/', zh: '贏、獲勝', e: '🏆', core: true, ex: 'Some athletes win!', exZh: '有些運動員贏得勝利！' },
+      // 主題擴充（常見運動動作）
+      { w: 'some', p: 'det. /sʌm/', zh: '有些、一些', e: '👥', ex: 'Some athletes swim very fast.', exZh: '有些運動員游得很快。' },
+      { w: 'jump', p: 'v. /dʒʌmp/', zh: '跳躍', e: '🦘', ex: 'She can jump very high.', exZh: '她可以跳得很高。' },
+      { w: 'catch', p: 'v. /kætʃ/', zh: '接住', e: '🧤', ex: 'Catch the ball!', exZh: '接住這顆球！' },
+      { w: 'hit', p: 'v. /hɪt/', zh: '打擊、擊中', e: '🏏', ex: 'He can hit the ball far.', exZh: '他可以把球打得很遠。' },
+      { w: 'climb', p: 'v. /klaɪm/', zh: '攀爬', e: '🧗', ex: 'Some athletes climb walls.', exZh: '有些運動員會攀岩。' },
+      // 主題擴充（比賽與運動精神）
+      { w: 'sport', p: 'n. /spɔːrt/', zh: '運動', e: '🏀', ex: 'What is your favorite sport?', exZh: '你最喜歡的運動是什麼？' },
+      { w: 'race', p: 'n. /reɪs/', zh: '賽跑、競速比賽', e: '🏁', ex: 'They run in a big race.', exZh: '他們參加一場大型賽跑。' },
+      { w: 'team', p: 'n. /tiːm/', zh: '隊伍、團隊', e: '🤝', ex: 'Our team works together.', exZh: '我們的隊伍齊心協力。' },
+      { w: 'coach', p: 'n. /koʊtʃ/', zh: '教練', e: '📣', ex: 'The coach helps us practice.', exZh: '教練幫助我們練習。' },
+      { w: 'medal', p: 'n. /ˈmedl/', zh: '獎牌', e: '🥇', ex: 'She won a gold medal.', exZh: '她贏得了一面金牌。' },
+      { w: 'trophy', p: 'n. /ˈtroʊfi/', zh: '獎盃', e: '🏆', ex: 'The team holds up the trophy.', exZh: '隊伍高舉獎盃。' },
+      { w: 'fast', p: 'adj. /fæst/', zh: '快速的', e: '⚡', ex: 'The runner is very fast.', exZh: '這位跑者跑得非常快。' },
+      { w: 'strong', p: 'adj. /strɔːŋ/', zh: '強壯的', e: '💪', ex: 'Athletes are very strong.', exZh: '運動員都非常強壯。' },
+      { w: 'practice', p: 'v. /ˈpræktɪs/', zh: '練習', e: '🔁', ex: 'Athletes practice every day.', exZh: '運動員每天都練習。' },
+      { w: 'cheer', p: 'v. /tʃɪr/', zh: '歡呼、加油', e: '🎉', ex: 'Fans cheer for the athletes.', exZh: '觀眾為運動員們加油歡呼。' }
+    ],
+    rhymes: [
+      { a: 'throw', b: 'row', snd: '/oʊ/' },
+      { a: 'run', b: 'fun', snd: '/ʌn/' },
+      { a: 'kick', b: 'quick', snd: '/ɪk/' },
+      { a: 'dive', b: 'five', snd: '/aɪv/' },
+      { a: 'ride', b: 'slide', snd: '/aɪd/' },
+      { a: 'win', b: 'spin', snd: '/ɪn/' }
+    ],
+    matchMode: {
+      title: '🏅 運動員動作配對樂',
+      sub: '先點左邊英文動作、再點右邊對應的中文意思配成一對！點英文就會發音喔！',
+      lHdr: '⬅️ 英文動作',
+      rHdr: '➡️ 運動項目'
+    },
+    matchPairs: [
+      { a: 'run', b: '🏃 跑步' },
+      { a: 'kick', b: '⚽ 踢球' },
+      { a: 'swim', b: '🏊 游泳' },
+      { a: 'dive', b: '🤿 跳水' },
+      { a: 'throw', b: '⚾ 投擲' },
+      { a: 'ride', b: '🚴 騎車' },
+      { a: 'row', b: '🚣 划船' },
+      { a: 'win', b: '🏆 獲勝' }
+    ]
   }
 ];
