@@ -598,5 +598,107 @@ window.LESSONS = [
       { a: 'dragon', b: '🐉 龍' },
       { a: 'costume', b: '🎭 變裝服' }
     ]
+  },
+  {
+    id: 'lesson-7',
+    date: '2026/11/29',
+    title: 'My Brain',
+    subtitle: '我的大腦',
+    icon: '🧠',
+    defaultCard: 'dream',
+    focusQuestion: {
+      en: 'What can you use your brain to do?',
+      zh: '你可以用你的大腦做什麼呢？'
+    },
+    stanzas: [
+      {
+        title: '第 1 組 · 思考與觀看',
+        emoji: '💭👀',
+        lines: [
+          { en: 'I use my brain to think.', zh: '我用我的大腦來思考。' },
+          { en: 'I use my brain to see.', zh: '我用我的大腦來看東西。' }
+        ],
+        rh: ['use', 'brain', 'think', 'see']
+      },
+      {
+        title: '第 2 組 · 說話與傾聽',
+        emoji: '🗣️👂',
+        lines: [
+          { en: 'I use my brain to talk.', zh: '我用我的大腦來說話。' },
+          { en: 'I use my brain to listen.', zh: '我用我的大腦來傾聽。' }
+        ],
+        rh: ['use', 'brain', 'talk', 'listen']
+      },
+      {
+        title: '第 3 組 · 移動與睡眠',
+        emoji: '🏃😴',
+        lines: [
+          { en: 'I use my brain to move.', zh: '我用我的大腦來移動身體。' },
+          { en: 'I use my brain to sleep.', zh: '我用我的大腦來睡覺。' }
+        ],
+        rh: ['use', 'brain', 'move', 'sleep']
+      },
+      {
+        title: '第 4 組 · 大笑與一切',
+        emoji: '😄✨',
+        lines: [
+          { en: 'I use my brain to laugh.', zh: '我用我的大腦來大笑。' },
+          { en: 'I use my brain for everything!', zh: '我做每一件事都要用到大腦！' }
+        ],
+        rh: ['use', 'brain', 'laugh', 'everything']
+      }
+    ],
+    connections: [
+      {
+        icon: '🎨',
+        label: 'Writing and Art · 寫作與美術',
+        en: 'What do you think is the most important way to use your brain? Draw a picture and write about it.',
+        zh: '你覺得使用大腦最重要的方式是什麼？畫一張圖並寫下來。'
+      },
+      {
+        icon: '🔬',
+        label: 'Science · 科學探索',
+        en: 'Your brain helps your body do everything. Name some other parts of your body. What do they help you do? Share your ideas with the class.',
+        zh: '大腦幫助你的身體做每一件事。說出其他身體部位的名稱，它們幫你做什麼呢？和全班分享你的想法。'
+      }
+    ],
+    vocab: [
+      { w: 'brain', p: 'n. /breɪn/', zh: '大腦', e: '🧠', core: true, ex: 'I use my brain to think.', exZh: '我用我的大腦來思考。' },
+      { w: 'everything', p: 'pron. /ˈevriθɪŋ/', zh: '每一件事、所有東西', e: '🌟', core: true, ex: 'I use my brain for everything!', exZh: '我做每一件事都要用到大腦！' },
+      { w: 'listen', p: 'v. /ˈlɪsn/', zh: '聽、傾聽', e: '👂', core: true, ex: 'I use my brain to listen.', exZh: '我用我的大腦來傾聽。' },
+      { w: 'talk', p: 'v. /tɔːk/', zh: '說話', e: '🗣️', core: true, ex: 'I use my brain to talk.', exZh: '我用我的大腦來說話。' },
+      { w: 'think', p: 'v. /θɪŋk/', zh: '思考、想', e: '💭', core: true, ex: 'I use my brain to think.', exZh: '我用我的大腦來思考。' },
+      { w: 'use', p: 'v. /juːz/', zh: '使用', e: '🛠️', core: true, ex: 'What can you use your brain to do?', exZh: '你可以用你的大腦做什麼？' },
+      { w: 'see', p: 'v. /siː/', zh: '看見', e: '👀', ex: 'I use my brain to see.', exZh: '我用我的大腦來看東西。' },
+      { w: 'move', p: 'v. /muːv/', zh: '移動', e: '🏃', ex: 'I use my brain to move.', exZh: '我用我的大腦來移動身體。' },
+      { w: 'sleep', p: 'v. /sliːp/', zh: '睡覺', e: '😴', ex: 'I use my brain to sleep.', exZh: '我用我的大腦來睡覺。' },
+      { w: 'laugh', p: 'v. /læf/', zh: '大笑', e: '😄', ex: 'I use my brain to laugh.', exZh: '我用我的大腦來大笑。' },
+      { w: 'body', p: 'n. /ˈbɑːdi/', zh: '身體', e: '🧍', ex: 'Your brain helps your body do everything.', exZh: '你的大腦幫助你的身體做每一件事。' },
+      { w: 'important', p: 'adj. /ɪmˈpɔːrtnt/', zh: '重要的', e: '❗', ex: 'My brain is very important.', exZh: '我的大腦非常重要。' }
+    ],
+    rhymes: [
+      { a: 'brain', b: 'rain', snd: '/eɪn/' },
+      { a: 'think', b: 'pink', snd: '/ɪŋk/' },
+      { a: 'see', b: 'bee', snd: '/iː/' },
+      { a: 'talk', b: 'walk', snd: '/ɔːk/' },
+      { a: 'sleep', b: 'sheep', snd: '/iːp/' },
+      { a: 'use', b: 'choose', snd: '/uːz/' }
+    ],
+    matchMode: {
+      title: '🧠 大腦超能力配對樂',
+      sub: '先點左邊英文動作、再點右邊對應的中文意思配成一對！點英文就會發音喔！',
+      lHdr: '⬅️ 英文動作',
+      rHdr: '➡️ 大腦功能'
+    },
+    matchPairs: [
+      { a: 'think', b: '💭 思考' },
+      { a: 'see', b: '👀 看東西' },
+      { a: 'talk', b: '🗣️ 說話' },
+      { a: 'listen', b: '👂 傾聽' },
+      { a: 'move', b: '🏃 移動身體' },
+      { a: 'sleep', b: '😴 睡覺' },
+      { a: 'laugh', b: '😄 大笑' },
+      { a: 'everything', b: '🌟 每一件事' }
+    ]
   }
 ];
