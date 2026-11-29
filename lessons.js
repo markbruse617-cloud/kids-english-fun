@@ -1,0 +1,397 @@
+// 小小英文樂園 — 課文資料庫 (lessons.js)
+// 未來新增第 5 課、第 6 課時，只要在陣列最下方照格式補上一筆即可。
+
+window.LESSONS = [
+  {
+    id: 'lesson-1',
+    date: '2026/11/28',
+    title: 'What Would You Like to Be?',
+    subtitle: '小小夢想家（韻文）',
+    icon: '🌟',
+    defaultCard: 'dream',
+    stanzas: [
+      {
+        title: '第 1 段 · 小廚師',
+        emoji: '👨‍🍳',
+        lines: [
+          { en: "I'll be a cook", zh: '我要當一名廚師' },
+          { en: 'without a book.', zh: '不需要看食譜書。' },
+          { en: "I'll test my stew", zh: '我會品嚐我的燉菜' },
+          { en: 'and take a look.', zh: '再仔細看一看。' }
+        ],
+        rh: ['cook', 'book', 'look']
+      },
+      {
+        title: '第 2 段 · 遊戲設計師',
+        emoji: '🎮',
+        lines: [
+          { en: "I'll write games", zh: '我要設計遊戲' },
+          { en: 'with crazy names.', zh: '取一些酷炫瘋狂的名字。' },
+          { en: "It's fantasy.", zh: '這真是太夢幻了。' },
+          { en: 'Come play with me!', zh: '快來跟我一起玩！' }
+        ],
+        rh: ['games', 'names', 'fantasy', 'me']
+      },
+      {
+        title: '第 3 段 · 天文學家',
+        emoji: '🔭',
+        lines: [
+          { en: 'I\'ll ask, "Why?"', zh: '我會問：「為什麼？」' },
+          { en: 'when I search the sky.', zh: '當我探索天空的時候。' },
+          { en: "I'll find things,", zh: '我會發現許多東西，' },
+          { en: "like Saturn's rings.", zh: '像是土星的光環。' }
+        ],
+        rh: ['Why', 'sky', 'things', 'rings']
+      },
+      {
+        title: '第 4 段 · 小獸醫',
+        emoji: '🩺',
+        lines: [
+          { en: "I'll be a vet", zh: '我要當一名獸醫' },
+          { en: 'and help your pet.', zh: '幫忙照顧你的寵物。' },
+          { en: "I'll help sick cats,", zh: '我會幫助生病的貓咪，' },
+          { en: 'and dogs and bats.', zh: '還有狗狗和蝙蝠。' }
+        ],
+        rh: ['vet', 'pet', 'cats', 'bats']
+      },
+      {
+        title: '第 5 段 · 漫畫家',
+        emoji: '🎨',
+        lines: [
+          { en: "I'll draw a book.", zh: '我要畫一本書。' },
+          { en: 'Come take a look!', zh: '快過來看一看！' },
+          { en: 'The bad guys fail', zh: '壞蛋們失敗了' },
+          { en: 'and go to jail.', zh: '被關進監獄裡。' }
+        ],
+        rh: ['book', 'look', 'fail', 'jail']
+      },
+      {
+        title: '第 6 段 · 修車師傅',
+        emoji: '🔧',
+        lines: [
+          { en: "I'll run a shop", zh: '我要開一間店' },
+          { en: 'for cars that stop.', zh: '專門修理停下來的故障車。' },
+          { en: "I'll fix them all", zh: '我會把它們全部修好' },
+          { en: 'and have a ball!', zh: '而且玩得超開心！' }
+        ],
+        rh: ['shop', 'stop', 'all', 'ball']
+      },
+      {
+        title: '第 7 段 · 探索世界',
+        emoji: '🌍',
+        lines: [
+          { en: 'The world is open', zh: '這個世界敞開大門' },
+          { en: 'to you and me.', zh: '迎接你和我。' },
+          { en: 'What in the world', zh: '在這個世界上' },
+          { en: 'would you like to be?', zh: '你想要成為什麼呢？' }
+        ],
+        rh: ['me', 'be']
+      }
+    ],
+    vocab: [
+      { w: 'cook', p: 'n. /kʊk/', zh: '廚師', e: '👨‍🍳', ex: "I'll be a cook without a book.", exZh: '我要當一名不用看食譜的廚師。' },
+      { w: 'stew', p: 'n. /stuː/', zh: '燉菜', e: '🍲', ex: "I'll test my stew.", exZh: '我會品嚐我的燉菜。' },
+      { w: 'crazy', p: 'adj. /ˈkreɪzi/', zh: '瘋狂的、酷炫的', e: '🤪', ex: "I'll write games with crazy names.", exZh: '我要寫有著瘋狂名字的遊戲。' },
+      { w: 'fantasy', p: 'n. /ˈfæntəsi/', zh: '奇幻、幻想', e: '🦄', ex: "It's fantasy. Come play with me!", exZh: '這太奇幻了，快來跟我玩！' },
+      { w: 'search', p: 'v. /sɜːrtʃ/', zh: '探索、搜尋', e: '🔍', ex: 'I search the sky at night.', exZh: '我在夜晚探索天空。' },
+      { w: 'sky', p: 'n. /skaɪ/', zh: '天空', e: '🌌', ex: 'Look at the stars in the sky.', exZh: '看看天空中的星星。' },
+      { w: 'ring', p: 'n. /rɪŋ/', zh: '光環、圓環', e: '🪐', ex: "I'll find things like Saturn's rings.", exZh: '我會發現像土星光環一樣的東西。' },
+      { w: 'vet', p: 'n. /vet/', zh: '獸醫', e: '🩺', ex: "I'll be a vet and help your pet.", exZh: '我要當獸醫來幫助你的寵物。' },
+      { w: 'pet', p: 'n. /pet/', zh: '寵物', e: '🐶', ex: 'My pet is a cute cat.', exZh: '我的寵物是一隻可愛的貓。' },
+      { w: 'sick', p: 'adj. /sɪk/', zh: '生病的', e: '🤒', ex: "I'll help sick cats and dogs.", exZh: '我會幫助生病的貓和狗。' },
+      { w: 'bat', p: 'n. /bæt/', zh: '蝙蝠', e: '🦇', ex: 'Bats fly in the dark sky.', exZh: '蝙蝠在黑夜的天空中飛翔。' },
+      { w: 'draw', p: 'v. /drɔː/', zh: '畫畫', e: '✏️', ex: "I'll draw a funny book.", exZh: '我要畫一本有趣的書。' },
+      { w: 'fail', p: 'v. /feɪl/', zh: '失敗', e: '❌', ex: 'The bad guys fail.', exZh: '壞蛋們失敗了。' },
+      { w: 'jail', p: 'n. /dʒeɪl/', zh: '監獄', e: '🚔', ex: 'The bad guys go to jail.', exZh: '壞蛋們被關進監獄。' },
+      { w: 'shop', p: 'n. /ʃɑːp/', zh: '商店、修理店', e: '🏪', ex: "I'll run a shop for cars.", exZh: '我要開一間修車店。' },
+      { w: 'fix', p: 'v. /fɪks/', zh: '修理', e: '🔧', ex: "I'll fix them all!", exZh: '我會把它們全部修好！' }
+    ],
+    rhymes: [
+      { a: 'cook', b: 'book', snd: '/ʊk/' },
+      { a: 'games', b: 'names', snd: '/eɪmz/' },
+      { a: 'sky', b: 'why', snd: '/aɪ/' },
+      { a: 'things', b: 'rings', snd: '/ɪŋz/' },
+      { a: 'vet', b: 'pet', snd: '/et/' },
+      { a: 'cats', b: 'bats', snd: '/æts/' },
+      { a: 'fail', b: 'jail', snd: '/eɪl/' },
+      { a: 'shop', b: 'stop', snd: '/ɑːp/' },
+      { a: 'all', b: 'ball', snd: '/ɔːl/' }
+    ]
+  },
+  {
+    id: 'lesson-2',
+    date: '2026/11/29',
+    title: 'Spring and Fall',
+    subtitle: '春天與秋天（Written by Gabriel Harper）',
+    icon: '🌸',
+    defaultCard: 'season',
+    focusQuestion: {
+      en: 'How are spring and fall the same and different?',
+      zh: '春天和秋天有什麼相同和不同的地方呢？'
+    },
+    stanzas: [
+      {
+        title: '第 1 組 · 葉子的變化',
+        emoji: '🍃🍁',
+        lines: [
+          { en: 'See leaves in spring.', zh: '在春天看見葉子。' },
+          { en: 'See leaves in fall.', zh: '在秋天看見葉子。' }
+        ],
+        rh: ['leaves', 'spring', 'fall']
+      },
+      {
+        title: '第 2 組 · 小鳥的蹤影',
+        emoji: '🐦',
+        lines: [
+          { en: 'See birds in spring.', zh: '在春天看見小鳥。' },
+          { en: 'See birds in fall.', zh: '在秋天看見小鳥。' }
+        ],
+        rh: ['birds', 'spring', 'fall']
+      },
+      {
+        title: '第 3 組 · 玉米的成長',
+        emoji: '🌽',
+        lines: [
+          { en: 'See corn in spring.', zh: '在春天看見玉米。' },
+          { en: 'See corn in fall.', zh: '在秋天看見玉米。' }
+        ],
+        rh: ['corn', 'spring', 'fall']
+      },
+      {
+        title: '第 4 組 · 春秋裡的我',
+        emoji: '👧',
+        lines: [
+          { en: 'See me in spring.', zh: '在春天看見我。' },
+          { en: 'See me in fall!', zh: '在秋天看見我！' }
+        ],
+        rh: ['me', 'spring', 'fall']
+      }
+    ],
+    connections: [
+      {
+        icon: '🎨',
+        label: 'Writing and Art · 寫作與美術',
+        en: 'What else can you see in spring and fall? Draw two pictures and finish these sentences: See ___ in spring. See ___ in fall.',
+        zh: '你在春天和秋天還能看到什麼？畫兩張圖並完成句子。'
+      },
+      {
+        icon: '🔬',
+        label: 'Science · 科學探索',
+        en: 'What are the other two seasons of the year? Share what you know about them with a partner.',
+        zh: '一年中另外兩個季節是什麼？（Summer 夏天、Winter 冬天）和夥伴分享你的想法。'
+      }
+    ],
+    vocab: [
+      { w: 'birds', p: 'n. /bɜːrdz/', zh: '小鳥（複數）', e: '🐦', core: true, ex: 'See birds in spring.', exZh: '在春天看見小鳥。' },
+      { w: 'corn', p: 'n. /kɔːrn/', zh: '玉米', e: '🌽', core: true, ex: 'See corn in fall.', exZh: '在秋天看見玉米。' },
+      { w: 'fall', p: 'n. /fɔːl/', zh: '秋天', e: '🍂', core: true, ex: 'See leaves in fall.', exZh: '在秋天看見落葉。' },
+      { w: 'leaves', p: 'n. /liːvz/', zh: '葉子（複數）', e: '🍃', core: true, ex: 'See green leaves in spring.', exZh: '在春天看見綠葉。' },
+      { w: 'see', p: 'v. /siː/', zh: '看見', e: '👀', core: true, ex: 'See me in spring.', exZh: '在春天看見我。' },
+      { w: 'spring', p: 'n. /sprɪŋ/', zh: '春天', e: '🌸', core: true, ex: 'Flowers bloom in spring.', exZh: '花朵在春天綻放。' },
+      { w: 'me', p: 'pron. /miː/', zh: '我（受格）', e: '🙋', ex: 'See me in fall!', exZh: '在秋天看見我！' },
+      { w: 'same', p: 'adj. /seɪm/', zh: '相同的', e: '👯', ex: 'How are spring and fall the same?', exZh: '春天和秋天有什麼相同的地方？' },
+      { w: 'different', p: 'adj. /ˈdɪfrənt/', zh: '不同的', e: '🔀', ex: 'Spring and fall are different.', exZh: '春天和秋天是不同的。' },
+      { w: 'season', p: 'n. /ˈsiːzn/', zh: '季節', e: '🗓️', ex: 'There are four seasons in a year.', exZh: '一年有四個季節。' },
+      { w: 'summer', p: 'n. /ˈsʌmər/', zh: '夏天', e: '☀️', ex: 'Summer is hot and sunny.', exZh: '夏天又熱又晴朗。' },
+      { w: 'winter', p: 'n. /ˈwɪntər/', zh: '冬天', e: '⛄', ex: 'Winter is cold.', exZh: '冬天很冷。' }
+    ],
+    rhymes: [
+      { a: 'spring', b: 'sing', snd: '/ɪŋ/' },
+      { a: 'fall', b: 'tall', snd: '/ɔːl/' },
+      { a: 'see', b: 'me', snd: '/iː/' },
+      { a: 'corn', b: 'born', snd: '/ɔːrn/' },
+      { a: 'birds', b: 'words', snd: '/ɜːrdz/' },
+      { a: 'me', b: 'tree', snd: '/iː/' }
+    ]
+  },
+  {
+    id: 'lesson-3',
+    date: '2026/11/29',
+    title: 'I Am a Community Worker',
+    subtitle: '我是社區工作者（Written by Craig Frederick）',
+    icon: '👷',
+    defaultCard: 'hero',
+    focusQuestion: {
+      en: 'Who are community workers?',
+      zh: '誰是社區工作者呢？'
+    },
+    stanzas: [
+      {
+        title: '第 1 組 · 醫護人員',
+        emoji: '👨‍⚕️👩‍⚕️',
+        lines: [
+          { en: 'I am a doctor.', zh: '我是一名醫生。' },
+          { en: 'I am a nurse.', zh: '我是一名護理師。' }
+        ],
+        rh: ['doctor', 'nurse']
+      },
+      {
+        title: '第 2 組 · 守護安全',
+        emoji: '👨‍🚒👮',
+        lines: [
+          { en: 'I am a firefighter.', zh: '我是一名消防員。' },
+          { en: 'I am a police officer.', zh: '我是一名警察。' }
+        ],
+        rh: ['firefighter', 'police officer']
+      },
+      {
+        title: '第 3 組 · 飛翔與動物',
+        emoji: '👨‍✈️🩺',
+        lines: [
+          { en: 'I am a pilot.', zh: '我是一名飛行員。' },
+          { en: 'I am a vet.', zh: '我是一名獸醫。' }
+        ],
+        rh: ['pilot', 'vet']
+      },
+      {
+        title: '第 4 組 · 建設與教育',
+        emoji: '👷👩‍🏫',
+        lines: [
+          { en: 'I am a construction worker.', zh: '我是一名建築工人。' },
+          { en: 'I am a teacher.', zh: '我是一名老師。' }
+        ],
+        rh: ['construction worker', 'teacher']
+      }
+    ],
+    connections: [
+      {
+        icon: '🎨',
+        label: 'Writing and Art · 寫作與美術',
+        en: 'Which community worker would you like to be when you grow up? Why? Draw a picture and write about it.',
+        zh: '長大後你想成為哪一種社區工作者？為什麼？畫一張圖並寫下來。'
+      },
+      {
+        icon: '🤝',
+        label: 'Social Studies · 社會探索',
+        en: 'How do community workers help your community? Share your answer with a partner.',
+        zh: '社區工作者如何幫助你的社區？和夥伴分享你的答案。'
+      }
+    ],
+    vocab: [
+      { w: 'construction worker', p: 'n. /kənˈstrʌkʃn ˈwɜːrkər/', zh: '建築工人', e: '👷', core: true, ex: 'I am a construction worker.', exZh: '我是一名建築工人。' },
+      { w: 'doctor', p: 'n. /ˈdɑːktər/', zh: '醫生', e: '👨‍⚕️', core: true, ex: 'I am a doctor.', exZh: '我是一名醫生。' },
+      { w: 'firefighter', p: 'n. /ˈfaɪərfaɪtər/', zh: '消防員', e: '👨‍🚒', core: true, ex: 'I am a firefighter.', exZh: '我是一名消防員。' },
+      { w: 'nurse', p: 'n. /nɜːrs/', zh: '護理師', e: '👩‍⚕️', core: true, ex: 'I am a nurse.', exZh: '我是一名護理師。' },
+      { w: 'pilot', p: 'n. /ˈpaɪlət/', zh: '飛行員', e: '👨‍✈️', core: true, ex: 'I am a pilot.', exZh: '我是一名飛行員。' },
+      { w: 'police officer', p: 'n. /pəˈliːs ˈɔːfɪsər/', zh: '警察', e: '👮', core: true, ex: 'I am a police officer.', exZh: '我是一名警察。' },
+      { w: 'vet', p: 'n. /vet/', zh: '獸醫', e: '🩺', ex: 'I am a vet.', exZh: '我是一名獸醫。' },
+      { w: 'teacher', p: 'n. /ˈtiːtʃər/', zh: '老師', e: '👩‍🏫', ex: 'I am a teacher.', exZh: '我是一名老師。' },
+      { w: 'community', p: 'n. /kəˈmjuːnəti/', zh: '社區', e: '🏘️', ex: 'We help our community.', exZh: '我們幫助我們的社區。' },
+      { w: 'worker', p: 'n. /ˈwɜːrkər/', zh: '工作者', e: '🧑‍🔧', ex: 'I am a community worker.', exZh: '我是一名社區工作者。' },
+      { w: 'help', p: 'v. /help/', zh: '幫助', e: '🤝', ex: 'Community workers help us.', exZh: '社區工作者幫助我們。' },
+      { w: 'grow up', p: 'v. /ɡroʊ ʌp/', zh: '長大', e: '🌱', ex: 'What do you want to be when you grow up?', exZh: '你長大後想成為什麼？' }
+    ],
+    rhymes: [
+      { a: 'vet', b: 'pet', snd: '/et/' },
+      { a: 'nurse', b: 'purse', snd: '/ɜːrs/' },
+      { a: 'help', b: 'yelp', snd: '/elp/' }
+    ],
+    matchMode: {
+      title: '🦸 社區英雄任務配對樂',
+      sub: '先點左邊英文職業、再點右邊工作任務配成一對！點職業就會發音喔！',
+      lHdr: '⬅️ 社區工作者',
+      rHdr: '➡️ 工作任務'
+    },
+    matchPairs: [
+      { a: 'doctor', b: '🏥 幫病人看病' },
+      { a: 'nurse', b: '💉 細心照顧病人' },
+      { a: 'firefighter', b: '🚒 撲滅大火救人' },
+      { a: 'police officer', b: '🚔 維持治安保護安全' },
+      { a: 'pilot', b: '✈️ 駕駛飛機飛上天' },
+      { a: 'vet', b: '🐶 治療生病的動物' },
+      { a: 'construction worker', b: '🏗️ 建造房屋與道路' },
+      { a: 'teacher', b: '🏫 教導學生新知識' }
+    ]
+  },
+  {
+    id: 'lesson-4',
+    date: '2026/11/29',
+    title: 'Animals Can Move',
+    subtitle: '動物會怎麼移動（Written by Pam Bull）',
+    icon: '🦒',
+    defaultCard: 'animal',
+    focusQuestion: {
+      en: 'How can these animals move?',
+      zh: '這些動物會怎麼移動呢？'
+    },
+    stanzas: [
+      {
+        title: '第 1 段 · 走路與奔跑',
+        emoji: '🐪🐎',
+        lines: [
+          { en: 'The camel can walk.', zh: '駱駝會走路。' },
+          { en: 'The horse can run.', zh: '馬兒會奔跑。' }
+        ],
+        rh: ['camel', 'walk', 'horse', 'run']
+      },
+      {
+        title: '第 2 段 · 滑行與跳躍',
+        emoji: '🐍🐇',
+        lines: [
+          { en: 'The snake can slither.', zh: '蛇會蜿蜒滑行。' },
+          { en: 'The rabbit can hop.', zh: '兔子會跳躍。' }
+        ],
+        rh: ['snake', 'slither', 'rabbit', 'hop']
+      },
+      {
+        title: '第 3 段 · 游泳與飛翔',
+        emoji: '🐻‍❄️🐦',
+        lines: [
+          { en: 'The polar bear can swim.', zh: '北極熊會游泳。' },
+          { en: 'The bird can fly.', zh: '小鳥會飛翔。' }
+        ],
+        rh: ['polar bear', 'swim', 'bird', 'fly']
+      },
+      {
+        title: '第 4 段 · 爬行與提問',
+        emoji: '🐛🦒',
+        lines: [
+          { en: 'The bug can crawl.', zh: '小蟲會爬行。' },
+          { en: 'How can these animals move?', zh: '這些動物會怎麼移動呢？' }
+        ],
+        rh: ['bug', 'crawl', 'animals', 'move']
+      }
+    ],
+    vocab: [
+      { w: 'camel', p: 'n. /ˈkæml/', zh: '駱駝', e: '🐪', core: true, ex: 'The camel can walk.', exZh: '駱駝會走路。' },
+      { w: 'walk', p: 'v. /wɔːk/', zh: '走路', e: '🚶', core: true, ex: 'The camel can walk.', exZh: '駱駝會走路。' },
+      { w: 'horse', p: 'n. /hɔːrs/', zh: '馬', e: '🐎', core: true, ex: 'The horse can run.', exZh: '馬兒會奔跑。' },
+      { w: 'run', p: 'v. /rʌn/', zh: '跑步、奔跑', e: '🏃', core: true, ex: 'The horse can run.', exZh: '馬兒會奔跑。' },
+      { w: 'snake', p: 'n. /sneɪk/', zh: '蛇', e: '🐍', core: true, ex: 'The snake can slither.', exZh: '蛇會蜿蜒滑行。' },
+      { w: 'slither', p: 'v. /ˈslɪðər/', zh: '蜿蜒滑行', e: '〰️', core: true, ex: 'The snake can slither.', exZh: '蛇會蜿蜒滑行。' },
+      { w: 'rabbit', p: 'n. /ˈræbɪt/', zh: '兔子', e: '🐇', core: true, ex: 'The rabbit can hop.', exZh: '兔子會跳躍。' },
+      { w: 'hop', p: 'v. /hɑːp/', zh: '跳躍', e: '🦘', core: true, ex: 'The rabbit can hop.', exZh: '兔子會跳躍。' },
+      { w: 'polar bear', p: 'n. /ˈpoʊlər ber/', zh: '北極熊', e: '🐻‍❄️', core: true, ex: 'The polar bear can swim.', exZh: '北極熊會游泳。' },
+      { w: 'swim', p: 'v. /swɪm/', zh: '游泳', e: '🏊', core: true, ex: 'The polar bear can swim.', exZh: '北極熊會游泳。' },
+      { w: 'bird', p: 'n. /bɜːrd/', zh: '小鳥', e: '🐦', core: true, ex: 'The bird can fly.', exZh: '小鳥會飛翔。' },
+      { w: 'fly', p: 'v. /flaɪ/', zh: '飛翔', e: '🕊️', core: true, ex: 'The bird can fly.', exZh: '小鳥會飛翔。' },
+      { w: 'bug', p: 'n. /bʌɡ/', zh: '小蟲', e: '🐛', core: true, ex: 'The bug can crawl.', exZh: '小蟲會爬行。' },
+      { w: 'crawl', p: 'v. /krɔːl/', zh: '爬行', e: '🪲', core: true, ex: 'The bug can crawl.', exZh: '小蟲會爬行。' },
+      { w: 'move', p: 'v. /muːv/', zh: '移動', e: '💨', core: true, ex: 'How can these animals move?', exZh: '這些動物會怎麼移動？' },
+      { w: 'animals', p: 'n. /ˈænɪmlz/', zh: '動物（複數）', e: '🦒', core: true, ex: 'Animals can move in many ways.', exZh: '動物能用許多方式移動。' }
+    ],
+    rhymes: [
+      { a: 'walk', b: 'talk', snd: '/ɔːk/' },
+      { a: 'run', b: 'sun', snd: '/ʌn/' },
+      { a: 'snake', b: 'cake', snd: '/eɪk/' },
+      { a: 'hop', b: 'stop', snd: '/ɑːp/' },
+      { a: 'fly', b: 'sky', snd: '/aɪ/' },
+      { a: 'bug', b: 'hug', snd: '/ʌɡ/' }
+    ],
+    matchMode: {
+      title: '🐾 動物動作配對樂',
+      sub: '先點左邊動物、再點右邊對應的移動方式配成一對！點英文就會發音喔！',
+      lHdr: '⬅️ 動物',
+      rHdr: '➡️ 移動方式'
+    },
+    matchPairs: [
+      { a: 'camel', b: '🚶 walk（走路）' },
+      { a: 'horse', b: '🏃 run（奔跑）' },
+      { a: 'snake', b: '〰️ slither（滑行）' },
+      { a: 'rabbit', b: '🦘 hop（跳躍）' },
+      { a: 'polar bear', b: '🏊 swim（游泳）' },
+      { a: 'bird', b: '🕊️ fly（飛翔）' },
+      { a: 'bug', b: '🪲 crawl（爬行）' }
+    ]
+  }
+];
