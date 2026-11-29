@@ -496,5 +496,107 @@ window.LESSONS = [
       { a: 'store', b: '🏪 商店' },
       { a: 'city', b: '🏙️ 城市' }
     ]
+  },
+  {
+    id: 'lesson-6',
+    date: '2026/11/29',
+    title: 'Halloween Costumes',
+    subtitle: '萬聖節變裝（Written by Elizabeth Jane Pustilnik）',
+    icon: '🎃',
+    defaultCard: 'dream',
+    focusQuestion: {
+      en: 'What can people look like on Halloween?',
+      zh: '人們在萬聖節可以打扮成什麼樣子呢？'
+    },
+    stanzas: [
+      {
+        title: '第 1 組 · 花朵與蝙蝠',
+        emoji: '🌸🦇',
+        lines: [
+          { en: 'I look like a flower.', zh: '我看起來像一朵花。' },
+          { en: 'I look like a bat.', zh: '我看起來像一隻蝙蝠。' }
+        ],
+        rh: ['look', 'flower', 'bat']
+      },
+      {
+        title: '第 2 組 · 小丑與超級英雄',
+        emoji: '🤡🦸',
+        lines: [
+          { en: 'I look like a clown.', zh: '我看起來像一個小丑。' },
+          { en: 'I look like a superhero.', zh: '我看起來像一位超級英雄。' }
+        ],
+        rh: ['look', 'clown', 'superhero']
+      },
+      {
+        title: '第 3 組 · 老虎與海盜',
+        emoji: '🐯🏴‍☠️',
+        lines: [
+          { en: 'I look like a tiger.', zh: '我看起來像一隻老虎。' },
+          { en: 'I look like a pirate.', zh: '我看起來像一個海盜。' }
+        ],
+        rh: ['look', 'tiger', 'pirate']
+      },
+      {
+        title: '第 4 組 · 恐龍與猜猜看',
+        emoji: '🐉🎃',
+        lines: [
+          { en: 'I look like a dragon.', zh: '我看起來像一條龍。' },
+          { en: 'What is this costume?', zh: '這是什麼變裝服呢？' }
+        ],
+        rh: ['look', 'dragon', 'costume']
+      }
+    ],
+    connections: [
+      {
+        icon: '🎨',
+        label: 'Writing and Art · 寫作與美術',
+        en: 'Make a new page for the book. Draw a picture and write this sentence: I look like a ___.',
+        zh: '為這本書製作新的一頁。畫一張圖並寫下句子：「我看起來像一個 ___。」'
+      },
+      {
+        icon: '📅',
+        label: 'Social Studies · 社會探索',
+        en: 'When is Halloween celebrated? Mark the date on a calendar. What day of the week is Halloween this year?',
+        zh: '萬聖節是在什麼時候慶祝的？（10月31日）在月曆上標記出來，看看今年萬聖節是星期幾？'
+      }
+    ],
+    vocab: [
+      { w: 'clown', p: 'n. /klaʊn/', zh: '小丑', e: '🤡', core: true, ex: 'I look like a clown.', exZh: '我看起來像一個小丑。' },
+      { w: 'costume', p: 'n. /ˈkɑːstuːm/', zh: '變裝服、戲服', e: '🎭', core: true, ex: 'What is this costume?', exZh: '這是什麼變裝服呢？' },
+      { w: 'dragon', p: 'n. /ˈdræɡən/', zh: '龍', e: '🐉', core: true, ex: 'I look like a dragon.', exZh: '我看起來像一條龍。' },
+      { w: 'look', p: 'v. /lʊk/', zh: '看起來、看', e: '👀', core: true, ex: 'I look like a superhero.', exZh: '我看起來像一位超級英雄。' },
+      { w: 'pirate', p: 'n. /ˈpaɪrət/', zh: '海盜', e: '🏴‍☠️', core: true, ex: 'I look like a pirate.', exZh: '我看起來像一個海盜。' },
+      { w: 'superhero', p: 'n. /ˈsuːpərhɪroʊ/', zh: '超級英雄', e: '🦸', core: true, ex: 'I look like a superhero.', exZh: '我看起來像一位超級英雄。' },
+      { w: 'flower', p: 'n. /ˈflaʊər/', zh: '花朵', e: '🌸', ex: 'I look like a flower.', exZh: '我看起來像一朵花。' },
+      { w: 'bat', p: 'n. /bæt/', zh: '蝙蝠', e: '🦇', ex: 'I look like a bat.', exZh: '我看起來像一隻蝙蝠。' },
+      { w: 'tiger', p: 'n. /ˈtaɪɡər/', zh: '老虎', e: '🐯', ex: 'I look like a tiger.', exZh: '我看起來像一隻老虎。' },
+      { w: 'Halloween', p: 'n. /ˌhæloʊˈiːn/', zh: '萬聖節', e: '🎃', ex: 'What can people look like on Halloween?', exZh: '人們在萬聖節可以打扮成什麼樣子？' },
+      { w: 'like', p: 'prep. /laɪk/', zh: '像……一樣', e: '✨', ex: 'I look like a tiger.', exZh: '我看起來像一隻老虎。' },
+      { w: 'people', p: 'n. /ˈpiːpl/', zh: '人們', e: '👨‍👩‍👧‍👦', ex: 'People wear costumes on Halloween.', exZh: '人們在萬聖節會穿變裝服。' }
+    ],
+    rhymes: [
+      { a: 'look', b: 'book', snd: '/ʊk/' },
+      { a: 'bat', b: 'cat', snd: '/æt/' },
+      { a: 'clown', b: 'town', snd: '/aʊn/' },
+      { a: 'flower', b: 'power', snd: '/aʊər/' },
+      { a: 'like', b: 'bike', snd: '/aɪk/' },
+      { a: 'dragon', b: 'wagon', snd: '/æɡən/' }
+    ],
+    matchMode: {
+      title: '🎃 萬聖節變裝配對樂',
+      sub: '先點左邊英文單字、再點右邊對應的變裝造型配成一對！點英文就會發音喔！',
+      lHdr: '⬅️ 英文單字',
+      rHdr: '➡️ 變裝造型'
+    },
+    matchPairs: [
+      { a: 'flower', b: '🌸 花朵' },
+      { a: 'bat', b: '🦇 蝙蝠' },
+      { a: 'clown', b: '🤡 小丑' },
+      { a: 'superhero', b: '🦸 超級英雄' },
+      { a: 'tiger', b: '🐯 老虎' },
+      { a: 'pirate', b: '🏴‍☠️ 海盜' },
+      { a: 'dragon', b: '🐉 龍' },
+      { a: 'costume', b: '🎭 變裝服' }
+    ]
   }
 ];
