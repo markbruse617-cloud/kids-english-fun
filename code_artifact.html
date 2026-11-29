@@ -1,0 +1,1505 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>小小英文樂園 — 多課文互動學習網</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Noto+Sans+TC:wght@500;700;900&display=swap" rel="stylesheet" />
+  <style>
+    body { font-family: 'Noto Sans TC', system-ui, sans-serif; background: #f8fafc; }
+    .font-en { font-family: 'Fredoka', 'Noto Sans TC', sans-serif; }
+    .btn-pop { transition: transform .12s ease, box-shadow .12s ease; }
+    .btn-pop:active { transform: scale(.96); }
+    .perspective { perspective: 1000px; }
+    .card-3d { transform-style: preserve-3d; transition: transform .5s cubic-bezier(.22,1,.36,1); }
+    .card-3d.flipped { transform: rotateY(180deg); }
+    .card-face { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+    .card-back { transform: rotateY(180deg); }
+    @keyframes popIn { 0%{transform:scale(.95);opacity:0} 100%{transform:scale(1);opacity:1} }
+    .anim-pop { animation: popIn .22s ease-out; }
+  </style>
+</head>
+<body class="text-slate-800 pb-24 md:pb-10">
+
+  <!-- 頂部固定導覽與語音控制列 -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b-2 border-amber-200 shadow-sm">
+    <div class="max-w-5xl mx-auto px-3 py-2.5 space-y-2">
+      <!-- 第一列：標題、星星、電腦版分頁 -->
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2">
+          <span class="text-2xl">🌈</span>
+          <div>
+            <h1 class="text-base sm:text-lg font-black text-amber-700 leading-tight">小小英文樂園</h1>
+            <p class="text-[11px] font-bold text-slate-400 leading-none">多課文有聲互動學習網</p>
+          </div>
+        </div>
+
+        <!-- 電腦版分頁列 -->
+        <nav class="hidden md:flex items-center gap-1.5 bg-amber-50 p-1 rounded-2xl border border-amber-200">
+          <button type="button" data-tab="cards" class="nav-btn btn-pop px-3.5 py-1.5 rounded-xl text-sm font-black">🃏 有聲單字卡</button>
+          <button type="button" data-tab="read" class="nav-btn btn-pop px-3.5 py-1.5 rounded-xl text-sm font-bold">📖 課文朗讀</button>
+          <button type="button" data-tab="quiz" class="nav-btn btn-pop px-3.5 py-1.5 rounded-xl text-sm font-bold">✏️ 16 題小考</button>
+          <button type="button" data-tab="fun" class="nav-btn btn-pop px-3.5 py-1.5 rounded-xl text-sm font-bold">🎮 趣味延伸</button>
+        </nav>
+
+        <div class="flex items-center gap-2">
+          <div class="bg-amber-100 border border-amber-300 text-amber-900 font-black text-xs sm:text-sm px-3 py-1 rounded-full">
+            ⭐ <span id="star-cnt" class="font-en">0</span>
+          </div>
+          <button id="tts-cfg-btn" type="button" class="btn-pop bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold px-2.5 py-1.5 rounded-xl">⚙️ 語音設定</button>
+        </div>
+      </div>
+
+      <!-- 第二列：語速、中英開關、試聽/停止 -->
+      <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+        <div class="flex flex-wrap items-center gap-1.5">
+          <div class="inline-flex bg-sky-50 p-0.5 rounded-xl border border-sky-200">
+            <button type="button" data-spd="slow" class="spd-btn btn-pop px-2.5 py-1 rounded-lg font-bold">🐢 0.5x</button>
+            <button type="button" data-spd="med" class="spd-btn btn-pop px-2.5 py-1 rounded-lg font-bold">🚶 0.65x</button>
+            <button type="button" data-spd="norm" class="spd-btn btn-pop px-2.5 py-1 rounded-lg font-bold">🏃 1.0x</button>
+          </div>
+          <label class="inline-flex items-center gap-1.5 bg-emerald-50 border border-emerald-200 text-emerald-800 font-bold px-2.5 py-1 rounded-xl cursor-pointer select-none">
+            <input id="zh-after" type="checkbox" checked class="accent-emerald-600 w-3.5 h-3.5" />
+            <span>🇹🇼 接著唸中文</span>
+          </label>
+        </div>
+        <div class="flex items-center gap-1.5">
+          <span id="tts-status" class="hidden sm:inline-block text-[11px] font-bold text-sky-600 px-2"></span>
+          <button id="tts-test" type="button" class="btn-pop bg-sky-500 hover:bg-sky-600 text-white font-bold px-2.5 py-1 rounded-xl shadow-sm">🔊 試聽</button>
+          <button id="tts-stop" type="button" class="btn-pop bg-rose-500 hover:bg-rose-600 text-white font-bold px-2.5 py-1 rounded-xl shadow-sm">⏹ 停止</button>
+        </div>
+      </div>
+
+      <!-- 語音設定收合面板 -->
+      <div id="tts-cfg-panel" class="hidden bg-slate-50 border border-slate-200 rounded-2xl p-3 grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
+        <div>
+          <label class="block font-bold text-slate-600 mb-1">🇺🇸 英文發音聲音（優先本機）：</label>
+          <select id="en-voice-sel" class="w-full px-2.5 py-1.5 rounded-xl border border-slate-300 bg-white font-bold"></select>
+        </div>
+        <div>
+          <label class="block font-bold text-slate-600 mb-1">🇹🇼 中文發音聲音（優先 zh-TW）：</label>
+          <select id="zh-voice-sel" class="w-full px-2.5 py-1.5 rounded-xl border border-slate-300 bg-white font-bold"></select>
+        </div>
+      </div>
+
+      <!-- 第三列：課文切換按鈕 + 全站搜尋框 -->
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <div id="lesson-bar" class="flex items-center gap-1.5 overflow-x-auto pb-0.5"></div>
+        <div class="relative w-full sm:w-56">
+          <input id="global-search" type="search" placeholder="🔍 搜尋課文、日期或單字..." class="w-full pl-3 pr-3 py-1.5 text-xs font-bold rounded-xl border-2 border-slate-200 focus:border-amber-400 focus:outline-none bg-slate-50" />
+          <div id="search-results" class="hidden absolute right-0 left-0 top-full mt-1 bg-white border-2 border-amber-200 rounded-2xl shadow-xl max-h-64 overflow-y-auto z-50 divide-y divide-slate-100"></div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- 主要內容區 -->
+  <main class="max-w-5xl mx-auto px-3 pt-4 space-y-4">
+    <!-- 當前課文橫幅 -->
+    <div class="bg-gradient-to-r from-amber-100 via-orange-50 to-sky-100 border-2 border-amber-200 rounded-3xl px-4 py-3 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5">
+        <span id="cur-icon" class="text-3xl">🌟</span>
+        <div>
+          <div class="flex items-center gap-2 flex-wrap">
+            <h2 id="cur-title" class="font-en text-lg sm:text-xl font-bold text-slate-800"></h2>
+            <span id="cur-date" class="text-[11px] font-bold bg-white/80 text-amber-800 px-2 py-0.5 rounded-full"></span>
+          </div>
+          <p id="cur-sub" class="text-xs font-bold text-slate-600"></p>
+        </div>
+      </div>
+      <div class="text-xs font-bold text-emerald-700 bg-white/85 px-3 py-1 rounded-full border border-emerald-200">
+        本課已學會：<span id="cur-learned" class="font-en font-black">0</span> / <span id="cur-total" class="font-en">0</span> 字
+      </div>
+    </div>
+
+    <!-- ==================== 分頁一：有聲單字卡 ==================== -->
+    <section id="sec-cards" class="space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2 bg-white rounded-2xl p-3 border-2 border-sky-100 shadow-sm">
+        <div class="text-xs sm:text-sm font-black text-sky-800">
+          🃏 第 <span id="fc-idx" class="font-en text-base">1</span> / <span id="fc-tot" class="font-en">16</span> 張
+          <span class="text-slate-400 font-bold ml-1">（點卡片翻面看中文與例句）</span>
+        </div>
+        <div class="flex items-center gap-1.5">
+          <button id="fc-shuf" type="button" class="btn-pop bg-purple-100 hover:bg-purple-200 text-purple-800 font-bold text-xs px-3 py-1.5 rounded-xl">🔀 洗牌</button>
+          <button id="fc-list-btn" type="button" class="btn-pop bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs px-3 py-1.5 rounded-xl">📋 單字速覽表</button>
+        </div>
+      </div>
+
+      <!-- 3D 翻轉卡片 -->
+      <div class="max-w-md mx-auto perspective">
+        <div id="fc-card" class="card-3d relative w-full min-h-[290px] sm:min-h-[310px] cursor-pointer select-none">
+          <!-- 正面 -->
+          <div class="card-face absolute inset-0 bg-white rounded-3xl border-4 border-sky-200 shadow-lg p-5 flex flex-col items-center justify-between text-center">
+            <div class="w-full flex items-center justify-between text-xs font-bold">
+              <span id="fc-core-badge" class="hidden bg-amber-100 text-amber-800 px-2.5 py-0.5 rounded-full">⭐ Words to Know</span>
+              <span id="fc-done-badge" class="hidden bg-emerald-100 text-emerald-700 px-2.5 py-0.5 rounded-full ml-auto">✅ 已學會</span>
+            </div>
+            <div class="space-y-2 my-auto">
+              <div id="fc-emoji" class="text-6xl">👨‍🍳</div>
+              <div id="fc-word" class="font-en text-3xl sm:text-4xl font-bold text-slate-800">cook</div>
+              <div id="fc-phon" class="text-xs sm:text-sm font-bold text-slate-400">n. /kʊk/</div>
+            </div>
+            <div class="flex items-center gap-2 w-full justify-center pt-2">
+              <button id="fc-say-w" type="button" class="btn-pop bg-sky-500 hover:bg-sky-600 text-white font-bold text-sm px-4 py-2 rounded-2xl shadow">🔊 聽單字</button>
+              <button id="fc-say-ex" type="button" class="btn-pop bg-amber-400 hover:bg-amber-500 text-amber-950 font-bold text-sm px-4 py-2 rounded-2xl shadow">🗣️ 聽例句</button>
+            </div>
+          </div>
+          <!-- 背面 -->
+          <div class="card-face card-back absolute inset-0 bg-gradient-to-br from-amber-50 to-sky-50 rounded-3xl border-4 border-amber-300 shadow-lg p-5 flex flex-col items-center justify-between text-center">
+            <div class="text-xs font-black text-amber-700 bg-amber-100 px-3 py-0.5 rounded-full">中文解釋與例句</div>
+            <div class="space-y-3 my-auto w-full">
+              <div class="flex items-center justify-center gap-2">
+                <span id="fc-b-emoji" class="text-4xl">👨‍🍳</span>
+                <span id="fc-zh" class="text-2xl sm:text-3xl font-black text-amber-800">廚師</span>
+              </div>
+              <div class="bg-white/90 rounded-2xl p-3 border border-amber-200 space-y-1">
+                <div id="fc-ex-en" class="font-en text-base sm:text-lg font-bold text-slate-800"></div>
+                <div id="fc-ex-zh" class="text-xs sm:text-sm font-bold text-slate-500"></div>
+              </div>
+            </div>
+            <div class="flex items-center gap-2 w-full justify-center pt-2">
+              <button id="fc-b-say-w" type="button" class="btn-pop bg-sky-500 hover:bg-sky-600 text-white font-bold text-xs sm:text-sm px-3.5 py-2 rounded-2xl shadow">🔊 聽單字</button>
+              <button id="fc-b-say-ex" type="button" class="btn-pop bg-amber-400 hover:bg-amber-500 text-amber-950 font-bold text-xs sm:text-sm px-3.5 py-2 rounded-2xl shadow">🗣️ 聽例句</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 單字卡控制按鈕 -->
+      <div class="max-w-md mx-auto flex items-center justify-between gap-2">
+        <button id="fc-prev" type="button" class="btn-pop flex-1 bg-white hover:bg-slate-50 border-2 border-slate-200 font-black py-2.5 rounded-2xl shadow-sm">⬅️ 上一張</button>
+        <button id="fc-mark" type="button" class="btn-pop flex-1 bg-emerald-500 hover:bg-emerald-600 text-white font-black py-2.5 rounded-2xl shadow">✅ 我學會了</button>
+        <button id="fc-next" type="button" class="btn-pop flex-1 bg-white hover:bg-slate-50 border-2 border-slate-200 font-black py-2.5 rounded-2xl shadow-sm">下一張 ➡️</button>
+      </div>
+
+      <!-- 單字速覽表（可收合） -->
+      <div id="fc-list-box" class="hidden bg-white rounded-3xl p-4 border-2 border-sky-200 shadow-sm space-y-2">
+        <h3 class="text-sm font-black text-sky-800">📋 本課單字速覽（點一下即可發音並跳轉）</h3>
+        <div id="fc-list-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-2"></div>
+      </div>
+    </section>
+
+    <!-- ==================== 分頁二：課文朗讀 ==================== -->
+    <section id="sec-read" class="hidden space-y-4">
+      <div class="bg-white rounded-3xl p-4 border-2 border-emerald-200 shadow-sm flex flex-wrap items-center justify-between gap-2">
+        <div class="flex flex-wrap items-center gap-2">
+          <button id="rd-play-all" type="button" class="btn-pop bg-emerald-500 hover:bg-emerald-600 text-white font-black text-sm px-4 py-2 rounded-2xl shadow">▶️ 播放全文</button>
+          <button id="rd-stop" type="button" class="btn-pop bg-rose-100 hover:bg-rose-200 text-rose-700 font-bold text-sm px-3.5 py-2 rounded-2xl">⏹ 停止</button>
+        </div>
+        <div class="flex flex-wrap items-center gap-3 text-xs font-bold text-slate-700">
+          <label class="inline-flex items-center gap-1.5 cursor-pointer">
+            <input id="rd-show-zh" type="checkbox" checked class="accent-emerald-600 w-4 h-4" />顯示中文翻譯
+          </label>
+          <label class="inline-flex items-center gap-1.5 cursor-pointer">
+            <input id="rd-show-hl" type="checkbox" checked class="accent-amber-500 w-4 h-4" />標示重點／押韻字
+          </label>
+        </div>
+      </div>
+
+      <!-- Focus Question -->
+      <div id="rd-fq-box" class="hidden bg-sky-50 border-2 border-sky-200 rounded-3xl p-4 flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <span class="text-[11px] font-black bg-sky-200 text-sky-900 px-2.5 py-0.5 rounded-full">💡 Focus Question</span>
+          <div id="rd-fq-en" class="font-en text-base sm:text-lg font-bold text-slate-800 mt-1"></div>
+          <div id="rd-fq-zh" class="text-xs font-bold text-slate-500"></div>
+        </div>
+        <button id="rd-fq-say" type="button" class="btn-pop bg-sky-500 hover:bg-sky-600 text-white font-bold text-xs px-3.5 py-2 rounded-xl shadow">🔊 朗讀問題</button>
+      </div>
+
+      <!-- 課文段落列表 -->
+      <div id="rd-stanzas" class="grid grid-cols-1 md:grid-cols-2 gap-3.5"></div>
+    </section>
+
+    <!-- ==================== 分頁三：16 題小考 ==================== -->
+    <section id="sec-quiz" class="hidden space-y-4">
+      <!-- 封面與範圍選擇 -->
+      <div id="qz-cover" class="bg-white rounded-3xl p-5 border-2 border-amber-200 shadow-sm space-y-4 text-center">
+        <div class="text-4xl">✏️🌟</div>
+        <div>
+          <h2 class="text-xl font-black text-amber-800">16 題互動小考</h2>
+          <p class="text-xs sm:text-sm font-bold text-slate-500 mt-1">動態隨機出題：8 題拼字練習 ＋ 4 題英翻中 ＋ 4 題押韻／配對</p>
+        </div>
+
+        <div class="inline-flex flex-wrap justify-center gap-1.5 bg-amber-50 p-1.5 rounded-2xl border border-amber-200">
+          <button type="button" data-qscope="current" class="qs-btn btn-pop px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-black">📌 只考本課</button>
+          <button type="button" data-qscope="all" class="qs-btn btn-pop px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold">🔀 全部課文混合</button>
+          <button type="button" data-qscope="custom" class="qs-btn btn-pop px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold">☑️ 自選課文</button>
+        </div>
+
+        <div id="qz-custom-box" class="hidden flex flex-wrap justify-center gap-2 max-w-lg mx-auto"></div>
+
+        <div>
+          <button id="qz-start" type="button" class="btn-pop bg-amber-400 hover:bg-amber-500 text-amber-950 font-black text-base px-8 py-3 rounded-2xl shadow-md">🚀 開始挑戰！</button>
+        </div>
+      </div>
+
+      <!-- 作答畫面 -->
+      <div id="qz-play" class="hidden bg-white rounded-3xl p-5 border-2 border-sky-200 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-bold">
+          <div class="flex items-center gap-2">
+            <span id="qz-round-badge" class="bg-sky-100 text-sky-800 px-2.5 py-1 rounded-full font-black">第 1 回合</span>
+            <span id="qz-tag" class="bg-amber-100 text-amber-800 px-2.5 py-1 rounded-full font-black"></span>
+            <span id="qz-lesson-badge" class="bg-slate-100 text-slate-600 px-2.5 py-1 rounded-full"></span>
+          </div>
+          <div class="text-slate-600">
+            第 <span id="qz-num" class="font-en text-base text-sky-700">1</span> / <span id="qz-tot" class="font-en">16</span> 題 ｜ 得分：<span id="qz-sc" class="font-en text-emerald-600">0</span>
+          </div>
+        </div>
+        <div class="w-full bg-slate-100 h-2.5 rounded-full overflow-hidden">
+          <div id="qz-bar" class="bg-sky-500 h-full transition-all duration-300" style="width:0%"></div>
+        </div>
+
+        <div id="qz-prompt" class="text-center space-y-2.5 py-2"></div>
+        <div id="qz-body"></div>
+
+        <div id="qz-fb" class="hidden rounded-2xl p-3.5 text-sm font-bold anim-pop flex flex-wrap items-center justify-between gap-2">
+          <div id="qz-fb-text"></div>
+          <button id="qz-next" type="button" class="btn-pop bg-sky-500 hover:bg-sky-600 text-white font-black px-5 py-2 rounded-xl shadow">下一題 ➡️</button>
+        </div>
+      </div>
+
+      <!-- 結算畫面 -->
+      <div id="qz-end" class="hidden bg-white rounded-3xl p-6 border-2 border-emerald-200 shadow-sm text-center space-y-4 anim-pop">
+        <div id="qz-end-emoji" class="text-5xl">🎉</div>
+        <h3 class="text-2xl font-black text-emerald-800">測驗完成！</h3>
+        <div class="text-lg font-bold text-slate-700">
+          你答對了 <span id="qz-end-sc" class="font-en text-3xl text-emerald-600">0</span> / <span id="qz-end-tot" class="font-en">16</span> 題！
+        </div>
+        <div id="qz-end-msg" class="text-sm font-bold text-slate-500"></div>
+        <div class="flex flex-wrap justify-center gap-2.5 pt-2">
+          <button id="qz-retry" type="button" class="hidden btn-pop bg-rose-500 hover:bg-rose-600 text-white font-black px-5 py-2.5 rounded-2xl shadow">🔁 重練錯題</button>
+          <button id="qz-new" type="button" class="btn-pop bg-amber-400 hover:bg-amber-500 text-amber-950 font-black px-5 py-2.5 rounded-2xl shadow">🎲 隨機產生新題目</button>
+          <button id="qz-back" type="button" class="btn-pop bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold px-5 py-2.5 rounded-2xl">⚙️ 切換考題範圍</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 分頁四：趣味延伸 ==================== -->
+    <section id="sec-fun" class="hidden space-y-4">
+      <div class="flex justify-center gap-2">
+        <button id="fun-tab-match" type="button" class="btn-pop px-4 py-2 rounded-2xl border-2 text-sm font-black bg-purple-500 border-purple-600 text-white shadow">🎵 配對遊戲</button>
+        <button id="fun-tab-cards" type="button" class="btn-pop px-4 py-2 rounded-2xl border-2 text-sm font-bold bg-white border-amber-200 text-amber-800">🎨 互動小卡</button>
+      </div>
+
+      <!-- 子功能 A：配對遊戲 -->
+      <div id="fun-match" class="space-y-3.5">
+        <div class="bg-white rounded-3xl p-4 shadow-sm border-2 border-purple-200 space-y-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 id="rm-title" class="text-lg font-black text-purple-800">🎵 押韻配對樂</h2>
+              <p id="rm-sub" class="text-xs sm:text-sm text-slate-500">先點左邊、再點右邊配成一對！點字就會發音喔！</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="bg-purple-100 text-purple-800 font-bold text-xs px-3 py-1.5 rounded-xl">配對：<span id="rm-cnt" class="font-en">0</span> / <span id="rm-tot" class="font-en">8</span></span>
+              <button id="rm-reset" type="button" class="btn-pop bg-sky-500 hover:bg-sky-600 text-white font-bold text-xs px-3 py-1.5 rounded-xl shadow">🔄 重新開始</button>
+            </div>
+          </div>
+          <div class="inline-flex bg-purple-50 p-1 rounded-xl border border-purple-200 gap-1">
+            <button id="rm-scope-curr" type="button" class="btn-pop px-3 py-1 rounded-lg text-xs font-black bg-purple-500 text-white">📌 本課配對</button>
+            <button id="rm-scope-all" type="button" class="btn-pop px-3 py-1 rounded-lg text-xs font-bold text-purple-700 hover:bg-purple-100">🔀 全部課文押韻混合</button>
+          </div>
+        </div>
+        <div id="rm-win" class="hidden bg-gradient-to-r from-emerald-400 to-teal-400 text-white rounded-3xl p-4 text-center shadow-md anim-pop">
+          <div class="text-3xl">🎉🌟🎉</div>
+          <div class="text-lg font-black mt-0.5">太厲害了！所有卡片全部配對成功！</div>
+        </div>
+        <div class="grid grid-cols-2 gap-3 sm:gap-5 max-w-xl mx-auto">
+          <div class="space-y-2">
+            <div id="rm-l-hdr" class="text-center text-xs font-black text-purple-700 bg-purple-100 py-1 rounded-full">⬅️ 左邊單字</div>
+            <div id="rm-left" class="space-y-2"></div>
+          </div>
+          <div class="space-y-2">
+            <div id="rm-r-hdr" class="text-center text-xs font-black text-pink-700 bg-pink-100 py-1 rounded-full">➡️ 右邊配對</div>
+            <div id="rm-right" class="space-y-2"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 子功能 B：互動小卡產生器（L1～L4） -->
+      <div id="fun-cards" class="hidden space-y-4">
+        <div class="flex flex-wrap justify-center gap-2">
+          <button type="button" data-cc="dream" class="cc-btn btn-pop px-3.5 py-2 rounded-2xl border-2 text-xs sm:text-sm font-black">🌟 夢想小卡 (L1)</button>
+          <button type="button" data-cc="season" class="cc-btn btn-pop px-3.5 py-2 rounded-2xl border-2 text-xs sm:text-sm font-bold">🌸 四季觀察卡 (L2)</button>
+          <button type="button" data-cc="hero" class="cc-btn btn-pop px-3.5 py-2 rounded-2xl border-2 text-xs sm:text-sm font-bold">👷 社區英雄卡 (L3)</button>
+          <button type="button" data-cc="animal" class="cc-btn btn-pop px-3.5 py-2 rounded-2xl border-2 text-xs sm:text-sm font-bold">🦒 動物動作卡 (L4)</button>
+        </div>
+
+        <!-- 卡片 1：L1 夢想小卡 -->
+        <div id="cc-dream" class="bg-white rounded-3xl p-5 shadow-sm border-2 border-amber-200 grid grid-cols-1 md:grid-cols-2 gap-5 items-start">
+          <div class="space-y-3">
+            <h3 class="text-lg font-black text-amber-800">🌟 我的夢想小卡（What Would You Like to Be?）</h3>
+            <div>
+              <label class="block text-xs font-bold text-slate-600 mb-1">1️⃣ 你的英文名字：</label>
+              <input id="dr-name" type="text" maxlength="20" value="Alex" class="w-full px-3 py-2 rounded-xl border-2 border-amber-200 font-en font-bold" />
+            </div>
+            <div>
+              <div class="text-xs font-bold text-slate-600 mb-1">2️⃣ 選擇夢想職業：</div>
+              <div id="dr-jobs" class="grid grid-cols-3 gap-1.5"></div>
+            </div>
+          </div>
+          <div class="space-y-3">
+            <div class="rounded-3xl p-5 text-center border-4 border-white shadow-lg bg-gradient-to-br from-amber-200 via-yellow-100 to-pink-200 space-y-2.5">
+              <div id="dr-emoji" class="text-5xl">👨‍🍳</div>
+              <div id="dr-en" class="font-en text-lg sm:text-xl font-bold text-slate-800"></div>
+              <div id="dr-zh" class="text-xs sm:text-sm font-bold text-slate-600 bg-white/80 rounded-xl py-1.5 px-3"></div>
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <button id="dr-say" type="button" class="btn-pop bg-sky-500 hover:bg-sky-600 text-white font-bold py-2.5 rounded-2xl text-sm shadow">🔊 朗讀小卡</button>
+              <button id="dr-copy" type="button" class="btn-pop bg-emerald-500 hover:bg-emerald-600 text-white font-bold py-2.5 rounded-2xl text-sm shadow">📋 複製文字</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 卡片 2：L2 四季觀察卡 -->
+        <div id="cc-season" class="hidden bg-white rounded-3xl p-5 shadow-sm border-2 border-emerald-200 grid grid-cols-1 md:grid-cols-2 gap-5 items-start">
+          <div class="space-y-3">
+            <h3 class="text-lg font-black text-emerald-800">🌸🍂 我的四季觀察卡（Spring and Fall）</h3>
+            <div>
+              <label class="block text-xs font-bold text-emerald-700 mb-1">🌸 春天看到什麼（See ___ in spring.）：</label>
+              <input id="se-sp" type="text" maxlength="20" value="flowers" class="w-full px-3 py-1.5 rounded-xl border-2 border-emerald-200 font-en font-bold" />
+              <div id="se-sp-chips" class="flex flex-wrap gap-1 mt-1.5"></div>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-orange-700 mb-1">🍂 秋天看到什麼（See ___ in fall.）：</label>
+              <input id="se-fa" type="text" maxlength="20" value="pumpkins" class="w-full px-3 py-1.5 rounded-xl border-2 border-orange-200 font-en font-bold" />
+              <div id="se-fa-chips" class="flex flex-wrap gap-1 mt-1.5"></div>
+            </div>
+          </div>
+          <div class="space-y-3">
+            <div class="rounded-3xl p-5 text-center border-4 border-white shadow-lg bg-gradient-to-br from-emerald-100 via-amber-50 to-orange-200 space-y-2.5">
+              <div class="text-4xl">🌸🍂</div>
+              <div id="se-en" class="font-en text-lg sm:text-xl font-bold text-slate-800 whitespace-pre-line"></div>
+              <div id="se-zh" class="text-xs sm:text-sm font-bold text-slate-600 bg-white/80 rounded-xl py-1.5 px-3 whitespace-pre-line"></div>
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <button id="se-say" type="button" class="btn-pop bg-sky-500 hover:bg-sky-600 text-white font-bold py-2.5 rounded-2xl text-sm shadow">🔊 朗讀小卡</button>
+              <button id="se-copy" type="button" class="btn-pop bg-emerald-500 hover:bg-emerald-600 text-white font-bold py-2.5 rounded-2xl text-sm shadow">📋 複製文字</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 卡片 3：L3 社區英雄卡 -->
+        <div id="cc-hero" class="hidden bg-white rounded-3xl p-5 shadow-sm border-2 border-sky-200 grid grid-cols-1 md:grid-cols-2 gap-5 items-start">
+          <div class="space-y-3">
+            <h3 class="text-lg font-black text-sky-800">👷‍♂️ 我的社區英雄卡（I Am a Community Worker）</h3>
+            <div id="hr-jobs" class="grid grid-cols-4 gap-1.5"></div>
+            <div>
+              <label class="block text-xs font-bold text-slate-600 mb-1">原因（Because I can ...）：</label>
+              <input id="hr-reason" type="text" maxlength="40" value="help sick people" class="w-full px-3 py-1.5 rounded-xl border-2 border-sky-200 font-en font-bold" />
+            </div>
+          </div>
+          <div class="space-y-3">
+            <div class="rounded-3xl p-5 text-center border-4 border-white shadow-lg bg-gradient-to-br from-sky-200 via-cyan-100 to-indigo-200 space-y-2.5">
+              <div id="hr-emoji" class="text-5xl">👨‍⚕️</div>
+              <div id="hr-en" class="font-en text-lg font-bold text-slate-800"></div>
+              <div id="hr-zh" class="text-xs sm:text-sm font-bold text-slate-600 bg-white/80 rounded-xl py-1.5 px-3"></div>
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <button id="hr-say" type="button" class="btn-pop bg-sky-500 hover:bg-sky-600 text-white font-bold py-2.5 rounded-2xl text-sm shadow">🔊 朗讀小卡</button>
+              <button id="hr-copy" type="button" class="btn-pop bg-emerald-500 hover:bg-emerald-600 text-white font-bold py-2.5 rounded-2xl text-sm shadow">📋 複製文字</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 卡片 4：L4 動物動作卡 -->
+        <div id="cc-animal" class="hidden bg-white rounded-3xl p-5 shadow-sm border-2 border-orange-200 grid grid-cols-1 md:grid-cols-2 gap-5 items-start">
+          <div class="space-y-3">
+            <h3 class="text-lg font-black text-orange-800">🦒 我的動物動作卡（Animals Can Move）</h3>
+            <div>
+              <label class="block text-xs font-bold text-amber-800 mb-1">1️⃣ 動物（Animal）：</label>
+              <input id="an-in" type="text" maxlength="20" value="camel" class="w-full px-3 py-1.5 rounded-xl border-2 border-amber-200 font-en font-bold" />
+              <div id="an-chips" class="flex flex-wrap gap-1 mt-1.5"></div>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-emerald-800 mb-1">2️⃣ 動作（Action）：</label>
+              <input id="ac-in" type="text" maxlength="20" value="walk" class="w-full px-3 py-1.5 rounded-xl border-2 border-emerald-200 font-en font-bold" />
+              <div id="ac-chips" class="flex flex-wrap gap-1 mt-1.5"></div>
+            </div>
+          </div>
+          <div class="space-y-3">
+            <div class="rounded-3xl p-5 text-center border-4 border-white shadow-lg bg-gradient-to-br from-amber-200 via-orange-100 to-emerald-200 space-y-2.5">
+              <div id="an-emoji" class="text-5xl">🐪</div>
+              <div id="an-en" class="font-en text-2xl font-bold text-slate-800"></div>
+              <div id="an-zh" class="text-sm font-bold text-slate-600 bg-white/80 rounded-xl py-1.5 px-3"></div>
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <button id="an-say" type="button" class="btn-pop bg-sky-500 hover:bg-sky-600 text-white font-bold py-2.5 rounded-2xl text-sm shadow">🔊 朗讀小卡</button>
+              <button id="an-copy" type="button" class="btn-pop bg-emerald-500 hover:bg-emerald-600 text-white font-bold py-2.5 rounded-2xl text-sm shadow">📋 複製文字</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 手機版底部固定導覽列 -->
+  <nav class="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur border-t-2 border-amber-200 px-2 py-1.5 grid grid-cols-4 gap-1 shadow-lg">
+    <button type="button" data-tab="cards" class="nav-btn btn-pop flex flex-col items-center py-1 rounded-xl text-[11px] font-black"><span class="text-lg">🃏</span>單字卡</button>
+    <button type="button" data-tab="read" class="nav-btn btn-pop flex flex-col items-center py-1 rounded-xl text-[11px] font-bold"><span class="text-lg">📖</span>課文</button>
+    <button type="button" data-tab="quiz" class="nav-btn btn-pop flex flex-col items-center py-1 rounded-xl text-[11px] font-bold"><span class="text-lg">✏️</span>小考</button>
+    <button type="button" data-tab="fun" class="nav-btn btn-pop flex flex-col items-center py-1 rounded-xl text-[11px] font-bold"><span class="text-lg">🎮</span>趣味</button>
+  </nav>
+
+  <!-- 輕提示 Toast -->
+  <div id="toast" class="hidden fixed top-20 left-1/2 -translate-x-1/2 z-50 bg-slate-800 text-white text-xs sm:text-sm font-bold px-4 py-2 rounded-full shadow-lg"></div>
+
+  <script>
+    (() => {
+      /* ================================================================
+         1. 課文資料庫（LESSONS 陣列 — 未來新增課文直接往下擴充）
+      ================================================================ */
+      const LESSONS = [
+        {
+          id: 'L1', date: '2026/11/28', icon: '🌟', defaultCard: 'dream',
+          title: 'What Would You Like to Be?', subtitle: '小小夢想家（7 段英文韻文）',
+          stanzas: [
+            { title: '第 1 段 · 小廚師', emoji: '👨‍🍳', hl: ['cook','book','stew','look'], lines: [
+              { en: "I'll be a cook", zh: '我要當一名廚師' },
+              { en: 'without a book.', zh: '不用看食譜書。' },
+              { en: "I'll test my stew", zh: '我會品嚐我的燉菜' },
+              { en: 'and take a look.', zh: '再仔細看一看。' },
+            ]},
+            { title: '第 2 段 · 遊戲設計師', emoji: '🎮', hl: ['games','names','fantasy','me'], lines: [
+              { en: "I'll write games", zh: '我要設計遊戲' },
+              { en: 'with crazy names.', zh: '取超酷炫的名字。' },
+              { en: "It's fantasy.", zh: '這是奇幻世界。' },
+              { en: 'Come play with me!', zh: '快來跟我一起玩！' },
+            ]},
+            { title: '第 3 段 · 天文學家', emoji: '🪐', hl: ['Why','sky','things','rings'], lines: [
+              { en: 'I\'ll ask, "Why?"', zh: '我會問：「為什麼？」' },
+              { en: 'when I search the sky.', zh: '當我探索天空時。' },
+              { en: "I'll find things,", zh: '我會發現新事物，' },
+              { en: "like Saturn's rings.", zh: '像是土星的光環。' },
+            ]},
+            { title: '第 4 段 · 獸醫', emoji: '🩺', hl: ['vet','pet','cats','bats'], lines: [
+              { en: "I'll be a vet", zh: '我要當一名獸醫' },
+              { en: 'and help your pet.', zh: '幫助你的寵物。' },
+              { en: "I'll help sick cats,", zh: '我會醫治生病的貓咪，' },
+              { en: 'and dogs and bats.', zh: '還有狗狗和蝙蝠。' },
+            ]},
+            { title: '第 5 段 · 漫畫家', emoji: '🎨', hl: ['draw','book','fail','jail'], lines: [
+              { en: "I'll draw a book.", zh: '我要畫一本書。' },
+              { en: 'Come take a look!', zh: '快來看一看！' },
+              { en: 'The bad guys fail', zh: '壞人們會失敗' },
+              { en: 'and go to jail.', zh: '然後被關進監獄。' },
+            ]},
+            { title: '第 6 段 · 修車廠老闆', emoji: '🔧', hl: ['shop','stop','all','ball'], lines: [
+              { en: "I'll run a shop", zh: '我要開一家修車店' },
+              { en: 'for cars that stop.', zh: '專修拋錨的車子。' },
+              { en: "I'll fix them all", zh: '我會全部修好' },
+              { en: 'and have a ball!', zh: '而且玩得超開心！' },
+            ]},
+            { title: '第 7 段 · 夢想無限', emoji: '🌍', hl: ['open','me','world','be'], lines: [
+              { en: 'The world is open', zh: '世界是敞開的' },
+              { en: 'to you and me.', zh: '對你和我都是。' },
+              { en: 'What in the world', zh: '在這個世界上' },
+              { en: 'would you like to be?', zh: '你想成為什麼呢？' },
+            ]},
+          ],
+          vocab: [
+            { w: 'cook', p: 'n. /kʊk/', zh: '廚師', e: '👨‍🍳', ex: "I'll be a cook without a book.", exZh: '我要當不用看食譜的廚師。' },
+            { w: 'book', p: 'n. /bʊk/', zh: '書本', e: '📖', ex: "I'll draw a book.", exZh: '我要畫一本書。' },
+            { w: 'stew', p: 'n. /stuː/', zh: '燉菜', e: '🍲', ex: "I'll test my stew.", exZh: '我會品嚐我的燉菜。' },
+            { w: 'games', p: 'n. /ɡeɪmz/', zh: '遊戲', e: '🎮', ex: "I'll write games with crazy names.", exZh: '我要寫出取瘋狂名字的遊戲。' },
+            { w: 'fantasy', p: 'n. /ˈfæntəsi/', zh: '奇幻故事', e: '🦄', ex: "It's fantasy. Come play with me!", exZh: '這是奇幻世界，快來跟我玩！' },
+            { w: 'sky', p: 'n. /skaɪ/', zh: '天空', e: '🌌', ex: 'I search the sky.', exZh: '我探索天空。' },
+            { w: 'Saturn', p: 'n. /ˈsætərn/', zh: '土星', e: '🪐', ex: "I'll find things like Saturn's rings.", exZh: '我會發現像土星光環的事物。' },
+            { w: 'vet', p: 'n. /vet/', zh: '獸醫', e: '🩺', ex: "I'll be a vet and help your pet.", exZh: '我要當獸醫幫助你的寵物。' },
+            { w: 'pet', p: 'n. /pet/', zh: '寵物', e: '🐶', ex: 'I love my pet.', exZh: '我愛我的寵物。' },
+            { w: 'bats', p: 'n. /bæts/', zh: '蝙蝠', e: '🦇', ex: "I'll help sick cats, and dogs and bats.", exZh: '我會醫治生病的貓、狗和蝙蝠。' },
+            { w: 'draw', p: 'v. /drɔː/', zh: '畫畫', e: '🎨', ex: "I'll draw a book.", exZh: '我要畫一本書。' },
+            { w: 'jail', p: 'n. /dʒeɪl/', zh: '監獄', e: '🏛️', ex: 'The bad guys go to jail.', exZh: '壞人被關進監獄。' },
+            { w: 'shop', p: 'n. /ʃɑːp/', zh: '商店、修車廠', e: '🏪', ex: "I'll run a shop for cars.", exZh: '我要開一家修車店。' },
+            { w: 'fix', p: 'v. /fɪks/', zh: '修理', e: '🔧', ex: "I'll fix them all.", exZh: '我會把它們全部修好。' },
+            { w: 'world', p: 'n. /wɜːrld/', zh: '世界', e: '🌍', ex: 'The world is open to you and me.', exZh: '世界對你和我都是敞開的。' },
+            { w: 'open', p: 'adj. /ˈoʊpən/', zh: '敞開的', e: '🚪', ex: 'The world is open.', exZh: '世界是敞開的。' },
+          ],
+          rhymes: [
+            { a: 'cook', b: 'book', snd: '/ʊk/' }, { a: 'games', b: 'names', snd: '/eɪmz/' },
+            { a: 'why', b: 'sky', snd: '/aɪ/' }, { a: 'things', b: 'rings', snd: '/ɪŋz/' },
+            { a: 'vet', b: 'pet', snd: '/et/' }, { a: 'cats', b: 'bats', snd: '/æts/' },
+            { a: 'fail', b: 'jail', snd: '/eɪl/' }, { a: 'shop', b: 'stop', snd: '/ɑp/' },
+            { a: 'all', b: 'ball', snd: '/ɔːl/' },
+          ],
+        },
+        {
+          id: 'L2', date: '2026/11/29', icon: '🌸', defaultCard: 'season',
+          title: 'Spring and Fall', subtitle: '春天與秋天（Written by Gabriel Harper）',
+          fq: { en: 'How are spring and fall the same and different?', zh: '春天和秋天有什麼相同和不同的地方？' },
+          stanzas: [
+            { title: '第 1 組 · 樹葉', emoji: '🍃🍁', hl: ['leaves','spring','fall'], lines: [
+              { en: 'See leaves in spring.', zh: '在春天看見綠葉。' },
+              { en: 'See leaves in fall.', zh: '在秋天看見落葉。' },
+            ]},
+            { title: '第 2 組 · 小鳥', emoji: '🐦', hl: ['birds','spring','fall'], lines: [
+              { en: 'See birds in spring.', zh: '在春天看見小鳥。' },
+              { en: 'See birds in fall.', zh: '在秋天看見小鳥。' },
+            ]},
+            { title: '第 3 組 · 玉米', emoji: '🌽', hl: ['corn','spring','fall'], lines: [
+              { en: 'See corn in spring.', zh: '在春天看見玉米嫩芽。' },
+              { en: 'See corn in fall.', zh: '在秋天看見成熟的玉米。' },
+            ]},
+            { title: '第 4 組 · 看見我', emoji: '🧒', hl: ['me','spring','fall'], lines: [
+              { en: 'See me in spring.', zh: '在春天看見我。' },
+              { en: 'See me in fall!', zh: '在秋天看見我！' },
+            ]},
+          ],
+          vocab: [
+            { w: 'birds', p: 'n. /bɜːrdz/', zh: '小鳥們', e: '🐦', core: true, ex: 'See birds in spring.', exZh: '在春天看見小鳥。' },
+            { w: 'corn', p: 'n. /kɔːrn/', zh: '玉米', e: '🌽', core: true, ex: 'See corn in fall.', exZh: '在秋天看見玉米。' },
+            { w: 'fall', p: 'n. /fɔːl/', zh: '秋天', e: '🍂', core: true, ex: 'See leaves in fall.', exZh: '在秋天看見落葉。' },
+            { w: 'leaves', p: 'n. /liːvz/', zh: '樹葉們', e: '🍃', core: true, ex: 'See leaves in spring.', exZh: '在春天看見樹葉。' },
+            { w: 'see', p: 'v. /siː/', zh: '看見', e: '👀', core: true, ex: 'See me in spring.', exZh: '在春天看見我。' },
+            { w: 'spring', p: 'n. /sprɪŋ/', zh: '春天', e: '🌸', core: true, ex: 'See birds in spring.', exZh: '在春天看見小鳥。' },
+            { w: 'same', p: 'adj. /seɪm/', zh: '相同的', e: '🤝', ex: 'How are they the same?', exZh: '它們有什麼相同之處？' },
+            { w: 'different', p: 'adj. /ˈdɪfrənt/', zh: '不同的', e: '🔀', ex: 'Spring and fall are different.', exZh: '春天和秋天不一樣。' },
+            { w: 'season', p: 'n. /ˈsiːzn/', zh: '季節', e: '🗓️', ex: 'Spring is a warm season.', exZh: '春天是溫暖的季節。' },
+            { w: 'summer', p: 'n. /ˈsʌmər/', zh: '夏天', e: '☀️', ex: 'Summer is hot.', exZh: '夏天很熱。' },
+            { w: 'winter', p: 'n. /ˈwɪntər/', zh: '冬天', e: '⛄', ex: 'Winter is cold.', exZh: '冬天很冷。' },
+            { w: 'year', p: 'n. /jɪr/', zh: '一年', e: '📅', ex: 'There are four seasons in a year.', exZh: '一年有四個季節。' },
+          ],
+          rhymes: [
+            { a: 'spring', b: 'sing', snd: '/ɪŋ/' }, { a: 'fall', b: 'tall', snd: '/ɔːl/' },
+            { a: 'see', b: 'me', snd: '/iː/' }, { a: 'corn', b: 'born', snd: '/ɔːrn/' },
+            { a: 'birds', b: 'words', snd: '/ɜːrdz/' }, { a: 'me', b: 'tree', snd: '/iː/' },
+          ],
+        },
+        {
+          id: 'L3', date: '2026/11/29', icon: '👷', defaultCard: 'hero',
+          title: 'I Am a Community Worker', subtitle: '我是社區工作者（Written by Craig Frederick）',
+          fq: { en: 'Who are community workers?', zh: '誰是社區工作者呢？' },
+          stanzas: [
+            { title: '第 1 組 · 醫護人員', emoji: '👨‍⚕️👩‍⚕️', hl: ['doctor','nurse'], lines: [
+              { en: 'I am a doctor.', zh: '我是一名醫生。' },
+              { en: 'I am a nurse.', zh: '我是一名護理師。' },
+            ]},
+            { title: '第 2 組 · 守護安全', emoji: '👨‍🚒👮', hl: ['firefighter','police officer'], lines: [
+              { en: 'I am a firefighter.', zh: '我是一名消防員。' },
+              { en: 'I am a police officer.', zh: '我是一名警察。' },
+            ]},
+            { title: '第 3 組 · 飛翔與動物', emoji: '👨‍✈️🩺', hl: ['pilot','vet'], lines: [
+              { en: 'I am a pilot.', zh: '我是一名飛行員。' },
+              { en: 'I am a vet.', zh: '我是一名獸醫。' },
+            ]},
+            { title: '第 4 組 · 建設與教育', emoji: '👷👩‍🏫', hl: ['construction worker','teacher'], lines: [
+              { en: 'I am a construction worker.', zh: '我是一名建築工人。' },
+              { en: 'I am a teacher.', zh: '我是一名老師。' },
+            ]},
+          ],
+          vocab: [
+            { w: 'construction worker', p: 'n. /kənˈstrʌkʃn ˈwɜːrkər/', zh: '建築工人', e: '👷', core: true, ex: 'I am a construction worker.', exZh: '我是一名建築工人。' },
+            { w: 'doctor', p: 'n. /ˈdɑːktər/', zh: '醫生', e: '👨‍⚕️', core: true, ex: 'I am a doctor.', exZh: '我是一名醫生。' },
+            { w: 'firefighter', p: 'n. /ˈfaɪərfaɪtər/', zh: '消防員', e: '👨‍🚒', core: true, ex: 'I am a firefighter.', exZh: '我是一名消防員。' },
+            { w: 'nurse', p: 'n. /nɜːrs/', zh: '護理師', e: '👩‍⚕️', core: true, ex: 'I am a nurse.', exZh: '我是一名護理師。' },
+            { w: 'pilot', p: 'n. /ˈpaɪlət/', zh: '飛行員', e: '👨‍✈️', core: true, ex: 'I am a pilot.', exZh: '我是一名飛行員。' },
+            { w: 'police officer', p: 'n. /pəˈliːs ˈɔːfɪsər/', zh: '警察', e: '👮', core: true, ex: 'I am a police officer.', exZh: '我是一名警察。' },
+            { w: 'vet', p: 'n. /vet/', zh: '獸醫', e: '🩺', ex: 'I am a vet.', exZh: '我是一名獸醫。' },
+            { w: 'teacher', p: 'n. /ˈtiːtʃər/', zh: '老師', e: '👩‍🏫', ex: 'I am a teacher.', exZh: '我是一名老師。' },
+            { w: 'community', p: 'n. /kəˈmjuːnəti/', zh: '社區', e: '🏘️', ex: 'We help our community.', exZh: '我們幫助我們的社區。' },
+            { w: 'worker', p: 'n. /ˈwɜːrkər/', zh: '工作者', e: '🧑‍🔧', ex: 'I am a community worker.', exZh: '我是一名社區工作者。' },
+            { w: 'help', p: 'v. /help/', zh: '幫助', e: '🤝', ex: 'Community workers help us.', exZh: '社區工作者幫助我們。' },
+            { w: 'grow up', p: 'v. /ɡroʊ ʌp/', zh: '長大', e: '🌱', ex: 'What do you want to be when you grow up?', exZh: '你長大後想成為什麼？' },
+          ],
+          rhymes: [{ a: 'vet', b: 'pet', snd: '/et/' }, { a: 'nurse', b: 'purse', snd: '/ɜːrs/' }],
+          matchMode: { title: '🦸 社區英雄任務配對樂', sub: '點左邊英文職業、再點右邊對應工作任務配成一對！', lHdr: '⬅️ 社區工作者', rHdr: '➡️ 工作任務' },
+          matchPairs: [
+            { a: 'doctor', b: '🏥 幫病人看病', sayA: 'doctor', desc: '醫生幫生病的人看病。' },
+            { a: 'nurse', b: '💉 細心照顧病人', sayA: 'nurse', desc: '護理師細心照顧病人。' },
+            { a: 'firefighter', b: '🚒 撲滅大火救人', sayA: 'firefighter', desc: '消防員撲滅大火保護大家。' },
+            { a: 'police officer', b: '🚔 維持治安保護安全', sayA: 'police officer', desc: '警察維持社區安全。' },
+            { a: 'pilot', b: '✈️ 駕駛飛機飛上天', sayA: 'pilot', desc: '飛行員駕駛飛機帶大家旅行。' },
+            { a: 'vet', b: '🐶 治療生病的動物', sayA: 'vet', desc: '獸醫治療生病的寵物和動物。' },
+            { a: 'construction worker', b: '🏗️ 建造房屋與道路', sayA: 'construction worker', desc: '建築工人建造房屋和道路。' },
+            { a: 'teacher', b: '🏫 教導學生新知識', sayA: 'teacher', desc: '老師在學校教導學生。' },
+          ],
+        },
+        {
+          id: 'L4', date: '2026/11/29', icon: '🦒', defaultCard: 'animal',
+          title: 'Animals Can Move', subtitle: '動物會怎麼移動（Written by Pam Bull）',
+          fq: { en: 'How can these animals move?', zh: '這些動物會怎麼移動呢？' },
+          stanzas: [
+            { title: '第 1 組 · 走路與奔跑', emoji: '🐪🐎', hl: ['camel','walk','horse','run'], lines: [
+              { en: 'The camel can walk.', zh: '駱駝會走路。' },
+              { en: 'The horse can run.', zh: '馬兒會奔跑。' },
+            ]},
+            { title: '第 2 組 · 滑行與跳躍', emoji: '🐍🐇', hl: ['snake','slither','rabbit','hop'], lines: [
+              { en: 'The snake can slither.', zh: '蛇會蜿蜒滑行。' },
+              { en: 'The rabbit can hop.', zh: '兔子會跳躍。' },
+            ]},
+            { title: '第 3 組 · 游泳與飛翔', emoji: '🐻‍❄️🐦', hl: ['polar bear','swim','bird','fly'], lines: [
+              { en: 'The polar bear can swim.', zh: '北極熊會游泳。' },
+              { en: 'The bird can fly.', zh: '小鳥會飛翔。' },
+            ]},
+            { title: '第 4 組 · 爬行與提問', emoji: '🐛🦒', hl: ['bug','crawl','animals','move'], lines: [
+              { en: 'The bug can crawl.', zh: '小蟲會爬行。' },
+              { en: 'How can these animals move?', zh: '這些動物會怎麼移動呢？' },
+            ]},
+          ],
+          vocab: [
+            { w: 'camel', p: 'n. /ˈkæml/', zh: '駱駝', e: '🐪', core: true, ex: 'The camel can walk.', exZh: '駱駝會走路。' },
+            { w: 'walk', p: 'v. /wɔːk/', zh: '走路', e: '🚶', core: true, ex: 'The camel can walk.', exZh: '駱駝會走路。' },
+            { w: 'horse', p: 'n. /hɔːrs/', zh: '馬', e: '🐎', core: true, ex: 'The horse can run.', exZh: '馬兒會奔跑。' },
+            { w: 'run', p: 'v. /rʌn/', zh: '奔跑', e: '🏃', core: true, ex: 'The horse can run.', exZh: '馬兒會奔跑。' },
+            { w: 'snake', p: 'n. /sneɪk/', zh: '蛇', e: '🐍', core: true, ex: 'The snake can slither.', exZh: '蛇會蜿蜒滑行。' },
+            { w: 'slither', p: 'v. /ˈslɪðər/', zh: '蜿蜒滑行', e: '〰️', core: true, ex: 'The snake can slither.', exZh: '蛇會蜿蜒滑行。' },
+            { w: 'rabbit', p: 'n. /ˈræbɪt/', zh: '兔子', e: '🐇', core: true, ex: 'The rabbit can hop.', exZh: '兔子會跳躍。' },
+            { w: 'hop', p: 'v. /hɑːp/', zh: '跳躍', e: '🦘', core: true, ex: 'The rabbit can hop.', exZh: '兔子會跳躍。' },
+            { w: 'polar bear', p: 'n. /ˈpoʊlər ber/', zh: '北極熊', e: '🐻‍❄️', core: true, ex: 'The polar bear can swim.', exZh: '北極熊會游泳。' },
+            { w: 'swim', p: 'v. /swɪm/', zh: '游泳', e: '🏊', core: true, ex: 'The polar bear can swim.', exZh: '北極熊會游泳。' },
+            { w: 'bird', p: 'n. /bɜːrd/', zh: '小鳥', e: '🐦', core: true, ex: 'The bird can fly.', exZh: '小鳥會飛翔。' },
+            { w: 'fly', p: 'v. /flaɪ/', zh: '飛翔', e: '🪽', core: true, ex: 'The bird can fly.', exZh: '小鳥會飛翔。' },
+            { w: 'bug', p: 'n. /bʌɡ/', zh: '小蟲', e: '🐛', core: true, ex: 'The bug can crawl.', exZh: '小蟲會爬行。' },
+            { w: 'crawl', p: 'v. /krɔːl/', zh: '爬行', e: '🐾', core: true, ex: 'The bug can crawl.', exZh: '小蟲會爬行。' },
+            { w: 'animals', p: 'n. /ˈænɪmlz/', zh: '動物們', e: '🦒', ex: 'How can these animals move?', exZh: '這些動物會怎麼移動呢？' },
+            { w: 'move', p: 'v. /muːv/', zh: '移動', e: '💨', ex: 'How can these animals move?', exZh: '這些動物會怎麼移動呢？' },
+          ],
+          rhymes: [
+            { a: 'run', b: 'sun', snd: '/ʌn/' }, { a: 'hop', b: 'stop', snd: '/ɑp/' },
+            { a: 'fly', b: 'sky', snd: '/aɪ/' }, { a: 'bug', b: 'hug', snd: '/ʌɡ/' },
+          ],
+          matchMode: { title: '🐾 動物動作配對樂', sub: '先點左邊動物、再點右邊對應移動方式配成一對！', lHdr: '⬅️ 動物', rHdr: '➡️ 移動方式' },
+          matchPairs: [
+            { a: 'camel', b: 'walk 走路', sayA: 'camel', sayB: 'walk', desc: 'The camel can walk.（駱駝會走路。）' },
+            { a: 'horse', b: 'run 奔跑', sayA: 'horse', sayB: 'run', desc: 'The horse can run.（馬兒會奔跑。）' },
+            { a: 'snake', b: 'slither 蜿蜒滑行', sayA: 'snake', sayB: 'slither', desc: 'The snake can slither.（蛇會蜿蜒滑行。）' },
+            { a: 'rabbit', b: 'hop 跳躍', sayA: 'rabbit', sayB: 'hop', desc: 'The rabbit can hop.（兔子會跳躍。）' },
+            { a: 'polar bear', b: 'swim 游泳', sayA: 'polar bear', sayB: 'swim', desc: 'The polar bear can swim.（北極熊會游泳。）' },
+            { a: 'bird', b: 'fly 飛翔', sayA: 'bird', sayB: 'fly', desc: 'The bird can fly.（小鳥會飛翔。）' },
+            { a: 'bug', b: 'crawl 爬行', sayA: 'bug', sayB: 'crawl', desc: 'The bug can crawl.（小蟲會爬行。）' },
+          ],
+        },
+      ];
+
+      /* ================================================================
+         2. 狀態管理（localStorage 依課文 ID 獨立保存）與工具函式
+      ================================================================ */
+      const STORE_KEY = 'kids_en_park_v5';
+      const st = (() => {
+        try {
+          const d = JSON.parse(localStorage.getItem(STORE_KEY) || '{}');
+          return {
+            lessonId: LESSONS.some((l) => l.id === d.lessonId) ? d.lessonId : 'L1',
+            stars: Number(d.stars) || 0,
+            learned: d.learned || {},
+            spd: ['slow','med','norm'].includes(d.spd) ? d.spd : 'med',
+            zhAfter: d.zhAfter !== false,
+          };
+        } catch { return { lessonId: 'L1', stars: 0, learned: {}, spd: 'med', zhAfter: true }; }
+      })();
+      const saveSt = () => { try { localStorage.setItem(STORE_KEY, JSON.stringify(st)); } catch {} };
+      const getLesson = (id = st.lessonId) => LESSONS.find((l) => l.id === id) || LESSONS[0];
+      const shuf = (a) => [...a].sort(() => Math.random() - 0.5);
+      const $ = (id) => document.getElementById(id);
+
+      let toastTimer = null;
+      function toast(msg) {
+        const el = $('toast');
+        el.textContent = msg; el.classList.remove('hidden');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.add('hidden'), 1800);
+      }
+      function addStars(n) { st.stars += n; $('star-cnt').textContent = st.stars; saveSt(); }
+      function copyText(txt) {
+        const ta = document.createElement('textarea');
+        ta.value = txt; document.body.appendChild(ta); ta.select();
+        try { document.execCommand('copy'); toast('📋 已複製小卡文字！'); } catch { toast('無法複製，請手動選取'); }
+        document.body.removeChild(ta);
+      }
+
+      /* ================================================================
+         3. 強化版中英雙語慢速語音引擎（Web Speech API）
+      ================================================================ */
+      const SPEED_MAP = {
+        slow: { en: 0.45, zh: 0.85, gap: 650 },
+        med:  { en: 0.62, zh: 0.95, gap: 380 },
+        norm: { en: 0.98, zh: 1.05, gap: 180 },
+      };
+      const synth = window.speechSynthesis;
+      let enVoices = [], zhVoices = [], selEnVoice = null, selZhVoice = null;
+      let ttsRunId = 0, ttsQueue = [], ttsTimer = null;
+      const activeUtts = []; // 防 Chrome / 手機瀏覽器 GC 回收 utterance
+
+      function loadVoices() {
+        if (!synth) return;
+        const all = synth.getVoices();
+        if (!all.length) return;
+        enVoices = all.filter((v) => /^en/i.test(v.lang)).sort((a, b) => {
+          const score = (v) => (v.localService ? 10 : 0) + (/en-US/i.test(v.lang) ? 5 : /en-GB/i.test(v.lang) ? 3 : 0);
+          return score(b) - score(a);
+        });
+        zhVoices = all.filter((v) => /^zh/i.test(v.lang)).sort((a, b) => {
+          const score = (v) => (/zh-TW|zh_TW/i.test(v.lang) ? 10 : 0) + (v.localService ? 5 : 0);
+          return score(b) - score(a);
+        });
+        if (!selEnVoice && enVoices.length) selEnVoice = enVoices[0];
+        if (!selZhVoice && zhVoices.length) selZhVoice = zhVoices[0];
+
+        $('en-voice-sel').innerHTML = enVoices.length
+          ? enVoices.map((v, i) => `<option value="${i}">${v.localService ? '[本機] ' : ''}${v.name} (${v.lang})</option>`).join('')
+          : '<option value="-1">系統預設英文</option>';
+        $('zh-voice-sel').innerHTML = '<option value="-1">系統預設中文 (zh-TW)</option>' +
+          zhVoices.map((v, i) => `<option value="${i}">${v.localService ? '[本機] ' : ''}${v.name} (${v.lang})</option>`).join('');
+        if (selZhVoice) {
+          const idx = zhVoices.indexOf(selZhVoice);
+          if (idx >= 0) $('zh-voice-sel').value = String(idx);
+        }
+      }
+      if (synth) { loadVoices(); synth.onvoiceschanged = loadVoices; }
+
+      $('en-voice-sel').addEventListener('change', (e) => { selEnVoice = enVoices[Number(e.target.value)] || null; });
+      $('zh-voice-sel').addEventListener('change', (e) => {
+        const i = Number(e.target.value);
+        selZhVoice = i >= 0 ? zhVoices[i] : null;
+      });
+      $('tts-cfg-btn').addEventListener('click', () => $('tts-cfg-panel').classList.toggle('hidden'));
+
+      function clearHighlights() {
+        document.querySelectorAll('.hl-en').forEach((el) => el.classList.remove('hl-en', 'bg-amber-200/80', 'rounded-lg', 'px-1.5'));
+        document.querySelectorAll('.hl-zh').forEach((el) => el.classList.remove('hl-zh', 'bg-sky-100', 'rounded-lg', 'px-1.5'));
+      }
+      function stopTTS() {
+        ttsRunId++;
+        ttsQueue = [];
+        clearTimeout(ttsTimer);
+        activeUtts.length = 0;
+        if (synth) synth.cancel();
+        $('tts-status').textContent = '';
+        clearHighlights();
+      }
+      function runQueue(id) {
+        if (id !== ttsRunId) return;
+        if (!ttsQueue.length) {
+          $('tts-status').textContent = '';
+          clearHighlights();
+          return;
+        }
+        const item = ttsQueue.shift();
+        const cfg = SPEED_MAP[st.spd];
+        clearHighlights();
+        if (item.onStart) item.onStart();
+        if (!synth) { ttsTimer = setTimeout(() => runQueue(id), 300); return; }
+
+        const u = new SpeechSynthesisUtterance(item.text);
+        if (item.lang === 'zh') {
+          u.lang = 'zh-TW';
+          u.voice = selZhVoice || null;
+          u.rate = cfg.zh;
+          $('tts-status').textContent = '🇹🇼 朗讀中文中…';
+        } else {
+          u.lang = selEnVoice ? selEnVoice.lang : 'en-US';
+          u.voice = selEnVoice || null;
+          u.rate = cfg.en;
+          $('tts-status').textContent = '🔊 朗讀英文中…';
+        }
+        activeUtts.push(u);
+        let done = false;
+        const finish = () => {
+          if (done || id !== ttsRunId) return;
+          done = true;
+          clearTimeout(ttsTimer);
+          const idx = activeUtts.indexOf(u);
+          if (idx >= 0) activeUtts.splice(idx, 1);
+          ttsTimer = setTimeout(() => runQueue(id), item.pause ?? (item.lang === 'en' ? 220 : cfg.gap));
+        };
+        u.onend = finish;
+        u.onerror = finish;
+        // 逾時保護：避免手機瀏覽器漏掉 onend
+        const estMs = Math.max(2500, item.text.length * (item.lang === 'zh' ? 420 : 220) / u.rate + 2500);
+        ttsTimer = setTimeout(finish, estMs);
+        synth.speak(u);
+      }
+      function playQueue(items) {
+        stopTTS();
+        const id = ++ttsRunId;
+        ttsQueue = [...items];
+        runQueue(id);
+      }
+      function playOne(en, zh = '', allowZh = true) {
+        const q = [{ lang: 'en', text: en, pause: 220 }];
+        if (allowZh && st.zhAfter && zh) q.push({ lang: 'zh', text: zh, pause: 150 });
+        playQueue(q);
+      }
+
+      function syncSpeedUI() {
+        document.querySelectorAll('.spd-btn').forEach((b) => {
+          const on = b.dataset.spd === st.spd;
+          b.className = `spd-btn btn-pop px-2.5 py-1 rounded-lg ${on ? 'bg-sky-500 text-white font-black shadow-sm' : 'text-sky-800 font-bold hover:bg-sky-100'}`;
+        });
+      }
+      document.querySelectorAll('.spd-btn').forEach((b) => b.addEventListener('click', () => {
+        st.spd = b.dataset.spd; saveSt(); syncSpeedUI();
+      }));
+      $('zh-after').checked = st.zhAfter;
+      $('zh-after').addEventListener('change', (e) => { st.zhAfter = e.target.checked; saveSt(); });
+      $('tts-test').addEventListener('click', () => playOne('The camel can walk.', '駱駝會走路。', true));
+      $('tts-stop').addEventListener('click', stopTTS);
+
+      /* ================================================================
+         4. 頂部課文切換、全站搜尋、分頁導覽
+      ================================================================ */
+      let curTab = 'cards';
+      function setTab(t) {
+        stopTTS();
+        curTab = t;
+        ['cards','read','quiz','fun'].forEach((k) => $(`sec-${k}`).classList.toggle('hidden', k !== t));
+        document.querySelectorAll('.nav-btn').forEach((b) => {
+          const on = b.dataset.tab === t;
+          b.classList.toggle('bg-amber-400', on);
+          b.classList.toggle('text-amber-950', on);
+          b.classList.toggle('text-slate-600', !on);
+        });
+        if (t === 'fun') initMatch();
+      }
+      document.querySelectorAll('.nav-btn').forEach((b) => b.addEventListener('click', () => setTab(b.dataset.tab)));
+
+      function renderLessonBar() {
+        $('lesson-bar').innerHTML = LESSONS.map((l) => {
+          const on = l.id === st.lessonId;
+          return `<button type="button" data-lid="${l.id}" class="ls-btn btn-pop shrink-0 px-3 py-1.5 rounded-xl text-xs border-2 ${
+            on ? 'bg-amber-400 border-amber-500 text-amber-950 font-black shadow-sm' : 'bg-white border-slate-200 text-slate-600 font-bold hover:bg-amber-50'
+          }">${l.icon} ${l.id} ${l.title.split(' ').slice(0,3).join(' ')}</button>`;
+        }).join('');
+        $('lesson-bar').querySelectorAll('.ls-btn').forEach((b) => b.addEventListener('click', () => switchLesson(b.dataset.lid)));
+      }
+
+      function updateHeaderBanner() {
+        const l = getLesson();
+        $('cur-icon').textContent = l.icon;
+        $('cur-title').textContent = l.title;
+        $('cur-date').textContent = l.date;
+        $('cur-sub').textContent = l.subtitle;
+        const doneArr = st.learned[l.id] || [];
+        $('cur-learned').textContent = doneArr.length;
+        $('cur-total').textContent = l.vocab.length;
+      }
+
+      function switchLesson(id, jumpWord = null) {
+        stopTTS();
+        st.lessonId = id; saveSt();
+        renderLessonBar();
+        updateHeaderBanner();
+        initFlashcards(jumpWord);
+        renderReading();
+        renderQuizScopeUI();
+        setCreativeCard(getLesson().defaultCard || 'dream');
+        if (curTab === 'fun') initMatch();
+      }
+
+      // 全站搜尋（課文名、日期、中英文單字）
+      $('global-search').addEventListener('input', (e) => {
+        const q = e.target.value.trim().toLowerCase();
+        const box = $('search-results');
+        if (!q) { box.classList.add('hidden'); return; }
+        const hits = [];
+        LESSONS.forEach((l) => {
+          if (l.title.toLowerCase().includes(q) || l.subtitle.toLowerCase().includes(q) || l.date.includes(q) || l.id.toLowerCase() === q) {
+            hits.push({ kind: 'lesson', lid: l.id, label: `${l.icon} ${l.title}`, sub: `${l.date} · ${l.subtitle}` });
+          }
+          l.vocab.forEach((v) => {
+            if (v.w.toLowerCase().includes(q) || v.zh.includes(q)) {
+              hits.push({ kind: 'word', lid: l.id, word: v.w, label: `${v.e} ${v.w} — ${v.zh}`, sub: `出自 ${l.id} ${l.title}` });
+            }
+          });
+        });
+        box.innerHTML = hits.length
+          ? hits.slice(0, 12).map((h, i) => `<button type="button" data-hi="${i}" class="sr-hit w-full text-left px-3 py-2 hover:bg-amber-50 flex flex-col"><span class="text-xs font-black text-slate-800">${h.label}</span><span class="text-[11px] font-bold text-slate-400">${h.sub}</span></button>`).join('')
+          : '<div class="px-3 py-3 text-xs font-bold text-slate-400 text-center">找不到相關課文或單字</div>';
+        box.classList.remove('hidden');
+        box.querySelectorAll('.sr-hit').forEach((b) => b.addEventListener('click', () => {
+          const h = hits[Number(b.dataset.hi)];
+          box.classList.add('hidden'); $('global-search').value = '';
+          if (h.kind === 'lesson') { switchLesson(h.lid); setTab('read'); }
+          else { switchLesson(h.lid, h.word); setTab('cards'); playOne(h.word, '', false); }
+        }));
+      });
+      document.addEventListener('click', (e) => {
+        if (!e.target.closest('#global-search') && !e.target.closest('#search-results')) $('search-results').classList.add('hidden');
+      });
+
+      /* ================================================================
+         5. 分頁一：有聲單字卡（3D 翻面 + 獨立發音）
+      ================================================================ */
+      let fcList = [], fcIdx = 0, fcFlipped = false;
+      function initFlashcards(jumpWord = null) {
+        fcList = [...getLesson().vocab];
+        fcIdx = jumpWord ? Math.max(0, fcList.findIndex((v) => v.w === jumpWord)) : 0;
+        fcFlipped = false;
+        renderFC();
+        renderFCList();
+      }
+      function renderFC() {
+        const v = fcList[fcIdx]; if (!v) return;
+        const l = getLesson();
+        const done = (st.learned[l.id] || []).includes(v.w);
+        $('fc-idx').textContent = fcIdx + 1;
+        $('fc-tot').textContent = fcList.length;
+        $('fc-card').classList.toggle('flipped', fcFlipped);
+        $('fc-core-badge').classList.toggle('hidden', !v.core);
+        $('fc-done-badge').classList.toggle('hidden', !done);
+        $('fc-emoji').textContent = v.e;
+        $('fc-word').textContent = v.w;
+        $('fc-phon').textContent = v.p;
+        $('fc-b-emoji').textContent = v.e;
+        $('fc-zh').textContent = v.zh;
+        $('fc-ex-en').textContent = v.ex;
+        $('fc-ex-zh').textContent = v.exZh;
+        $('fc-mark').textContent = done ? '✅ 已學會（取消）' : '✅ 我學會了 (+1⭐)';
+      }
+      function renderFCList() {
+        const l = getLesson();
+        const doneArr = st.learned[l.id] || [];
+        $('fc-list-grid').innerHTML = fcList.map((v, i) => `
+          <button type="button" data-i="${i}" class="fcl-btn btn-pop text-left p-2.5 rounded-2xl border-2 ${
+            doneArr.includes(v.w) ? 'bg-emerald-50 border-emerald-200' : 'bg-slate-50 border-slate-200 hover:bg-sky-50'
+          }">
+            <div class="font-en font-bold text-sm text-slate-800">${v.e} ${v.w}</div>
+            <div class="text-xs font-bold text-slate-500">${v.zh}</div>
+          </button>`).join('');
+        $('fc-list-grid').querySelectorAll('.fcl-btn').forEach((b) => b.addEventListener('click', () => {
+          fcIdx = Number(b.dataset.i); fcFlipped = false; renderFC();
+          const v = fcList[fcIdx]; playOne(v.w, v.zh, true);
+        }));
+      }
+      $('fc-card').addEventListener('click', (e) => {
+        if (e.target.closest('button')) return;
+        fcFlipped = !fcFlipped; $('fc-card').classList.toggle('flipped', fcFlipped);
+      });
+      const sayFCWord = (e) => { e.stopPropagation(); const v = fcList[fcIdx]; playOne(v.w, v.zh, true); };
+      const sayFCEx = (e) => { e.stopPropagation(); const v = fcList[fcIdx]; playOne(v.ex, v.exZh, true); };
+      $('fc-say-w').addEventListener('click', sayFCWord);
+      $('fc-b-say-w').addEventListener('click', sayFCWord);
+      $('fc-say-ex').addEventListener('click', sayFCEx);
+      $('fc-b-say-ex').addEventListener('click', sayFCEx);
+      $('fc-prev').addEventListener('click', () => { fcIdx = (fcIdx - 1 + fcList.length) % fcList.length; fcFlipped = false; renderFC(); });
+      $('fc-next').addEventListener('click', () => { fcIdx = (fcIdx + 1) % fcList.length; fcFlipped = false; renderFC(); });
+      $('fc-shuf').addEventListener('click', () => { fcList = shuf(fcList); fcIdx = 0; fcFlipped = false; renderFC(); renderFCList(); toast('🔀 單字卡已洗牌！'); });
+      $('fc-list-btn').addEventListener('click', () => $('fc-list-box').classList.toggle('hidden'));
+      $('fc-mark').addEventListener('click', () => {
+        const l = getLesson(), v = fcList[fcIdx];
+        st.learned[l.id] = st.learned[l.id] || [];
+        const i = st.learned[l.id].indexOf(v.w);
+        if (i >= 0) { st.learned[l.id].splice(i, 1); }
+        else { st.learned[l.id].push(v.w); addStars(1); toast('⭐ 太棒了！獲得 1 顆星星！'); }
+        saveSt(); updateHeaderBanner(); renderFC(); renderFCList();
+      });
+
+      /* ================================================================
+         6. 分頁二：課文朗讀（逐行高亮 + 平滑捲動）
+      ================================================================ */
+      function highlightLine(en, words) {
+        if (!$('rd-show-hl').checked || !words || !words.length) return en;
+        const sorted = [...words].sort((a, b) => b.length - a.length).map((w) => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
+        return en.replace(new RegExp(`\\b(${sorted.join('|')})\\b`, 'gi'), '<span class="bg-amber-200/80 text-amber-950 px-1 rounded-md">$1</span>');
+      }
+      function renderReading() {
+        const l = getLesson();
+        if (l.fq) {
+          $('rd-fq-box').classList.remove('hidden');
+          $('rd-fq-en').textContent = l.fq.en;
+          $('rd-fq-zh').textContent = l.fq.zh;
+        } else {
+          $('rd-fq-box').classList.add('hidden');
+        }
+        const showZh = $('rd-show-zh').checked;
+        $('rd-stanzas').innerHTML = l.stanzas.map((s, si) => `
+          <div class="bg-white rounded-3xl p-4 border-2 border-slate-200 shadow-sm space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-black bg-emerald-100 text-emerald-800 px-3 py-1 rounded-full">${s.emoji} ${s.title}</span>
+              <button type="button" data-si="${si}" class="rd-st-btn btn-pop bg-sky-100 hover:bg-sky-200 text-sky-800 font-bold text-xs px-3 py-1 rounded-xl">🔊 朗讀本段</button>
+            </div>
+            <div class="space-y-2">
+              ${s.lines.map((ln, li) => `
+                <div data-si="${si}" data-li="${li}" class="rd-line cursor-pointer hover:bg-slate-50 p-1.5 rounded-xl transition">
+                  <div id="rd-en-${si}-${li}" class="font-en text-lg sm:text-xl font-bold text-slate-800 leading-snug">${highlightLine(ln.en, s.hl)}</div>
+                  ${showZh ? `<div id="rd-zh-${si}-${li}" class="text-xs sm:text-sm font-bold text-slate-500 mt-0.5">${ln.zh}</div>` : ''}
+                </div>`).join('')}
+            </div>
+          </div>`).join('');
+
+        $('rd-stanzas').querySelectorAll('.rd-st-btn').forEach((b) => b.addEventListener('click', () => playStanzas([Number(b.dataset.si)])));
+        $('rd-stanzas').querySelectorAll('.rd-line').forEach((el) => el.addEventListener('click', () => {
+          const si = Number(el.dataset.si), li = Number(el.dataset.li);
+          const ln = getLesson().stanzas[si].lines[li];
+          playLines([{ si, li, ...ln }]);
+        }));
+      }
+      function playLines(arr) {
+        const q = [];
+        arr.forEach((it) => {
+          q.push({
+            lang: 'en', text: it.en, pause: 220,
+            onStart: () => {
+              const el = $(`rd-en-${it.si}-${it.li}`);
+              if (el) { el.classList.add('hl-en', 'bg-amber-200/80', 'rounded-lg', 'px-1.5'); el.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+            },
+          });
+          if (st.zhAfter && it.zh) {
+            q.push({
+              lang: 'zh', text: it.zh, pause: SPEED_MAP[st.spd].gap,
+              onStart: () => {
+                const el = $(`rd-zh-${it.si}-${it.li}`);
+                if (el) el.classList.add('hl-zh', 'bg-sky-100', 'rounded-lg', 'px-1.5');
+              },
+            });
+          }
+        });
+        playQueue(q);
+      }
+      function playStanzas(indices) {
+        const l = getLesson(), arr = [];
+        indices.forEach((si) => l.stanzas[si].lines.forEach((ln, li) => arr.push({ si, li, ...ln })));
+        playLines(arr);
+      }
+      $('rd-play-all').addEventListener('click', () => playStanzas(getLesson().stanzas.map((_, i) => i)));
+      $('rd-stop').addEventListener('click', stopTTS);
+      $('rd-fq-say').addEventListener('click', () => { const fq = getLesson().fq; if (fq) playOne(fq.en, fq.zh, true); });
+      $('rd-show-zh').addEventListener('change', renderReading);
+      $('rd-show-hl').addEventListener('change', renderReading);
+
+      /* ================================================================
+         7. 分頁三：16 題動態隨機小考（8 拼字 + 4 英翻中 + 4 押韻/配對）
+      ================================================================ */
+      let qScope = 'current', qCustomIds = LESSONS.map((l) => l.id);
+      let qArr = [], qI = 0, qSc = 0, qMiss = [], qLock = false, qRound = 0;
+      let spVal = '', spTiles = [];
+
+      function renderQuizScopeUI() {
+        document.querySelectorAll('.qs-btn').forEach((b) => {
+          const on = b.dataset.qscope === qScope;
+          b.className = `qs-btn btn-pop px-3.5 py-1.5 rounded-xl text-xs sm:text-sm ${on ? 'bg-amber-400 text-amber-950 font-black shadow-sm' : 'text-amber-800 font-bold hover:bg-amber-100'}`;
+        });
+        const box = $('qz-custom-box');
+        box.classList.toggle('hidden', qScope !== 'custom');
+        if (qScope === 'custom') {
+          box.innerHTML = LESSONS.map((l) => `
+            <label class="inline-flex items-center gap-1.5 bg-slate-50 border border-slate-200 px-3 py-1.5 rounded-xl text-xs font-bold cursor-pointer">
+              <input type="checkbox" value="${l.id}" ${qCustomIds.includes(l.id) ? 'checked' : ''} class="qc-cb accent-amber-500" />
+              <span>${l.icon} ${l.id} ${l.title}</span>
+            </label>`).join('');
+          box.querySelectorAll('.qc-cb').forEach((cb) => cb.addEventListener('change', () => {
+            qCustomIds = [...box.querySelectorAll('.qc-cb:checked')].map((x) => x.value);
+          }));
+        }
+      }
+      document.querySelectorAll('.qs-btn').forEach((b) => b.addEventListener('click', () => { qScope = b.dataset.qscope; renderQuizScopeUI(); }));
+
+      function getActiveLessonIds() {
+        if (qScope === 'all') return LESSONS.map((l) => l.id);
+        if (qScope === 'custom') return qCustomIds.length ? qCustomIds : [st.lessonId];
+        return [st.lessonId];
+      }
+
+      function buildQuiz16() {
+        const ids = getActiveLessonIds();
+        const vocabPool = [], rhymePool = [], matchPool = [];
+        LESSONS.forEach((l) => {
+          if (!ids.includes(l.id)) return;
+          l.vocab.forEach((v) => vocabPool.push({ ...v, lid: l.id, lTitle: l.title, lIcon: l.icon }));
+          (l.rhymes || []).forEach((r) => rhymePool.push({ ...r, lid: l.id, lTitle: l.title, lIcon: l.icon }));
+          (l.matchPairs || []).forEach((m) => matchPool.push({ ...m, lid: l.id, lTitle: l.title, lIcon: l.icon }));
+        });
+        const allZh = [...new Set(LESSONS.flatMap((l) => l.vocab.map((v) => v.zh)))];
+        const allRhWords = [...new Set(LESSONS.flatMap((l) => (l.rhymes || []).flatMap((r) => [r.a, r.b])))];
+
+        // 1. 8 題拼字練習
+        const spellQs = shuf(vocabPool).slice(0, Math.min(8, vocabPool.length)).map((v, i) => ({
+          id: `sp_${i}_${v.w}`, type: 'spell', tag: '✍️ 拼字練習',
+          lBadge: `${v.lIcon} ${v.lid}`, ans: v.w, zh: v.zh, e: v.e, say: v.w,
+          exp: `${v.w} 的意思是「${v.zh}」。`,
+        }));
+
+        // 2. 4 題英翻中
+        const en2zhQs = shuf(vocabPool).slice(0, Math.min(4, vocabPool.length)).map((v, i) => ({
+          id: `ez_${i}_${v.w}`, type: 'en2zh', tag: '🔤 英翻中',
+          lBadge: `${v.lIcon} ${v.lid}`, target: v.w, e: v.e, say: v.w, ans: v.zh,
+          opts: shuf([v.zh, ...shuf(allZh.filter((z) => z !== v.zh)).slice(0, 3)]),
+          exp: `${v.w} 的中文是「${v.zh}」。`,
+        }));
+
+        // 3. 4 題押韻或課文配對
+        const extraQs = [];
+        if (ids.length === 1 && matchPool.length >= 4) {
+          shuf(matchPool).slice(0, 4).forEach((m, i) => {
+            extraQs.push({
+              id: `mp_${i}_${m.a}`, type: 'rhyme', tag: '🧩 配對練習',
+              lBadge: `${m.lIcon} ${m.lid}`, target: m.a, prompt: '請選出最配對的項目：',
+              say: m.sayA || m.a, ans: m.b,
+              opts: shuf([m.b, ...shuf(matchPool.filter((x) => x.b !== m.b).map((x) => x.b)).slice(0, 3)]),
+              exp: m.desc,
+            });
+          });
+        } else {
+          shuf(rhymePool).slice(0, Math.min(4, rhymePool.length)).forEach((r, i) => {
+            const flip = Math.random() < 0.5;
+            const target = flip ? r.a : r.b, ans = flip ? r.b : r.a;
+            extraQs.push({
+              id: `rh_${i}_${target}`, type: 'rhyme', tag: '🎵 押韻練習',
+              lBadge: `${r.lIcon} ${r.lid}`, target, prompt: '哪一個單字和下面這個字「押韻」？',
+              say: target, ans,
+              opts: shuf([ans, ...shuf(allRhWords.filter((w) => w !== r.a && w !== r.b)).slice(0, 3)]),
+              exp: `${target} 和 ${ans} 尾音都是 ${r.snd}，念起來押韻！`,
+            });
+          });
+        }
+        return shuf([...spellQs, ...en2zhQs, ...extraQs]);
+      }
+
+      function startQuiz(list, isRetry = false) {
+        stopTTS();
+        if (!isRetry) qRound++;
+        qArr = [...list]; qI = 0; qSc = 0; qMiss = []; qLock = false;
+        $('qz-round-badge').textContent = isRetry ? '🔁 錯題重練' : `第 ${qRound} 回合`;
+        $('qz-cover').classList.add('hidden');
+        $('qz-end').classList.add('hidden');
+        $('qz-play').classList.remove('hidden');
+        renderQ();
+      }
+
+      function buildTiles(ans) {
+        const clean = ans.toLowerCase().replace(/\s+/g, '');
+        const a = clean.split('');
+        const extra = 'aeiourstnlmcp'.split('').filter((c) => !a.includes(c));
+        for (let k = 0; k < 2 && extra.length; k++) a.push(extra.splice(Math.floor(Math.random() * extra.length), 1)[0]);
+        return shuf(a).map((c, i) => ({ id: i, c, used: false }));
+      }
+
+      function renderQ() {
+        const q = qArr[qI];
+        qLock = false;
+        $('qz-tag').textContent = q.tag;
+        $('qz-lesson-badge').textContent = q.lBadge;
+        $('qz-num').textContent = qI + 1;
+        $('qz-tot').textContent = qArr.length;
+        $('qz-sc').textContent = qSc;
+        $('qz-bar').style.width = `${(qI / qArr.length) * 100}%`;
+        $('qz-fb').classList.add('hidden');
+        const p = $('qz-prompt'), b = $('qz-body');
+
+        if (q.type === 'en2zh') {
+          p.innerHTML = `<div class="text-sm font-bold text-slate-500">請問這個英文單字的中文意思是？</div>
+            <div class="inline-flex items-center gap-3 bg-sky-50 border-2 border-sky-200 px-5 py-2 rounded-2xl">
+              <span class="text-3xl">${q.e}</span>
+              <span class="font-en text-2xl sm:text-3xl font-bold text-sky-800">${q.target}</span>
+              <button id="qz-say" type="button" class="btn-pop bg-sky-500 text-white text-xs font-bold px-3 py-1.5 rounded-xl">🔊 聽發音</button>
+            </div>`;
+          $('qz-say').addEventListener('click', () => playOne(q.say, '', false));
+          b.innerHTML = `<div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">${q.opts.map((o) =>
+            `<button type="button" data-o="${o}" class="q-opt btn-pop bg-slate-50 hover:bg-sky-50 border-2 border-slate-200 hover:border-sky-400 font-bold text-base py-3 rounded-2xl">${o}</button>`
+          ).join('')}</div>`;
+          b.querySelectorAll('.q-opt').forEach((btn) => btn.addEventListener('click', () => judgeChoice(btn, btn.dataset.o, q)));
+        } else if (q.type === 'rhyme') {
+          p.innerHTML = `<div class="text-sm font-bold text-slate-500">${q.prompt}</div>
+            <div class="inline-flex items-center gap-3 bg-pink-50 border-2 border-pink-200 px-5 py-2 rounded-2xl">
+              <span class="font-en text-2xl sm:text-3xl font-bold text-pink-700">${q.target}</span>
+              <button id="qz-say" type="button" class="btn-pop bg-pink-500 text-white text-xs font-bold px-3 py-1.5 rounded-xl">🔊 聽發音</button>
+            </div>`;
+          $('qz-say').addEventListener('click', () => playOne(q.say, '', false));
+          b.innerHTML = `<div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">${q.opts.map((o) => `
+            <div class="flex gap-1.5">
+              <button type="button" data-o="${o}" class="q-opt btn-pop flex-1 bg-slate-50 hover:bg-pink-50 border-2 border-slate-200 hover:border-pink-400 font-en font-bold text-base py-3 px-2 rounded-2xl">${o}</button>
+              ${/^[a-z\s]+$/i.test(o) ? `<button type="button" data-s="${o}" class="q-say btn-pop bg-sky-100 text-sky-700 px-3 rounded-2xl border-2 border-sky-200">🔊</button>` : ''}
+            </div>`).join('')}</div>`;
+          b.querySelectorAll('.q-opt').forEach((btn) => btn.addEventListener('click', () => judgeChoice(btn, btn.dataset.o, q)));
+          b.querySelectorAll('.q-say').forEach((btn) => btn.addEventListener('click', () => playOne(btn.dataset.s, '', false)));
+        } else {
+          spVal = ''; spTiles = buildTiles(q.ans);
+          const letterLen = q.ans.replace(/\s+/g, '').length;
+          p.innerHTML = `<div class="text-sm font-bold text-slate-500">請拼出英文單字（共 <span class="text-amber-700 font-black">${letterLen}</span> 個字母${q.ans.includes(' ') ? '，空白自動分隔' : ''}）：</div>
+            <div class="flex items-center justify-center gap-2.5"><span class="text-4xl">${q.e}</span><span class="text-2xl sm:text-3xl font-black text-amber-700">${q.zh}</span></div>
+            <button id="qz-say" type="button" class="btn-pop bg-amber-100 hover:bg-amber-200 text-amber-900 font-bold text-xs px-3.5 py-1.5 rounded-full">🔊 聽單字發音提示</button>`;
+          $('qz-say').addEventListener('click', () => playOne(q.say, '', false));
+          renderSpell(q);
+        }
+      }
+
+      function renderSpell(q) {
+        const cleanAns = q.ans.toLowerCase().replace(/\s+/g, '');
+        let li = 0;
+        const slots = q.ans.split('').map((tc) => {
+          if (tc === ' ') return '<span class="w-4 inline-block"></span>';
+          const ch = spVal[li++] || '';
+          return `<span class="inline-flex items-center justify-center w-8 h-10 sm:w-9 sm:h-11 rounded-xl border-2 font-en text-xl font-bold ${
+            ch ? 'bg-amber-100 border-amber-400 text-amber-950' : 'bg-slate-50 border-dashed border-slate-300 text-slate-300'
+          }">${ch || '_'}</span>`;
+        }).join('');
+        const b = $('qz-body');
+        b.innerHTML = `<div class="space-y-3 text-center">
+          <div class="flex flex-wrap justify-center gap-1.5">${slots}</div>
+          <input id="sp-in" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="${cleanAns.length + 2}" value="${spVal}" placeholder="點下方字母或鍵盤輸入" class="w-56 text-center font-en text-lg font-bold tracking-widest py-1.5 px-3 rounded-2xl border-2 border-amber-300 bg-amber-50/40 focus:border-amber-500 focus:outline-none" />
+          <div class="flex flex-wrap justify-center gap-1.5">
+            ${spTiles.map((t) => `<button type="button" data-id="${t.id}" ${t.used ? 'disabled' : ''} class="sp-t btn-pop w-10 h-10 rounded-xl font-en text-xl font-bold border-2 ${t.used ? 'bg-slate-100 border-slate-200 text-slate-300' : 'bg-white hover:bg-sky-50 border-sky-300 text-sky-700 shadow-sm'}">${t.c}</button>`).join('')}
+          </div>
+          <div class="flex justify-center gap-2 flex-wrap">
+            <button id="sp-hint" type="button" class="btn-pop bg-amber-100 hover:bg-amber-200 text-amber-900 font-bold px-3 py-1.5 rounded-xl text-xs">💡 提示一個字母</button>
+            <button id="sp-bk" type="button" class="btn-pop bg-slate-100 hover:bg-slate-200 font-bold px-3 py-1.5 rounded-xl text-xs">⌫ 退格</button>
+            <button id="sp-cl" type="button" class="btn-pop bg-slate-100 hover:bg-slate-200 font-bold px-3 py-1.5 rounded-xl text-xs">🧹 清除</button>
+            <button id="sp-go" type="button" class="btn-pop bg-emerald-500 hover:bg-emerald-600 text-white font-black px-5 py-1.5 rounded-xl shadow text-sm">✅ 送出</button>
+          </div>
+        </div>`;
+
+        const syncTiles = () => {
+          spTiles.forEach((t) => { t.used = false; });
+          for (const ch of spVal) { const m = spTiles.find((t) => !t.used && t.c === ch); if (m) m.used = true; }
+        };
+        const inp = $('sp-in');
+        inp.addEventListener('input', () => {
+          if (qLock) return;
+          spVal = inp.value.toLowerCase().replace(/[^a-z]/g, '');
+          syncTiles(); renderSpell(q);
+          const ni = $('sp-in'); if (ni) { ni.focus(); ni.setSelectionRange(spVal.length, spVal.length); }
+        });
+        inp.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !qLock) judgeSpell(q); });
+        b.querySelectorAll('.sp-t').forEach((btn) => btn.addEventListener('click', () => {
+          if (qLock) return;
+          const t = spTiles.find((x) => x.id === Number(btn.dataset.id));
+          if (!t || t.used) return;
+          t.used = true; spVal += t.c; renderSpell(q);
+        }));
+        $('sp-hint').addEventListener('click', () => {
+          if (qLock || spVal.length >= cleanAns.length) return;
+          let pre = '';
+          for (let i = 0; i < spVal.length && i < cleanAns.length; i++) { if (spVal[i] === cleanAns[i]) pre += spVal[i]; else break; }
+          if (!cleanAns[pre.length]) return;
+          spVal = pre + cleanAns[pre.length];
+          syncTiles(); renderSpell(q);
+        });
+        $('sp-bk').addEventListener('click', () => { if (qLock || !spVal) return; spVal = spVal.slice(0, -1); syncTiles(); renderSpell(q); });
+        $('sp-cl').addEventListener('click', () => { if (qLock) return; spVal = ''; syncTiles(); renderSpell(q); });
+        $('sp-go').addEventListener('click', () => { if (!qLock) judgeSpell(q); });
+      }
+
+      function showFB(ok, q) {
+        const fb = $('qz-fb');
+        fb.classList.remove('hidden', 'bg-emerald-50', 'text-emerald-800', 'border-emerald-200', 'bg-rose-50', 'text-rose-800', 'border-rose-200');
+        fb.classList.add('border-2', ...(ok ? ['bg-emerald-50','text-emerald-800','border-emerald-200'] : ['bg-rose-50','text-rose-800','border-rose-200']));
+        if (ok) { qSc++; addStars(1); } else { qMiss.push(q); }
+        $('qz-sc').textContent = qSc;
+        $('qz-fb-text').innerHTML = ok
+          ? `🎉 答對了！${q.exp}`
+          : `💡 正確答案是 <span class="font-en underline">${q.ans}</span>。${q.exp}`;
+        $('qz-next').textContent = qI + 1 < qArr.length ? '下一題 ➡️' : '查看成績 🏆';
+      }
+      function judgeChoice(btn, val, q) {
+        if (qLock) return; qLock = true;
+        const ok = val === q.ans;
+        document.querySelectorAll('#qz-body .q-opt').forEach((b) => {
+          b.disabled = true;
+          if (b.dataset.o === q.ans) b.classList.add('bg-emerald-100', 'border-emerald-500');
+        });
+        if (!ok) btn.classList.add('bg-rose-100', 'border-rose-400');
+        showFB(ok, q);
+      }
+      function judgeSpell(q) {
+        const v = ($('sp-in')?.value || spVal).trim().toLowerCase().replace(/\s+/g, '');
+        if (!v) { toast('請先拼出英文單字喔！'); return; }
+        qLock = true;
+        document.querySelectorAll('#qz-body button, #qz-body input').forEach((el) => { el.disabled = true; });
+        showFB(v === q.ans.toLowerCase().replace(/\s+/g, ''), q);
+      }
+      $('qz-next').addEventListener('click', () => {
+        qI++;
+        if (qI < qArr.length) renderQ();
+        else {
+          $('qz-play').classList.add('hidden');
+          $('qz-end').classList.remove('hidden');
+          $('qz-end-sc').textContent = qSc;
+          $('qz-end-tot').textContent = qArr.length;
+          const pct = Math.round((qSc / qArr.length) * 100);
+          $('qz-end-emoji').textContent = pct === 100 ? '🏆🌟🎉' : pct >= 75 ? '🎉👏' : '💪😊';
+          $('qz-end-msg').textContent = pct === 100 ? '滿分神人！全部都答對了！' : `正確率 ${pct}%，${qMiss.length ? '可以點下方重練錯題加強喔！' : '表現很棒！'}`;
+          $('qz-retry').classList.toggle('hidden', qMiss.length === 0);
+        }
+      });
+      $('qz-start').addEventListener('click', () => startQuiz(buildQuiz16(), false));
+      $('qz-new').addEventListener('click', () => startQuiz(buildQuiz16(), false));
+      $('qz-retry').addEventListener('click', () => startQuiz(shuf(qMiss), true));
+      $('qz-back').addEventListener('click', () => { $('qz-end').classList.add('hidden'); $('qz-cover').classList.remove('hidden'); });
+
+      /* ================================================================
+         8. 分頁四：趣味延伸（配對遊戲 + L1～L4 互動小卡）
+      ================================================================ */
+      let rmScope = 'current', rmL = [], rmR = [], selL = null, selR = null, rmOk = 0, rmLock = false;
+      function openFunSub(sub) {
+        $('fun-match').classList.toggle('hidden', sub !== 'match');
+        $('fun-cards').classList.toggle('hidden', sub !== 'cards');
+        $('fun-tab-match').className = `btn-pop px-4 py-2 rounded-2xl border-2 text-sm ${sub === 'match' ? 'font-black bg-purple-500 border-purple-600 text-white shadow' : 'font-bold bg-white border-purple-200 text-purple-800'}`;
+        $('fun-tab-cards').className = `btn-pop px-4 py-2 rounded-2xl border-2 text-sm ${sub === 'cards' ? 'font-black bg-amber-400 border-amber-500 text-amber-950 shadow' : 'font-bold bg-white border-amber-200 text-amber-800'}`;
+      }
+      $('fun-tab-match').addEventListener('click', () => { openFunSub('match'); initMatch(); });
+      $('fun-tab-cards').addEventListener('click', () => openFunSub('cards'));
+
+      function initMatch() {
+        const cur = getLesson();
+        $('rm-scope-curr').className = `btn-pop px-3 py-1 rounded-lg text-xs ${rmScope === 'current' ? 'font-black bg-purple-500 text-white' : 'font-bold text-purple-700 hover:bg-purple-100'}`;
+        $('rm-scope-all').className = `btn-pop px-3 py-1 rounded-lg text-xs ${rmScope === 'all' ? 'font-black bg-purple-500 text-white' : 'font-bold text-purple-700 hover:bg-purple-100'}`;
+
+        let pairs = [];
+        if (rmScope === 'current' && cur.matchPairs) {
+          $('rm-title').textContent = cur.matchMode.title;
+          $('rm-sub').textContent = cur.matchMode.sub;
+          $('rm-l-hdr').textContent = cur.matchMode.lHdr;
+          $('rm-r-hdr').textContent = cur.matchMode.rHdr;
+          pairs = cur.matchPairs.map((p, i) => ({ id: i, a: p.a, b: p.b, sayA: p.sayA || p.a, sayB: p.sayB || '' }));
+        } else {
+          $('rm-title').textContent = '🎵 押韻配對樂';
+          $('rm-sub').textContent = '先點左邊、再點右邊念起來押韻的單字配成一對！點字就會發音喔！';
+          $('rm-l-hdr').textContent = '⬅️ 左邊單字';
+          $('rm-r-hdr').textContent = '➡️ 右邊押韻字';
+          const src = rmScope === 'all' ? LESSONS.flatMap((l) => l.rhymes || []) : (cur.rhymes || []);
+          const seen = new Set();
+          for (const p of shuf(src)) {
+            if (seen.has(p.a) || seen.has(p.b)) continue;
+            seen.add(p.a); seen.add(p.b);
+            pairs.push({ id: pairs.length, a: p.a, b: p.b, sayA: p.a, sayB: p.b });
+            if (pairs.length === 8) break;
+          }
+        }
+        rmL = shuf(pairs.map((p) => ({ id: p.id, w: p.a, say: p.sayA, ok: false })));
+        rmR = shuf(pairs.map((p) => ({ id: p.id, w: p.b, say: p.sayB, ok: false })));
+        selL = null; selR = null; rmOk = 0; rmLock = false;
+        $('rm-cnt').textContent = 0; $('rm-tot').textContent = pairs.length;
+        $('rm-win').classList.add('hidden');
+        renderMatch();
+      }
+      function renderMatch() {
+        const mk = (arr, side, sel) => arr.map((it, i) => `
+          <button type="button" data-s="${side}" data-i="${i}" ${it.ok ? 'disabled' : ''} class="rm-btn btn-pop w-full py-3 px-2 rounded-2xl border-2 font-en font-bold text-sm sm:text-base ${
+            it.ok ? 'bg-emerald-100 border-emerald-300 text-emerald-700 opacity-70'
+            : sel === i ? 'bg-amber-200 border-amber-500 text-amber-950 shadow'
+            : 'bg-white border-slate-200 hover:border-purple-400 text-slate-800 shadow-sm'
+          }">${it.ok ? '✅ ' : ''}${it.w}</button>`).join('');
+        $('rm-left').innerHTML = mk(rmL, 'L', selL);
+        $('rm-right').innerHTML = mk(rmR, 'R', selR);
+        document.querySelectorAll('.rm-btn').forEach((b) => b.addEventListener('click', () => pickMatch(b.dataset.s, Number(b.dataset.i))));
+      }
+      function pickMatch(side, idx) {
+        if (rmLock) return;
+        const it = side === 'L' ? rmL[idx] : rmR[idx];
+        if (it.ok) return;
+        if (it.say) playOne(it.say, '', false);
+        if (side === 'L') selL = selL === idx ? null : idx; else selR = selR === idx ? null : idx;
+        renderMatch();
+        if (selL !== null && selR !== null) {
+          rmLock = true;
+          if (rmL[selL].id === rmR[selR].id) {
+            rmL[selL].ok = true; rmR[selR].ok = true; rmOk++;
+            $('rm-cnt').textContent = rmOk; addStars(1);
+            selL = null; selR = null; rmLock = false; renderMatch();
+            if (rmOk === rmL.length) { $('rm-win').classList.remove('hidden'); toast('🎉 全部配對成功！'); }
+          } else {
+            setTimeout(() => { selL = null; selR = null; rmLock = false; renderMatch(); }, 450);
+          }
+        }
+      }
+      $('rm-scope-curr').addEventListener('click', () => { rmScope = 'current'; initMatch(); });
+      $('rm-scope-all').addEventListener('click', () => { rmScope = 'all'; initMatch(); });
+      $('rm-reset').addEventListener('click', initMatch);
+
+      // 四種互動小卡切換與資料
+      function setCreativeCard(which) {
+        ['dream','season','hero','animal'].forEach((k) => $(`cc-${k}`).classList.toggle('hidden', k !== which));
+        document.querySelectorAll('.cc-btn').forEach((b) => {
+          const on = b.dataset.cc === which;
+          b.className = `cc-btn btn-pop px-3.5 py-2 rounded-2xl border-2 text-xs sm:text-sm ${on ? 'bg-amber-400 border-amber-500 text-amber-950 font-black shadow' : 'bg-white border-slate-200 text-slate-600 font-bold hover:bg-amber-50'}`;
+        });
+      }
+      document.querySelectorAll('.cc-btn').forEach((b) => b.addEventListener('click', () => setCreativeCard(b.dataset.cc)));
+
+      // L1 夢想小卡
+      const DR_JOBS = [
+        { e: '👨‍🍳', en: 'a cook', zh: '廚師' }, { e: '🎮', en: 'a game maker', zh: '遊戲設計師' },
+        { e: '🪐', en: 'an astronomer', zh: '天文學家' }, { e: '🩺', en: 'a vet', zh: '獸醫' },
+        { e: '🎨', en: 'an artist', zh: '畫家' }, { e: '🔧', en: 'a mechanic', zh: '修車師傅' },
+      ];
+      let drIdx = 0;
+      function updateDreamCard() {
+        const j = DR_JOBS[drIdx], name = $('dr-name').value.trim() || 'Alex';
+        $('dr-emoji').textContent = j.e;
+        $('dr-en').textContent = `Hi, I'm ${name}. I'd like to be ${j.en}!`;
+        $('dr-zh').textContent = `嗨，我是 ${name}。我想成為一名${j.zh}！`;
+      }
+      $('dr-jobs').innerHTML = DR_JOBS.map((j, i) => `<button type="button" data-i="${i}" class="dr-j btn-pop p-2 rounded-xl border-2 border-amber-200 bg-amber-50/50 hover:bg-amber-100 text-xs font-bold">${j.e} ${j.zh}</button>`).join('');
+      $('dr-jobs').querySelectorAll('.dr-j').forEach((b) => b.addEventListener('click', () => { drIdx = Number(b.dataset.i); updateDreamCard(); }));
+      $('dr-name').addEventListener('input', updateDreamCard);
+      $('dr-say').addEventListener('click', () => playOne($('dr-en').textContent, $('dr-zh').textContent, true));
+      $('dr-copy').addEventListener('click', () => copyText(`${$('dr-en').textContent}\n${$('dr-zh').textContent}`));
+
+      // L2 四季觀察卡
+      const SE_SP = [['flowers','花朵'],['birds','小鳥'],['leaves','綠葉'],['butterflies','蝴蝶']];
+      const SE_FA = [['pumpkins','南瓜'],['corn','玉米'],['leaves','落葉'],['apples','蘋果']];
+      function updateSeasonCard() {
+        const sp = $('se-sp').value.trim() || 'flowers', fa = $('se-fa').value.trim() || 'pumpkins';
+        const spZ = (SE_SP.find((x) => x[0] === sp) || [0, sp])[1], faZ = (SE_FA.find((x) => x[0] === fa) || [0, fa])[1];
+        $('se-en').textContent = `See ${sp} in spring.\nSee ${fa} in fall.`;
+        $('se-zh').textContent = `在春天看見${spZ}。\n在秋天看見${faZ}。`;
+      }
+      $('se-sp-chips').innerHTML = SE_SP.map(([w, z]) => `<button type="button" data-w="${w}" class="se-sc btn-pop bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-bold px-2 py-0.5 rounded-lg">${w} (${z})</button>`).join('');
+      $('se-fa-chips').innerHTML = SE_FA.map(([w, z]) => `<button type="button" data-w="${w}" class="se-fc btn-pop bg-orange-50 border border-orange-200 text-orange-800 text-xs font-bold px-2 py-0.5 rounded-lg">${w} (${z})</button>`).join('');
+      document.querySelectorAll('.se-sc').forEach((b) => b.addEventListener('click', () => { $('se-sp').value = b.dataset.w; updateSeasonCard(); }));
+      document.querySelectorAll('.se-fc').forEach((b) => b.addEventListener('click', () => { $('se-fa').value = b.dataset.w; updateSeasonCard(); }));
+      $('se-sp').addEventListener('input', updateSeasonCard);
+      $('se-fa').addEventListener('input', updateSeasonCard);
+      $('se-say').addEventListener('click', () => playOne($('se-en').textContent.replace('\n',' '), $('se-zh').textContent.replace('\n',''), true));
+      $('se-copy').addEventListener('click', () => copyText(`${$('se-en').textContent}\n${$('se-zh').textContent}`));
+
+      // L3 社區英雄卡
+      const HR_JOBS = [
+        { e: '👨‍⚕️', en: 'doctor', zh: '醫生', r: 'help sick people', rz: '幫助生病的人' },
+        { e: '👩‍⚕️', en: 'nurse', zh: '護理師', r: 'take care of patients', rz: '照顧病人' },
+        { e: '👨‍🚒', en: 'firefighter', zh: '消防員', r: 'put out fires', rz: '撲滅大火' },
+        { e: '👮', en: 'police officer', zh: '警察', r: 'keep people safe', rz: '保護大家安全' },
+        { e: '👨‍✈️', en: 'pilot', zh: '飛行員', r: 'fly airplanes', rz: '駕駛飛機' },
+        { e: '🩺', en: 'vet', zh: '獸醫', r: 'help sick animals', rz: '醫治生病的動物' },
+        { e: '👷', en: 'construction worker', zh: '建築工人', r: 'build houses', rz: '建造房子' },
+        { e: '👩‍🏫', en: 'teacher', zh: '老師', r: 'teach children', rz: '教導小朋友' },
+      ];
+      let hrIdx = 0;
+      function updateHeroCard() {
+        const h = HR_JOBS[hrIdx], r = $('hr-reason').value.trim() || h.r;
+        $('hr-emoji').textContent = h.e;
+        $('hr-en').textContent = `When I grow up, I want to be a ${h.en}. Because I can ${r}.`;
+        $('hr-zh').textContent = `我長大後想成為一名${h.zh}，因為我可以${r === h.r ? h.rz : r}。`;
+      }
+      $('hr-jobs').innerHTML = HR_JOBS.map((h, i) => `<button type="button" data-i="${i}" class="hr-j btn-pop p-1.5 rounded-xl border-2 border-sky-200 bg-sky-50/50 hover:bg-sky-100 text-[11px] font-bold flex flex-col items-center"><span class="text-xl">${h.e}</span>${h.zh}</button>`).join('');
+      $('hr-jobs').querySelectorAll('.hr-j').forEach((b) => b.addEventListener('click', () => { hrIdx = Number(b.dataset.i); $('hr-reason').value = HR_JOBS[hrIdx].r; updateHeroCard(); }));
+      $('hr-reason').addEventListener('input', updateHeroCard);
+      $('hr-say').addEventListener('click', () => playOne($('hr-en').textContent, $('hr-zh').textContent, true));
+      $('hr-copy').addEventListener('click', () => copyText(`${$('hr-en').textContent}\n${$('hr-zh').textContent}`));
+
+      // L4 動物動作卡
+      const AN_LIST = [['camel','駱駝','🐪'],['horse','馬兒','🐎'],['snake','蛇','🐍'],['rabbit','兔子','🐇'],['polar bear','北極熊','🐻‍❄️'],['bird','小鳥','🐦'],['bug','小蟲','🐛']];
+      const AC_LIST = [['walk','走路'],['run','奔跑'],['slither','蜿蜒滑行'],['hop','跳躍'],['swim','游泳'],['fly','飛翔'],['crawl','爬行']];
+      function updateAnimalCard() {
+        const an = $('an-in').value.trim() || 'camel', ac = $('ac-in').value.trim() || 'walk';
+        const anO = AN_LIST.find((x) => x[0] === an.toLowerCase()), acO = AC_LIST.find((x) => x[0] === ac.toLowerCase());
+        $('an-emoji').textContent = anO ? anO[2] : '🐾';
+        $('an-en').textContent = `The ${an} can ${ac}.`;
+        $('an-zh').textContent = `${anO ? anO[1] : an}會${acO ? acO[1] : ac}。`;
+      }
+      $('an-chips').innerHTML = AN_LIST.map(([w, z, e]) => `<button type="button" data-w="${w}" class="an-c btn-pop bg-amber-50 border border-amber-200 text-amber-900 text-xs font-bold px-2 py-0.5 rounded-lg">${e} ${w}</button>`).join('');
+      $('ac-chips').innerHTML = AC_LIST.map(([w, z]) => `<button type="button" data-w="${w}" class="ac-c btn-pop bg-emerald-50 border border-emerald-200 text-emerald-900 text-xs font-bold px-2 py-0.5 rounded-lg">${w} (${z})</button>`).join('');
+      document.querySelectorAll('.an-c').forEach((b) => b.addEventListener('click', () => { $('an-in').value = b.dataset.w; updateAnimalCard(); }));
+      document.querySelectorAll('.ac-c').forEach((b) => b.addEventListener('click', () => { $('ac-in').value = b.dataset.w; updateAnimalCard(); }));
+      $('an-in').addEventListener('input', updateAnimalCard);
+      $('ac-in').addEventListener('input', updateAnimalCard);
+      $('an-say').addEventListener('click', () => playOne($('an-en').textContent, $('an-zh').textContent, true));
+      $('an-copy').addEventListener('click', () => copyText(`${$('an-en').textContent}\n${$('an-zh').textContent}`));
+
+      /* ================================================================
+         9. 初始化啟動
+      ================================================================ */
+      $('star-cnt').textContent = st.stars;
+      syncSpeedUI();
+      updateDreamCard();
+      updateSeasonCard();
+      updateHeroCard();
+      updateAnimalCard();
+      switchLesson(st.lessonId);
+      setTab('cards');
+    })();
+  </script>
+</body>
+</html>
