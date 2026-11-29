@@ -1940,5 +1940,108 @@ window.LESSONS = [
       { a: 'seven', b: '7️⃣ 七' },
       { a: 'many', b: '🐑 許多的' }
     ]
+  },
+  {
+    id: 'lesson-20',
+    date: '2026/11/30',
+    title: 'Shapes in Nature',
+    subtitle: '大自然裡的形狀',
+    icon: '🌿',
+    defaultCard: 'season',
+    focusQuestion: {
+      en: 'What shapes can you see in nature?',
+      zh: '你在大自然裡可以看到哪些形狀呢？'
+    },
+    stanzas: [
+      {
+        title: '第 1 組 · 圓形與正方形',
+        emoji: '🦉🪙',
+        lines: [
+          { en: 'I see a circle shape.', zh: '我看見一個圓形。（貓頭鷹的眼睛）' },
+          { en: 'I see a square shape.', zh: '我看見一個正方形。（黃鐵礦結晶）' }
+        ],
+        rh: ['see', 'circle', 'square', 'shape']
+      },
+      {
+        title: '第 2 組 · 三角形與橢圓形',
+        emoji: '🏜️🍊',
+        lines: [
+          { en: 'I see a triangle shape.', zh: '我看見一個三角形。（猶他州拱門國家公園）' },
+          { en: 'I see an oval shape.', zh: '我看見一個橢圓形。（金桔）' }
+        ],
+        rh: ['see', 'triangle', 'oval', 'shape']
+      },
+      {
+        title: '第 3 組 · 星形與螺旋形',
+        emoji: '🌺🐌',
+        lines: [
+          { en: 'I see a star shape.', zh: '我看見一個星形。（蔦蘿／星星花）' },
+          { en: 'I see a spiral shape.', zh: '我看見一個螺旋形。（條紋蝸牛）' }
+        ],
+        rh: ['see', 'star', 'spiral', 'shape']
+      },
+      {
+        title: '第 4 組 · 心形與各種形狀',
+        emoji: '🌸🐞',
+        lines: [
+          { en: 'I see a heart shape.', zh: '我看見一個愛心形狀。（荷包牡丹）' },
+          { en: 'I see shapes.', zh: '我看見好多形狀。（紅椿象）' }
+        ],
+        rh: ['see', 'heart', 'shapes']
+      }
+    ],
+    vocab: [
+      // 課文核心單字
+      { w: 'shape', p: 'n. /ʃeɪp/', zh: '形狀', e: '🔷', core: true, ex: 'I see shapes.', exZh: '我看見好多形狀。' },
+      { w: 'nature', p: 'n. /ˈneɪtʃər/', zh: '大自然', e: '🌿', core: true, ex: 'We can find many shapes in nature.', exZh: '我們可以在大自然裡找到許多形狀。' },
+      { w: 'circle', p: 'n. /ˈsɜːrkl/', zh: '圓形', e: '⭕', core: true, ex: 'I see a circle shape.', exZh: '我看見一個圓形。' },
+      { w: 'square', p: 'n. /skwer/', zh: '正方形', e: '🟦', core: true, ex: 'I see a square shape.', exZh: '我看見一個正方形。' },
+      { w: 'triangle', p: 'n. /ˈtraɪæŋɡl/', zh: '三角形', e: '🔺', core: true, ex: 'I see a triangle shape.', exZh: '我看見一個三角形。' },
+      { w: 'oval', p: 'n. /ˈoʊvl/', zh: '橢圓形', e: '🥚', core: true, ex: 'I see an oval shape.', exZh: '我看見一個橢圓形。' },
+      { w: 'star', p: 'n. /stɑːr/', zh: '星形、星星', e: '⭐', core: true, ex: 'I see a star shape.', exZh: '我看見一個星形。' },
+      { w: 'spiral', p: 'n. /ˈspaɪrəl/', zh: '螺旋形', e: '🌀', core: true, ex: 'I see a spiral shape.', exZh: '我看見一個螺旋形。' },
+      { w: 'heart', p: 'n. /hɑːrt/', zh: '心形、愛心', e: '❤️', core: true, ex: 'I see a heart shape.', exZh: '我看見一個愛心形狀。' },
+      { w: 'see', p: 'v. /siː/', zh: '看見', e: '👀', core: true, ex: 'I see a circle shape.', exZh: '我看見一個圓形。' },
+      // 課本插圖實景專有名詞（完整 8 個）
+      { w: 'saw-whet owl', p: 'n. /ˈsɔːwet aʊl/', zh: '鋸磨貓頭鷹', e: '🦉', ex: 'A saw-whet owl has big circle eyes.', exZh: '鋸磨貓頭鷹有著大大的圓眼睛。' },
+      { w: 'iron pyrite', p: 'n. /ˌaɪərn ˈpaɪraɪt/', zh: '黃鐵礦（愚人金）', e: '🪙', ex: 'Iron pyrite is also called fool’s gold.', exZh: '黃鐵礦也被稱為「愚人金」。' },
+      { w: 'Arches National Park', p: 'n. /ˈɑːrtʃɪz ˈnæʃnəl pɑːrk/', zh: '猶他州拱門國家公園', e: '🏜️', ex: 'Arches National Park is in Utah.', exZh: '拱門國家公園位於猶他州。' },
+      { w: 'kumquat', p: 'n. /ˈkʌmkwɑːt/', zh: '金桔、金棗', e: '🍊', ex: 'A kumquat has an oval shape.', exZh: '金桔是橢圓形的。' },
+      { w: 'cypress vine', p: 'n. /ˈsaɪprəs vaɪn/', zh: '蔦蘿（星星花 / star glory）', e: '🌺', ex: 'A cypress vine flower looks like a star.', exZh: '蔦蘿的花朵看起來像一顆星星。' },
+      { w: 'banded snail', p: 'n. /ˈbændɪd sneɪl/', zh: '條紋蝸牛', e: '🐌', ex: 'The banded snail has a spiral shell.', exZh: '條紋蝸牛有著螺旋形的殼。' },
+      { w: 'bleeding heart', p: 'n. /ˌbliːdɪŋ ˈhɑːrt/', zh: '荷包牡丹（滴血之心花）', e: '🌸', ex: 'The bleeding heart flower has a heart shape.', exZh: '荷包牡丹的花朵是愛心形狀的。' },
+      { w: 'fire bug', p: 'n. /ˈfaɪər bʌɡ/', zh: '紅椿象（火蟲）', e: '🐞', ex: 'A fire bug has shapes on its back.', exZh: '紅椿象的背上有特別的形狀。' },
+      // 主題延伸單字
+      { w: 'owl', p: 'n. /aʊl/', zh: '貓頭鷹', e: '🦉', ex: 'The owl wakes up at night.', exZh: '貓頭鷹在夜晚醒來。' },
+      { w: 'snail', p: 'n. /sneɪl/', zh: '蝸牛', e: '🐌', ex: 'The snail moves very slowly.', exZh: '蝸牛移動得非常慢。' },
+      { w: 'gold', p: 'n. /ɡoʊld/', zh: '黃金、金色的', e: '✨', ex: 'Iron pyrite shines like gold.', exZh: '黃鐵礦像黃金一樣閃閃發亮。' },
+      { w: 'vine', p: 'n. /vaɪn/', zh: '藤蔓', e: '🌱', ex: 'The green vine climbs up the wall.', exZh: '綠色的藤蔓爬上牆壁。' },
+      { w: 'rectangle', p: 'n. /ˈrektæŋɡl/', zh: '長方形', e: '▬', ex: 'The door is a rectangle.', exZh: '這扇門是長方形的。' },
+      { w: 'diamond', p: 'n. /ˈdaɪmənd/', zh: '菱形、鑽石形', e: '💎', ex: 'The kite has a diamond shape.', exZh: '風箏是菱形的。' }
+    ],
+    rhymes: [
+      { a: 'shape', b: 'grape', snd: '/eɪp/' },
+      { a: 'square', b: 'bear', snd: '/er/' },
+      { a: 'star', b: 'car', snd: '/ɑːr/' },
+      { a: 'heart', b: 'part', snd: '/ɑːrt/' },
+      { a: 'snail', b: 'tail', snd: '/eɪl/' },
+      { a: 'gold', b: 'cold', snd: '/oʊld/' }
+    ],
+    matchMode: {
+      title: '🌿 大自然形狀配對樂',
+      sub: '先點左邊大自然景物、再點右邊對應的形狀配成一對！點英文就會發音喔！',
+      lHdr: '⬅️ 大自然景物',
+      rHdr: '➡️ 對應形狀'
+    },
+    matchPairs: [
+      { a: 'saw-whet owl', b: '⭕ 圓形 (circle)' },
+      { a: 'iron pyrite', b: '🟦 正方形 (square)' },
+      { a: 'Arches National Park', b: '🔺 三角形 (triangle)' },
+      { a: 'kumquat', b: '🥚 橢圓形 (oval)' },
+      { a: 'cypress vine', b: '⭐ 星形 (star)' },
+      { a: 'banded snail', b: '🌀 螺旋形 (spiral)' },
+      { a: 'bleeding heart', b: '❤️ 愛心形 (heart)' },
+      { a: 'fire bug', b: '🔷 各種形狀 (shapes)' }
+    ]
   }
 ];
