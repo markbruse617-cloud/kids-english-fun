@@ -1734,5 +1734,211 @@ window.LESSONS = [
       { a: 'row', b: '🚣 划船' },
       { a: 'win', b: '🏆 獲勝' }
     ]
+  },
+  {
+    id: 'lesson-18',
+    date: '2026/11/30',
+    title: 'Baby Animals',
+    subtitle: '動物寶寶們',
+    icon: '🐣',
+    defaultCard: 'animal',
+    focusQuestion: {
+      en: 'What are some names for baby animals?',
+      zh: '動物寶寶們有哪些專屬的名稱呢？'
+    },
+    stanzas: [
+      {
+        title: '第 1 組 · 小貓與小狗',
+        emoji: '🐱🐶',
+        lines: [
+          { en: 'This is a kitten.', zh: '這是一隻小貓。' },
+          { en: 'This is a puppy.', zh: '這是一隻小狗。' }
+        ],
+        rh: ['kitten', 'puppy']
+      },
+      {
+        title: '第 2 組 · 小雞與小熊',
+        emoji: '🐣🐻',
+        lines: [
+          { en: 'This is a chick.', zh: '這是一隻小雞。' },
+          { en: 'This is a cub.', zh: '這是一隻小熊（或小獅子）。' }
+        ],
+        rh: ['chick', 'cub']
+      },
+      {
+        title: '第 3 組 · 小牛與小山羊',
+        emoji: '🐮🐐',
+        lines: [
+          { en: 'This is a calf.', zh: '這是一隻小牛。' },
+          { en: 'This is a kid.', zh: '這是一隻小山羊。' }
+        ],
+        rh: ['calf', 'kid']
+      },
+      {
+        title: '第 4 組 · 小綿羊與小馬',
+        emoji: '🐑🐴',
+        lines: [
+          { en: 'This is a lamb.', zh: '這是一隻小綿羊。' },
+          { en: 'This is a foal.', zh: '這是一隻小馬。' }
+        ],
+        rh: ['lamb', 'foal']
+      }
+    ],
+    vocab: [
+      // 課文核心單字
+      { w: 'baby', p: 'n. /ˈbeɪbi/', zh: '寶寶、幼獸', e: '👶', core: true, ex: 'Baby animals are very cute.', exZh: '動物寶寶們都非常可愛。' },
+      { w: 'kitten', p: 'n. /ˈkɪtn/', zh: '小貓', e: '🐱', core: true, ex: 'This is a kitten.', exZh: '這是一隻小貓。' },
+      { w: 'puppy', p: 'n. /ˈpʌpi/', zh: '小狗', e: '🐶', core: true, ex: 'This is a puppy.', exZh: '這是一隻小狗。' },
+      { w: 'chick', p: 'n. /tʃɪk/', zh: '小雞、雛鳥', e: '🐣', core: true, ex: 'This is a chick.', exZh: '這是一隻小雞。' },
+      { w: 'cub', p: 'n. /kʌb/', zh: '幼獸（小熊、小獅、小虎）', e: '🐻', core: true, ex: 'This is a cub.', exZh: '這是一隻小熊。' },
+      { w: 'calf', p: 'n. /kæf/', zh: '小牛', e: '🐮', core: true, ex: 'This is a calf.', exZh: '這是一隻小牛。' },
+      { w: 'kid', p: 'n. /kɪd/', zh: '小山羊（也指小孩）', e: '🐐', core: true, ex: 'This is a kid.', exZh: '這是一隻小山羊。' },
+      { w: 'lamb', p: 'n. /læm/', zh: '小綿羊', e: '🐑', core: true, ex: 'This is a lamb.', exZh: '這是一隻小綿羊。' },
+      { w: 'foal', p: 'n. /foʊl/', zh: '小馬', e: '🐴', core: true, ex: 'This is a foal.', exZh: '這是一隻小馬。' },
+      // 對應的動物爸媽（成獸）
+      { w: 'cat', p: 'n. /kæt/', zh: '貓', e: '🐈', ex: 'A kitten grows into a cat.', exZh: '小貓長大後變成貓。' },
+      { w: 'dog', p: 'n. /dɔːɡ/', zh: '狗', e: '🐕', ex: 'A puppy grows into a dog.', exZh: '小狗長大後變成狗。' },
+      { w: 'chicken', p: 'n. /ˈtʃɪkɪn/', zh: '雞', e: '🐔', ex: 'A chick grows into a chicken.', exZh: '小雞長大後變成雞。' },
+      { w: 'bear', p: 'n. /ber/', zh: '熊', e: '🐻', ex: 'The bear cub likes honey.', exZh: '這隻小熊喜歡蜂蜜。' },
+      { w: 'cow', p: 'n. /kaʊ/', zh: '乳牛、母牛', e: '🐄', ex: 'The calf stays with the mother cow.', exZh: '小牛待在母牛身邊。' },
+      { w: 'goat', p: 'n. /ɡoʊt/', zh: '山羊', e: '🐐', ex: 'A baby goat is called a kid.', exZh: '山羊寶寶叫做 kid。' },
+      { w: 'sheep', p: 'n. /ʃiːp/', zh: '綿羊', e: '🐑', ex: 'The lamb has soft wool like a sheep.', exZh: '小綿羊像綿羊一樣有柔軟的毛。' },
+      { w: 'horse', p: 'n. /hɔːrs/', zh: '馬', e: '🐎', ex: 'A foal can run with the horse.', exZh: '小馬可以跟著馬一起奔跑。' },
+      // 主題擴充（更多動物寶寶與形容詞）
+      { w: 'duckling', p: 'n. /ˈdʌklɪŋ/', zh: '小鴨', e: '🦆', ex: 'The yellow duckling swims in the pond.', exZh: '黃色的小鴨在池塘裡游泳。' },
+      { w: 'piglet', p: 'n. /ˈpɪɡlət/', zh: '小豬', e: '🐷', ex: 'The pink piglet plays in the mud.', exZh: '粉紅色的小豬在泥巴裡玩。' },
+      { w: 'bunny', p: 'n. /ˈbʌni/', zh: '小兔子', e: '🐰', ex: 'The little bunny hops on the grass.', exZh: '小兔子在草地上跳來跳去。' },
+      { w: 'fawn', p: 'n. /fɔːn/', zh: '小鹿', e: '🦌', ex: 'The fawn has white spots.', exZh: '這隻小鹿身上有白色的斑點。' },
+      { w: 'joey', p: 'n. /ˈdʒoʊi/', zh: '小袋鼠', e: '🦘', ex: 'A joey lives in its mother’s pouch.', exZh: '小袋鼠住在媽媽的育兒袋裡。' },
+      { w: 'cute', p: 'adj. /kjuːt/', zh: '可愛的', e: '🥰', ex: 'The little puppy is so cute!', exZh: '這隻小狗好可愛！' },
+      { w: 'grow', p: 'v. /ɡroʊ/', zh: '長大、成長', e: '🌱', ex: 'Baby animals grow fast.', exZh: '動物寶寶長得很快。' }
+    ],
+    rhymes: [
+      { a: 'kitten', b: 'mitten', snd: '/ɪtn/' },
+      { a: 'chick', b: 'quick', snd: '/ɪk/' },
+      { a: 'cub', b: 'tub', snd: '/ʌb/' },
+      { a: 'kid', b: 'hid', snd: '/ɪd/' },
+      { a: 'lamb', b: 'jam', snd: '/æm/' },
+      { a: 'foal', b: 'bowl', snd: '/oʊl/' }
+    ],
+    matchMode: {
+      title: '🐣 動物寶寶配對樂',
+      sub: '先點左邊英文單字、再點右邊對應的動物寶寶配成一對！點英文就會發音喔！',
+      lHdr: '⬅️ 英文名稱',
+      rHdr: '➡️ 動物寶寶'
+    },
+    matchPairs: [
+      { a: 'kitten', b: '🐱 小貓' },
+      { a: 'puppy', b: '🐶 小狗' },
+      { a: 'chick', b: '🐣 小雞' },
+      { a: 'cub', b: '🐻 小熊 / 小獅' },
+      { a: 'calf', b: '🐮 小牛' },
+      { a: 'kid', b: '🐐 小山羊' },
+      { a: 'lamb', b: '🐑 小綿羊' },
+      { a: 'foal', b: '🐴 小馬' }
+    ]
+  },
+  {
+    id: 'lesson-18',
+    date: '2026/11/30',
+    title: 'Baby Animals',
+    subtitle: '動物寶寶們',
+    icon: '🐣',
+    defaultCard: 'animal',
+    focusQuestion: {
+      en: 'What are some names for baby animals?',
+      zh: '動物寶寶們有哪些專屬的名稱呢？'
+    },
+    stanzas: [
+      {
+        title: '第 1 組 · 小貓與小狗',
+        emoji: '🐱🐶',
+        lines: [
+          { en: 'This is a kitten.', zh: '這是一隻小貓。' },
+          { en: 'This is a puppy.', zh: '這是一隻小狗。' }
+        ],
+        rh: ['kitten', 'puppy']
+      },
+      {
+        title: '第 2 組 · 小雞與小熊',
+        emoji: '🐣🐻',
+        lines: [
+          { en: 'This is a chick.', zh: '這是一隻小雞。' },
+          { en: 'This is a cub.', zh: '這是一隻小熊（或小獅子）。' }
+        ],
+        rh: ['chick', 'cub']
+      },
+      {
+        title: '第 3 組 · 小牛與小山羊',
+        emoji: '🐮🐐',
+        lines: [
+          { en: 'This is a calf.', zh: '這是一隻小牛。' },
+          { en: 'This is a kid.', zh: '這是一隻小山羊。' }
+        ],
+        rh: ['calf', 'kid']
+      },
+      {
+        title: '第 4 組 · 小綿羊與小馬',
+        emoji: '🐑🐴',
+        lines: [
+          { en: 'This is a lamb.', zh: '這是一隻小綿羊。' },
+          { en: 'This is a foal.', zh: '這是一隻小馬。' }
+        ],
+        rh: ['lamb', 'foal']
+      }
+    ],
+    vocab: [
+      // 課文核心單字
+      { w: 'baby', p: 'n. /ˈbeɪbi/', zh: '寶寶、幼獸', e: '👶', core: true, ex: 'Baby animals are very cute.', exZh: '動物寶寶們都非常可愛。' },
+      { w: 'kitten', p: 'n. /ˈkɪtn/', zh: '小貓', e: '🐱', core: true, ex: 'This is a kitten.', exZh: '這是一隻小貓。' },
+      { w: 'puppy', p: 'n. /ˈpʌpi/', zh: '小狗', e: '🐶', core: true, ex: 'This is a puppy.', exZh: '這是一隻小狗。' },
+      { w: 'chick', p: 'n. /tʃɪk/', zh: '小雞、雛鳥', e: '🐣', core: true, ex: 'This is a chick.', exZh: '這是一隻小雞。' },
+      { w: 'cub', p: 'n. /kʌb/', zh: '幼獸（小熊、小獅、小虎）', e: '🐻', core: true, ex: 'This is a cub.', exZh: '這是一隻小熊。' },
+      { w: 'calf', p: 'n. /kæf/', zh: '小牛', e: '🐮', core: true, ex: 'This is a calf.', exZh: '這是一隻小牛。' },
+      { w: 'kid', p: 'n. /kɪd/', zh: '小山羊（也指小孩）', e: '🐐', core: true, ex: 'This is a kid.', exZh: '這是一隻小山羊。' },
+      { w: 'lamb', p: 'n. /læm/', zh: '小綿羊', e: '🐑', core: true, ex: 'This is a lamb.', exZh: '這是一隻小綿羊。' },
+      { w: 'foal', p: 'n. /foʊl/', zh: '小馬', e: '🐴', core: true, ex: 'This is a foal.', exZh: '這是一隻小馬。' },
+      // 對應的動物爸媽（成獸）
+      { w: 'cat', p: 'n. /kæt/', zh: '貓', e: '🐈', ex: 'A kitten grows into a cat.', exZh: '小貓長大後變成貓。' },
+      { w: 'dog', p: 'n. /dɔːɡ/', zh: '狗', e: '🐕', ex: 'A puppy grows into a dog.', exZh: '小狗長大後變成狗。' },
+      { w: 'chicken', p: 'n. /ˈtʃɪkɪn/', zh: '雞', e: '🐔', ex: 'A chick grows into a chicken.', exZh: '小雞長大後變成雞。' },
+      { w: 'bear', p: 'n. /ber/', zh: '熊', e: '🐻', ex: 'The bear cub likes honey.', exZh: '這隻小熊喜歡蜂蜜。' },
+      { w: 'cow', p: 'n. /kaʊ/', zh: '乳牛、母牛', e: '🐄', ex: 'The calf stays with the mother cow.', exZh: '小牛待在母牛身邊。' },
+      { w: 'goat', p: 'n. /ɡoʊt/', zh: '山羊', e: '🐐', ex: 'A baby goat is called a kid.', exZh: '山羊寶寶叫做 kid。' },
+      { w: 'sheep', p: 'n. /ʃiːp/', zh: '綿羊', e: '🐑', ex: 'The lamb has soft wool like a sheep.', exZh: '小綿羊像綿羊一樣有柔軟的毛。' },
+      { w: 'horse', p: 'n. /hɔːrs/', zh: '馬', e: '🐎', ex: 'A foal can run with the horse.', exZh: '小馬可以跟著馬一起奔跑。' },
+      // 主題擴充（更多動物寶寶與形容詞）
+      { w: 'duckling', p: 'n. /ˈdʌklɪŋ/', zh: '小鴨', e: '🦆', ex: 'The yellow duckling swims in the pond.', exZh: '黃色的小鴨在池塘裡游泳。' },
+      { w: 'piglet', p: 'n. /ˈpɪɡlət/', zh: '小豬', e: '🐷', ex: 'The pink piglet plays in the mud.', exZh: '粉紅色的小豬在泥巴裡玩。' },
+      { w: 'bunny', p: 'n. /ˈbʌni/', zh: '小兔子', e: '🐰', ex: 'The little bunny hops on the grass.', exZh: '小兔子在草地上跳來跳去。' },
+      { w: 'fawn', p: 'n. /fɔːn/', zh: '小鹿', e: '🦌', ex: 'The fawn has white spots.', exZh: '這隻小鹿身上有白色的斑點。' },
+      { w: 'joey', p: 'n. /ˈdʒoʊi/', zh: '小袋鼠', e: '🦘', ex: 'A joey lives in its mother’s pouch.', exZh: '小袋鼠住在媽媽的育兒袋裡。' },
+      { w: 'cute', p: 'adj. /kjuːt/', zh: '可愛的', e: '🥰', ex: 'The little puppy is so cute!', exZh: '這隻小狗好可愛！' },
+      { w: 'grow', p: 'v. /ɡroʊ/', zh: '長大、成長', e: '🌱', ex: 'Baby animals grow fast.', exZh: '動物寶寶長得很快。' }
+    ],
+    rhymes: [
+      { a: 'kitten', b: 'mitten', snd: '/ɪtn/' },
+      { a: 'chick', b: 'quick', snd: '/ɪk/' },
+      { a: 'cub', b: 'tub', snd: '/ʌb/' },
+      { a: 'kid', b: 'hid', snd: '/ɪd/' },
+      { a: 'lamb', b: 'jam', snd: '/æm/' },
+      { a: 'foal', b: 'bowl', snd: '/oʊl/' }
+    ],
+    matchMode: {
+      title: '🐣 動物寶寶配對樂',
+      sub: '先點左邊英文單字、再點右邊對應的動物寶寶配成一對！點英文就會發音喔！',
+      lHdr: '⬅️ 英文名稱',
+      rHdr: '➡️ 動物寶寶'
+    },
+    matchPairs: [
+      { a: 'kitten', b: '🐱 小貓' },
+      { a: 'puppy', b: '🐶 小狗' },
+      { a: 'chick', b: '🐣 小雞' },
+      { a: 'cub', b: '🐻 小熊 / 小獅' },
+      { a: 'calf', b: '🐮 小牛' },
+      { a: 'kid', b: '🐐 小山羊' },
+      { a: 'lamb', b: '🐑 小綿羊' },
+      { a: 'foal', b: '🐴 小馬' }
+    ]
   }
 ];
