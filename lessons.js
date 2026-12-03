@@ -2043,5 +2043,123 @@ window.LESSONS = [
       { a: 'bleeding heart', b: '❤️ 愛心形 (heart)' },
       { a: 'fire bug', b: '🔷 各種形狀 (shapes)' }
     ]
+  },
+  {
+    id: 'lesson-21',
+    date: '2026/12/04',
+    title: "Grasshopper's Gross Lunch",
+    subtitle: '蚱蜢的噁心午餐（Written by Alyse Sweeney）',
+    icon: '🦗',
+    defaultCard: 'animal',
+    focusQuestion: {
+      en: 'What new foods does Grasshopper try in the forest, and what does he like best?',
+      zh: '蚱蜢在森林裡嘗試了哪些新食物？最後牠最喜歡吃什麼呢？'
+    },
+    stanzas: [
+      {
+        title: '第 1 組 · 每天吃草與葉子（P.3-4）',
+        emoji: '🌿🌱',
+        lines: [
+          { en: 'Day after day, the green grasshopper grazed.', zh: '日復一日，這隻綠色的蚱蜢啃食著植物。' },
+          { en: 'Most of the time, Grasshopper grazed on green leaves.', zh: '大部分的時候，蚱蜢都在啃綠色的葉子。' },
+          { en: 'Sometimes, he grazed on grass.', zh: '有時候，牠會啃草吃。' }
+        ],
+        rh: ['green', 'grasshopper', 'grazed', 'grass']
+      },
+      {
+        title: '第 2 組 · 前往森林找新食物（P.5-6）',
+        emoji: '🌲😁',
+        lines: [
+          { en: 'But Grasshopper was tired of grazing on green leaves and grass.', zh: '但是蚱蜢吃膩了綠葉和青草。' },
+          { en: '"I\'m going to eat new food today," he said. Then, he hopped into the forest.', zh: '「我今天要吃新食物，」牠說。接著，牠跳進了森林裡。' },
+          { en: 'Grasshopper grinned when he saw all the new food to eat.', zh: '當蚱蜢看到這麼多新食物可以吃時，牠露齒大笑了起來。' }
+        ],
+        rh: ['grazing', 'green', 'grass', 'grinned']
+      },
+      {
+        title: '第 3 組 · 嘗試漿果與堅果（P.7-8）',
+        emoji: '🫐🌰',
+        lines: [
+          { en: '"Maybe these green berries will taste great," said Grasshopper. "Gross!" he groaned.', zh: '「也許這些綠色漿果嚐起來會很棒，」蚱蜢說。「好噁心！」牠呻吟道。' },
+          { en: 'He hopped to find something else to eat.', zh: '牠跳走去找別的東西吃。' },
+          { en: '"Maybe these gray nuts will taste great," said Grasshopper. "Gross!" he groaned, hopping on.', zh: '「也許這些灰色的堅果嚐起來會很棒，」蚱蜢說。「好噁心！」牠呻吟著，繼續往前跳。' }
+        ],
+        rh: ['green', 'great', 'Gross', 'groaned', 'gray']
+      },
+      {
+        title: '第 4 組 · 嘗試蜂蜜與回家（P.9）',
+        emoji: '🍯😠',
+        lines: [
+          { en: '"Maybe this sweet honey will taste great," said Grasshopper. "Gross!" he groaned.', zh: '「也許這甜甜的蜂蜜嚐起來會很棒，」蚱蜢說。「好噁心！」牠呻吟道。' },
+          { en: '"I\'m hopping home to graze on green leaves and grass," said the grumpy grasshopper.', zh: '「我要跳回家吃綠葉和青草了，」這隻壞脾氣的蚱蜢說。' }
+        ],
+        rh: ['great', 'Gross', 'groaned', 'graze', 'green', 'grass', 'grumpy', 'grasshopper']
+      },
+      {
+        title: '第 5 組 · 朋友的安慰與快樂結局（P.10-12）',
+        emoji: '🐜💚',
+        lines: [
+          { en: 'At home, Grasshopper greeted his friends. He said, "I just ate berries, nuts, and honey."', zh: '回到家，蚱蜢和朋友們打招呼。牠說：「我剛才吃了漿果、堅果和蜂蜜。」' },
+          { en: '"Those foods aren\'t great for grasshoppers like me. They\'re gross!" he said.', zh: '「那些食物不適合像我這樣的蚱蜢，它們好噁心！」牠說。' },
+          { en: 'His friends said, "Don\'t you know? Green leaves and grass are the greatest foods for grasshoppers."', zh: '牠的朋友們說：「你不知道嗎？綠葉和青草對蚱蜢來說就是最棒的食物。」' },
+          { en: '"Be glad you are a grasshopper!" they said.', zh: '「為自己是一隻蚱蜢感到開心吧！」牠們說。' },
+          { en: 'Now Grasshopper always grins as he grazes on green leaves and grass.', zh: '現在，蚱蜢在吃綠葉和青草時，總是開心地露齒大笑。' }
+        ],
+        rh: ['greeted', 'great', 'grasshoppers', 'gross', 'Green', 'grass', 'greatest', 'grins', 'grazes']
+      }
+    ],
+    vocab: [
+      // 核心 gr- 發音字群
+      { w: 'grasshopper', p: 'n. /ˈɡræshɑːpər/', zh: '蚱蜢、蝗蟲', e: '🦗', core: true, ex: 'The green grasshopper grazed on leaves.', exZh: '這隻綠色的蚱蜢啃食著葉子。' },
+      { w: 'gross', p: 'adj. /ɡroʊs/', zh: '噁心的、難吃的', e: '🤢', core: true, ex: '"Gross!" he groaned.', exZh: '「好噁心！」牠呻吟道。' },
+      { w: 'graze', p: 'v. /ɡreɪz/', zh: '吃草、啃食植物', e: '🌿', core: true, ex: 'Now Grasshopper always grins as he grazes.', exZh: '現在蚱蜢吃草時總是開心地笑。' },
+      { w: 'green', p: 'adj. /ɡriːn/', zh: '綠色的', e: '🟢', core: true, ex: 'Green leaves are great for grasshoppers.', exZh: '綠葉對蚱蜢來說很棒。' },
+      { w: 'grass', p: 'n. /ɡræs/', zh: '草、青草', e: '🌱', core: true, ex: 'Grasshopper grazed on grass.', exZh: '蚱蜢在草地上吃草。' },
+      { w: 'grin', p: 'v. /ɡrɪn/', zh: '露齒大笑', e: '😁', core: true, ex: 'Now Grasshopper always grins.', exZh: '現在蚱蜢總是露齒大笑。' },
+      { w: 'great', p: 'adj. /ɡreɪt/', zh: '很棒的、極好的', e: '👍', core: true, ex: 'Maybe these berries will taste great.', exZh: '也許這些漿果嚐起來會很棒。' },
+      { w: 'groan', p: 'v. /ɡroʊn/', zh: '呻吟、嘆氣抱怨', e: '😩', core: true, ex: '"Gross!" he groaned.', exZh: '「好噁心！」牠呻吟道。' },
+      { w: 'gray', p: 'adj. /ɡreɪ/', zh: '灰色的', e: '🩶', core: true, ex: 'Maybe these gray nuts will taste great.', exZh: '也許這些灰色堅果嚐起來會很棒。' },
+      { w: 'grumpy', p: 'adj. /ˈɡrʌmpi/', zh: '壞脾氣的、暴躁的', e: '😠', core: true, ex: 'Said the grumpy grasshopper.', exZh: '這隻壞脾氣的蚱蜢說。' },
+      { w: 'greet', p: 'v. /ɡriːt/', zh: '打招呼、問候', e: '👋', core: true, ex: 'Grasshopper greeted his friends.', exZh: '蚱蜢和牠的朋友們打招呼。' },
+      // 課文延伸單字
+      { w: 'always', p: 'adv. /ˈɔːlweɪz/', zh: '總是、一直', e: '♾️', ex: 'Now Grasshopper always grins as he grazes.', exZh: '現在蚱蜢吃草時總是開心地笑。' },
+      { w: 'lunch', p: 'n. /lʌntʃ/', zh: '午餐', e: '🍱', ex: 'This story is about Grasshopper\'s lunch.', exZh: '這個故事是關於蚱蜢的午餐。' },
+      { w: 'leaves', p: 'n. /liːvz/', zh: '葉子（複數）', e: '🍃', ex: 'Most of the time, he grazed on green leaves.', exZh: '大部分的時候，牠都在啃綠色的葉子。' },
+      { w: 'tired', p: 'adj. /ˈtaɪərd/', zh: '厭倦的、疲累的', e: '😮‍💨', ex: 'Grasshopper was tired of eating grass.', exZh: '蚱蜢吃膩了青草。' },
+      { w: 'hop', p: 'v. /hɑːp/', zh: '單腳跳、跳躍', e: '🦘', ex: 'Then, he hopped into the forest.', exZh: '接著，牠跳進了森林裡。' },
+      { w: 'forest', p: 'n. /ˈfɔːrɪst/', zh: '森林', e: '🌲', ex: 'He found new food in the forest.', exZh: '牠在森林裡找到了新食物。' },
+      { w: 'berries', p: 'n. /ˈberiz/', zh: '漿果（複數）', e: '🫐', ex: 'I just ate berries, nuts, and honey.', exZh: '我剛才吃了漿果、堅果和蜂蜜。' },
+      { w: 'nuts', p: 'n. /nʌts/', zh: '堅果（複數）', e: '🌰', ex: 'He did not like the gray nuts.', exZh: '牠不喜歡那些灰色的堅果。' },
+      { w: 'honey', p: 'n. /ˈhʌni/', zh: '蜂蜜', e: '🍯', ex: 'Maybe this sweet honey will taste great.', exZh: '也許這甜甜的蜂蜜嚐起來會很棒。' },
+      { w: 'taste', p: 'v. /teɪst/', zh: '嚐起來、品嚐', e: '👅', ex: 'Green leaves taste great to him.', exZh: '綠葉對牠來說嚐起來很棒。' },
+      { w: 'sweet', p: 'adj. /swiːt/', zh: '甜的', e: '🍬', ex: 'Honey is very sweet.', exZh: '蜂蜜非常甜。' },
+      { w: 'maybe', p: 'adv. /ˈmeɪbi/', zh: '也許、可能', e: '🤔', ex: 'Maybe this food will taste great.', exZh: '也許這個食物嚐起來會很棒。' },
+      { w: 'friends', p: 'n. /frendz/', zh: '朋友（複數）', e: '🤝', ex: 'At home, he greeted his friends.', exZh: '回到家，牠和朋友們打招呼。' },
+      { w: 'glad', p: 'adj. /ɡlæd/', zh: '開心的、高興的', e: '😊', ex: 'Be glad you are a grasshopper!', exZh: '為自己是一隻蚱蜢感到開心吧！' }
+    ],
+    rhymes: [
+      { a: 'grass', b: 'class', snd: '/æs/' },
+      { a: 'grin', b: 'win', snd: '/ɪn/' },
+      { a: 'great', b: 'plate', snd: '/eɪt/' },
+      { a: 'gray', b: 'day', snd: '/eɪ/' },
+      { a: 'sweet', b: 'greet', snd: '/iːt/' },
+      { a: 'glad', b: 'sad', snd: '/æd/' }
+    ],
+    matchMode: {
+      title: '🦗 蚱蜢的午餐配對樂',
+      sub: '先點左邊英文單字、再點右邊對應的中文意思配成一對！點英文就會發音喔！',
+      lHdr: '⬅️ 英文單字',
+      rHdr: '➡️ 中文意思'
+    },
+    matchPairs: [
+      { a: 'grasshopper', b: '🦗 蚱蜢' },
+      { a: 'gross', b: '🤢 噁心的' },
+      { a: 'berries', b: '🫐 漿果' },
+      { a: 'nuts', b: '🌰 堅果' },
+      { a: 'honey', b: '🍯 蜂蜜' },
+      { a: 'grin', b: '😁 露齒大笑' },
+      { a: 'grumpy', b: '😠 壞脾氣的' },
+      { a: 'forest', b: '🌲 森林' }
+    ]
   }
 ];
