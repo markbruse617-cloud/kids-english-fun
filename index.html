@@ -4,6 +4,13 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
   <title>小小英文樂園 — 多課文互動學習網</title>
+  <meta name="theme-color" content="#f59e0b" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" href="./icon-192.png" />
+  <link rel="apple-touch-icon" href="./icon-192.png" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="英文樂園" />
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
     body { font-family: 'Noto Sans TC', 'Microsoft JhengHei', system-ui, sans-serif; background: #fffbeb; }
@@ -37,6 +44,7 @@
             <input id="searchInput" type="text" placeholder="🔍 搜課文或單字..." class="w-40 sm:w-52 text-sm px-3 py-1.5 rounded-full border border-amber-300 bg-amber-50/50 focus:outline-none focus:ring-2 focus:ring-amber-400" />
             <div id="searchDrop" class="hidden absolute right-0 mt-1 w-72 max-h-72 overflow-y-auto bg-white border border-amber-200 rounded-xl shadow-xl z-50 divide-y divide-slate-100"></div>
           </div>
+          <button id="profileBtn" title="切換使用者／備份" class="px-2.5 py-1 rounded-full bg-sky-100 hover:bg-sky-200 text-sky-800 font-bold text-sm whitespace-nowrap"><span id="profileAvatar">🧒</span><span id="profileName" class="hidden sm:inline ml-1"></span></button>
           <div class="px-3 py-1 rounded-full bg-amber-100 text-amber-800 font-bold text-sm whitespace-nowrap">⭐ <span id="starCount">0</span></div>
         </div>
       </div>
@@ -79,7 +87,7 @@
       <nav class="hidden md:flex gap-2 pt-1">
         <button data-tab="cards" class="tab-btn flex-1 py-2 rounded-xl font-bold text-sm">🃏 有聲單字卡</button>
         <button data-tab="read" class="tab-btn flex-1 py-2 rounded-xl font-bold text-sm">📖 課文朗讀</button>
-        <button data-tab="quiz" class="tab-btn flex-1 py-2 rounded-xl font-bold text-sm">✏️ 16題小考</button>
+        <button data-tab="quiz" class="tab-btn flex-1 py-2 rounded-xl font-bold text-sm">✏️ 30題小考</button>
         <button data-tab="fun" class="tab-btn flex-1 py-2 rounded-xl font-bold text-sm">🎮 趣味延伸</button>
         <button data-tab="records" class="tab-btn flex-1 py-2 rounded-xl font-bold text-sm">📊 個人紀錄</button>
       </nav>
@@ -99,11 +107,13 @@
       <div class="flex flex-wrap items-center justify-between gap-2">
         <span class="text-sm font-bold text-slate-600">進度：<span id="cardIdx">1</span> / <span id="cardTotal">0</span>（已學會 <span id="learnedCnt">0</span> 個）</span>
         <div class="flex gap-2">
+          <button id="unlearnedOnlyBtn" class="px-3 py-1.5 rounded-xl bg-white border border-emerald-300 text-emerald-700 font-bold text-xs">🎯 只看沒學會</button>
           <button id="shuffleCardsBtn" class="px-3 py-1.5 rounded-xl bg-amber-100 text-amber-800 font-bold text-xs">🔀 洗牌</button>
           <button id="toggleListBtn" class="px-3 py-1.5 rounded-xl bg-white border border-amber-200 text-slate-700 font-bold text-xs">📋 單字速覽表</button>
         </div>
       </div>
 
+      <div id="cardToast" class="hidden max-w-md mx-auto p-2.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-bold text-center"></div>
       <div class="flip-wrap max-w-md mx-auto">
         <div id="flashcard" class="flip-inner cursor-pointer min-h-[280px] rounded-3xl shadow-lg">
           <div class="flip-face bg-white border-2 border-amber-200 rounded-3xl p-6 min-h-[280px] flex flex-col items-center justify-between text-center">
@@ -169,7 +179,7 @@
       <div id="connectionsBox" class="hidden space-y-2"></div>
     </section>
 
-    <!-- 分頁 3：16題小考 -->
+    <!-- 分頁 3：30題小考 -->
     <section id="sec-quiz" class="tab-sec hidden space-y-4">
       <div class="bg-white p-3.5 rounded-2xl border border-amber-200 shadow-sm space-y-2">
         <div class="flex flex-wrap items-center justify-between gap-2">
@@ -177,6 +187,7 @@
             <button data-scope="current" class="scope-btn px-3 py-1.5 rounded-xl border">📌 只考本課</button>
             <button data-scope="all" class="scope-btn px-3 py-1.5 rounded-xl border">🔀 全部課文混合</button>
             <button data-scope="custom" class="scope-btn px-3 py-1.5 rounded-xl border">☑️ 自選課文</button>
+            <button data-scope="wrongbook" class="scope-btn px-3 py-1.5 rounded-xl border border-rose-200 text-rose-700">📕 錯題本 (<span id="wbCount">0</span>)</button>
           </div>
           <button id="newQuizBtn" class="px-3 py-1.5 rounded-xl bg-amber-500 text-white font-bold text-xs">🎲 隨機產生新題目</button>
         </div>
@@ -271,11 +282,77 @@
         </div>
       </div>
 
+      <!-- 錯題本 -->
+      <div class="bg-white rounded-3xl border border-rose-200 p-4 shadow-sm space-y-2.5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h2 class="font-extrabold text-base text-rose-700">📕 錯題本 <span id="wbRecCount" class="text-xs font-bold text-slate-400"></span></h2>
+          <div class="flex gap-1.5 text-xs font-bold">
+            <button id="wbStartBtn" class="px-3 py-1.5 rounded-xl bg-rose-500 text-white">🔁 開始錯題複習</button>
+            <button id="wbClearBtn" class="px-3 py-1.5 rounded-xl bg-white border border-rose-200 text-rose-600">清空</button>
+          </div>
+        </div>
+        <p class="text-[11px] text-slate-500">小考答錯的字會自動收進來；複習時再答對 2 次就會「畢業」移出。</p>
+        <div id="wbList" class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 max-h-80 overflow-y-auto pr-1"></div>
+      </div>
+
+      <!-- 使用者、備份與工具 -->
+      <div class="bg-white rounded-3xl border border-sky-200 p-4 shadow-sm flex flex-wrap items-center justify-between gap-2">
+        <div class="text-xs text-slate-600">
+          <div class="font-extrabold text-sm text-sky-800">💾 使用者與備份</div>
+          <div id="backupInfo" class="mt-0.5"></div>
+        </div>
+        <div class="flex flex-wrap gap-1.5 text-xs font-bold">
+          <button id="openProfileBtn2" class="px-3 py-1.5 rounded-xl bg-sky-500 text-white">👤 使用者／備份／安裝</button>
+          <a href="./check.html" target="_blank" class="px-3 py-1.5 rounded-xl bg-white border border-slate-200 text-slate-600">🛠️ 課文資料檢查（家長用）</a>
+        </div>
+      </div>
+
       <div class="text-right">
         <button id="clearRecordsBtn" class="px-3.5 py-2 rounded-xl bg-rose-50 border border-rose-200 text-rose-600 font-bold text-xs hover:bg-rose-100">🗑️ 清除閱讀與測驗紀錄</button>
       </div>
     </section>
   </main>
+
+  <!-- 使用者／備份／安裝面板 -->
+  <div id="profilePanel" class="hidden fixed inset-0 z-50 flex items-end md:items-center justify-center">
+    <div id="profileBackdrop" class="absolute inset-0 bg-slate-900/40"></div>
+    <div class="relative w-full md:max-w-xl bg-white rounded-t-3xl md:rounded-3xl shadow-2xl flex flex-col max-h-[90vh]">
+      <div class="p-4 pb-3 flex items-center justify-between border-b border-sky-100">
+        <h2 class="font-extrabold text-lg text-sky-800">👤 使用者與備份</h2>
+        <button id="profileClose" class="w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 font-bold text-slate-600">✕</button>
+      </div>
+      <div class="p-4 space-y-4 overflow-y-auto text-sm" style="padding-bottom: calc(1rem + env(safe-area-inset-bottom));">
+        <section class="space-y-2">
+          <h3 class="font-extrabold text-slate-700">誰在學習？<span class="text-xs font-bold text-slate-400">（點一下切換）</span></h3>
+          <div id="profileList" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
+          <details class="rounded-2xl border border-sky-100 bg-sky-50/50 p-3">
+            <summary class="cursor-pointer font-bold text-sky-800">➕ 新增使用者</summary>
+            <div class="pt-2 space-y-2">
+              <input id="newProfileName" maxlength="12" placeholder="名字（例如：哥哥、小美）" class="w-full px-3 py-2 rounded-xl border border-sky-200" />
+              <div id="avatarChoices" class="flex flex-wrap gap-1.5"></div>
+              <button id="addProfileBtn" class="w-full py-2 rounded-xl bg-sky-500 text-white font-bold">新增並切換</button>
+            </div>
+          </details>
+        </section>
+
+        <section class="space-y-2">
+          <h3 class="font-extrabold text-slate-700">💾 備份紀錄</h3>
+          <p class="text-xs text-slate-500">學習紀錄只存在這台裝置的瀏覽器裡。建議定期匯出備份；換裝置時，在新裝置按「匯入備份」就能接續。備份檔包含所有使用者。</p>
+          <div id="backupInfo2" class="text-xs font-bold text-slate-600"></div>
+          <div class="grid grid-cols-2 gap-2">
+            <button id="exportBtn" class="py-2 rounded-xl bg-emerald-500 text-white font-bold">📤 匯出備份</button>
+            <button id="importBtn" class="py-2 rounded-xl bg-white border border-emerald-300 text-emerald-700 font-bold">📥 匯入備份</button>
+          </div>
+          <input id="importFile" type="file" accept=".json,application/json" class="hidden" />
+        </section>
+
+        <section class="space-y-2">
+          <h3 class="font-extrabold text-slate-700">📲 安裝到主畫面</h3>
+          <div id="installBox" class="text-xs text-slate-600"></div>
+        </section>
+      </div>
+    </div>
+  </div>
 
   <!-- 選課面板（手機：底部滑出；電腦：置中視窗） -->
   <div id="lessonPicker" class="hidden fixed inset-0 z-50 flex items-end md:items-center justify-center">
@@ -316,20 +393,38 @@
 
     const LESSONS = window.LESSONS;
     const $ = id => document.getElementById(id);
-    const shuffle = arr => [...arr].sort(() => Math.random() - 0.5);
+    const shuffle = arr => { const a = [...arr]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+    const esc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
     const nowStr = () => {
       const d = new Date(), p = n => String(n).padStart(2, '0');
       return `${d.getFullYear()}/${p(d.getMonth() + 1)}/${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`;
     };
 
+    // ===== 使用者（每位小朋友各自一份紀錄）=====
+    // 第一位使用者沿用舊版的 kidsEngFun_v2，舊紀錄不會不見
+    const PROFILE_KEY = 'kidsEngFun_profiles';
+    const AVATARS = ['🧒', '👦', '👧', '🐶', '🐱', '🦊', '🐼', '🐰', '🦄', '🦖', '🐯', '🐸'];
+    const dataKey = id => id === 'default' ? 'kidsEngFun_v2' : `kidsEngFun_v2__${id}`;
+    const readJSON = (k, fb) => { try { const v = JSON.parse(localStorage.getItem(k)); return v ?? fb; } catch { return fb; } };
+    const profiles = (() => {
+      const p = readJSON(PROFILE_KEY, null);
+      if (p && Array.isArray(p.list) && p.list.length) return p;
+      return { current: 'default', list: [{ id: 'default', name: '小朋友', avatar: '🧒' }] };
+    })();
+    if (!profiles.list.some(p => p.id === profiles.current)) profiles.current = profiles.list[0].id;
+    const saveProfiles = () => localStorage.setItem(PROFILE_KEY, JSON.stringify(profiles));
+    saveProfiles();
+    const curProfile = () => profiles.list.find(p => p.id === profiles.current);
+
     // 狀態與本機儲存（相容舊版紀錄）
     const store = Object.assign(
-      { stars: 0, learned: {}, readLogs: [], quizLogs: [] },
-      JSON.parse(localStorage.getItem('kidsEngFun_v2') || '{}')
+      { stars: 0, learned: {}, readLogs: [], quizLogs: [], wrongBook: {}, spellStreak: {} },
+      readJSON(dataKey(profiles.current), {})
     );
     if (!Array.isArray(store.readLogs)) store.readLogs = [];
     if (!Array.isArray(store.quizLogs)) store.quizLogs = [];
-    const saveStore = () => localStorage.setItem('kidsEngFun_v2', JSON.stringify(store));
+    ['learned', 'wrongBook', 'spellStreak'].forEach(k => { if (!store[k] || typeof store[k] !== 'object' || Array.isArray(store[k])) store[k] = {}; });
+    const saveStore = () => { try { localStorage.setItem(dataKey(profiles.current), JSON.stringify(store)); } catch (e) { console.warn('儲存失敗', e); } };
     const addStars = n => { store.stars = (store.stars || 0) + n; $('starCount').textContent = store.stars; saveStore(); };
 
     let curLessonIdx = 0;
@@ -580,13 +675,14 @@
       store.recentLessons = [L.id, ...(store.recentLessons || []).filter(id => id !== L.id)].slice(0, 4);
       saveStore();
       $('headerSub').textContent = `${L.date} · ${L.subtitle}`;
-      cardOrder = L.vocab.map((_, i) => i);
-      cardPos = 0;
+      buildCardOrder();
       curMaker = L.defaultCard || 'dream';
       renderLessonNav();
       renderCard();
       renderRead();
-      if (quizScope === 'current') startQuiz();
+      // 小考作答中切換課文：保留考卷，不重新出題
+      if (quizScope === 'current' && !quizInProgress()) startQuiz();
+      else if (quizInProgress()) renderQuiz();
       renderMatch();
       renderMaker();
     }
@@ -613,7 +709,7 @@
       drop.querySelectorAll('button').forEach(b => b.onclick = () => {
         const h = hits[+b.dataset.hi];
         selectLesson(h.li);
-        if (h.type === 'vocab') { switchTab('cards'); cardPos = cardOrder.indexOf(h.vi); renderCard(); speakQueue([{ en: LESSONS[h.li].vocab[h.vi].w, zh: LESSONS[h.li].vocab[h.vi].zh }]); }
+        if (h.type === 'vocab') { switchTab('cards'); if (!cardOrder.includes(h.vi)) { onlyUnlearned = false; buildCardOrder(); } cardPos = cardOrder.indexOf(h.vi); renderCard(); speakQueue([{ en: LESSONS[h.li].vocab[h.vi].w, zh: LESSONS[h.li].vocab[h.vi].zh }]); }
         else switchTab('read');
         drop.classList.add('hidden'); $('searchInput').value = '';
       });
@@ -634,6 +730,7 @@
         b.classList.toggle('text-amber-600', on && !b.closest('header'));
       });
       if (tab === 'records') renderRecords();
+      if (tab === 'quiz') { const q = quizList[quizIdx]; if (q && q.type === 'listen' && !quizDone && !quizAnswered) setTimeout(() => $('listenBtn')?.click(), 300); }
     }
     document.querySelectorAll('.tab-btn').forEach(b => b.onclick = () => switchTab(b.dataset.tab));
 
@@ -644,7 +741,7 @@
       const learnedSet = new Set(store.learned[L.id] || []);
       $('flashcard').classList.remove('flipped');
       $('cardIdx').textContent = cardPos + 1;
-      $('cardTotal').textContent = L.vocab.length;
+      $('cardTotal').textContent = cardOrder.length;
       $('learnedCnt').textContent = learnedSet.size;
       $('cardCoreBadge').classList.toggle('hidden', !v.core);
       $('cardEmoji').textContent = v.e || '⭐';
@@ -675,6 +772,25 @@
     $('prevCardBtn').onclick = () => { cardPos = (cardPos - 1 + cardOrder.length) % cardOrder.length; renderCard(); };
     $('nextCardBtn').onclick = () => { cardPos = (cardPos + 1) % cardOrder.length; renderCard(); };
     $('shuffleCardsBtn').onclick = () => { cardOrder = shuffle(cardOrder); cardPos = 0; renderCard(); };
+
+    // 🎯 只看沒學會
+    let onlyUnlearned = false;
+    function cardToast(msg) { const t = $('cardToast'); t.textContent = msg; t.classList.remove('hidden'); clearTimeout(cardToast._t); cardToast._t = setTimeout(() => t.classList.add('hidden'), 2500); }
+    function buildCardOrder() {
+      const L = getLesson();
+      const learned = new Set(store.learned[L.id] || []);
+      let idx = L.vocab.map((_, i) => i);
+      if (onlyUnlearned) {
+        const rest = idx.filter(i => !learned.has(L.vocab[i].w));
+        if (rest.length) idx = rest;
+        else { onlyUnlearned = false; cardToast('🎉 這課的單字全部學會了！顯示全部單字。'); }
+      }
+      cardOrder = idx; cardPos = 0;
+      const b = $('unlearnedOnlyBtn');
+      b.textContent = onlyUnlearned ? `🎯 只看沒學會（${idx.length}）` : '🎯 只看沒學會';
+      b.className = `px-3 py-1.5 rounded-xl font-bold text-xs border ${onlyUnlearned ? 'bg-emerald-500 text-white border-emerald-500' : 'bg-white border-emerald-300 text-emerald-700'}`;
+    }
+    $('unlearnedOnlyBtn').onclick = () => { onlyUnlearned = !onlyUnlearned; buildCardOrder(); renderCard(); };
     $('toggleListBtn').onclick = () => $('vocabTableWrap').classList.toggle('hidden');
     $('markLearnedBtn').onclick = () => {
       const L = getLesson(), w = L.vocab[cardOrder[cardPos]].w;
@@ -760,7 +876,16 @@
       setTimeout(() => t.classList.add('hidden'), 2500);
     };
 
-    // ===== 3. 16題動態隨機小考 =====
+    // ===== 3. 30題動態隨機小考 =====
+    // 題型配比（合計 30 題）；想改題數只要改這裡
+    const QUIZ_MIX = { spell: 15, mc: 4, mcZh: 4, listen: 4, rhyme: 3 };
+    const QUIZ_TOTAL = Object.values(QUIZ_MIX).reduce((a, b) => a + b, 0);
+    const WB_GRADUATE = 2;   // 錯題本：再答對幾次就畢業
+    const AUTO_LEARN = 2;    // 拼字連續答對幾次（不用提示）就自動標記學會
+
+    let quizMeta = { scope: 'current', scopeLabel: '', lessonId: null };
+    let quizDone = false, quizResumed = false, quizHintUsed = false;
+
     function getQuizLessons() {
       if (quizScope === 'current') return [getLesson()];
       if (quizScope === 'all') return LESSONS;
@@ -771,47 +896,189 @@
     function getQuizScopeLabel() {
       if (quizScope === 'current') return `${getLesson().icon} ${getLesson().title}`;
       if (quizScope === 'all') return `🔀 全部課文混合 (${LESSONS.length}課)`;
+      if (quizScope === 'wrongbook') return '📕 錯題本複習';
       return `☑️ 自選課文 (${getQuizLessons().length}課)`;
+    }
+
+    // 去除重複（同一個字或同一組押韻只出現一次）
+    const uniqBy = (arr, key) => { const seen = new Set(); return arr.filter(x => { const k = key(x); if (seen.has(k)) return false; seen.add(k); return true; }); };
+    // 從主要候選挑干擾選項，不夠 3 個時再從全部課文補
+    const pickDistractors = (main, backup, n = 3) => {
+      const out = [...new Set(shuffle(main))].slice(0, n);
+      if (out.length < n) shuffle([...new Set(backup)]).forEach(x => { if (out.length < n && !out.includes(x)) out.push(x); });
+      return out;
+    };
+    // 中文意思是否相近（去掉括號說明後比對，例如「禮物（複數）」和「禮物（同 present）」視為相同）
+    const zhCore = zh => String(zh).replace(/（[^）]*）|\([^)]*\)/g, '').split(/[、，,／/]/).map(s => s.trim()).filter(Boolean);
+    const zhClash = (a, b) => { const A = zhCore(a), B = zhCore(b); return A.some(x => B.some(y => x === y || x.includes(y) || y.includes(x))); };
+    const tagL = l => o => ({ ...o, lTitle: l.title, lIcon: l.icon, lid: l.id });
+    const qMeta = o => ({ lTitle: o.lTitle, lIcon: o.lIcon, lid: o.lid });
+    const globalVocab = () => LESSONS.flatMap(l => l.vocab);
+    const globalRhymes = () => uniqBy(LESSONS.flatMap(l => (l.rhymes || []).map(tagL(l))), r => `${r.a}|${r.b}`.toLowerCase());
+
+    function makeVocabQ(type, v, poolV, globalV) {
+      const sameW = x => x.w.toLowerCase() === v.w.toLowerCase();
+      if (type === 'spell') return { type, v, ...qMeta(v) };
+      if (type === 'mc') {
+        const ok = x => !sameW(x) && !zhClash(x.zh, v.zh);
+        const d = pickDistractors(poolV.filter(ok).map(x => x.zh), globalV.filter(ok).map(x => x.zh));
+        return { type, v, opts: shuffle([v.zh, ...d]), ans: v.zh, ...qMeta(v) };
+      }
+      // mcZh（中翻英）與 listen（聽力）：選項都是英文字
+      const ok = x => !sameW(x) && !zhClash(x.zh, v.zh);
+      const candP = poolV.filter(ok), candG = globalV.filter(ok);
+      const d = pickDistractors(candP.map(x => x.w), candG.map(x => x.w));
+      const emo = {}; [v, ...candP, ...candG].forEach(x => { if (!emo[x.w]) emo[x.w] = x.e || ''; });
+      const opts = shuffle([v.w, ...d]);
+      return { type, v, opts, ans: v.w, emo: Object.fromEntries(opts.map(o => [o, emo[o] || ''])), ...qMeta(v) };
+    }
+
+    function makeRhymeQ(r, rPool, globalR) {
+      const ok = x => x.snd !== r.snd && x.b !== r.b && x.b !== r.a;
+      const d = pickDistractors(rPool.filter(ok).map(x => x.b), globalR.filter(ok).map(x => x.b));
+      return { type: 'rhyme', r, opts: shuffle([r.b, ...d]), ans: r.b, ...qMeta(r) };
     }
 
     function buildQuiz(fromWrong = null) {
       if (fromWrong) return fromWrong;
+      if (quizScope === 'wrongbook') return buildWrongBookQuiz();
       const poolL = getQuizLessons();
-      const allV = poolL.flatMap(l => l.vocab.map(v => ({ ...v, lTitle: l.title, lIcon: l.icon })));
-      const allR = poolL.flatMap(l => (l.rhymes || []).map(r => ({ ...r, lTitle: l.title, lIcon: l.icon })));
-      const qs = [];
+      const allV = uniqBy(poolL.flatMap(l => l.vocab.map(tagL(l))), v => v.w.toLowerCase());
+      let rPool = uniqBy(poolL.flatMap(l => (l.rhymes || []).map(tagL(l))), r => `${r.a}|${r.b}`.toLowerCase());
+      const globalV = globalVocab(), globalR = globalRhymes();
+      if (!rPool.length) rPool = globalR;
 
-      shuffle(allV).slice(0, 8).forEach(v => qs.push({ type: 'spell', v, lTitle: v.lTitle, lIcon: v.lIcon }));
-      shuffle(allV).slice(0, 4).forEach(v => {
-        const opts = shuffle([v.zh, ...shuffle(allV.filter(x => x.zh !== v.zh).map(x => x.zh)).slice(0, 3)]);
-        qs.push({ type: 'mc', v, opts, ans: v.zh, lTitle: v.lTitle, lIcon: v.lIcon });
-      });
-      const rPool = allR.length ? allR : LESSONS.flatMap(l => (l.rhymes || []).map(r => ({ ...r, lTitle: l.title, lIcon: l.icon })));
-      shuffle(rPool).slice(0, 4).forEach(r => {
-        const distractors = shuffle(rPool.filter(x => x.b !== r.b && x.a !== r.a).map(x => x.b)).slice(0, 3);
-        qs.push({ type: 'rhyme', r, opts: shuffle([r.b, ...distractors]), ans: r.b, lTitle: r.lTitle, lIcon: r.lIcon });
-      });
+      // 依題庫大小決定各題型題數；某題型不夠時，把缺額分給其他題型
+      const cap = { spell: allV.length, mc: allV.length, mcZh: allV.length, listen: allV.length, rhyme: rPool.length };
+      const cnt = {}; let short = 0;
+      Object.keys(QUIZ_MIX).forEach(k => { cnt[k] = Math.min(QUIZ_MIX[k], cap[k]); short += QUIZ_MIX[k] - cnt[k]; });
+      while (short > 0) {
+        let moved = false;
+        ['mc', 'mcZh', 'listen', 'spell', 'rhyme'].forEach(k => { if (short > 0 && cnt[k] < cap[k]) { cnt[k]++; short--; moved = true; } });
+        if (!moved) break;
+      }
+
+      const qs = [];
+      ['spell', 'mc', 'mcZh', 'listen'].forEach(t => shuffle(allV).slice(0, cnt[t]).forEach(v => qs.push(makeVocabQ(t, v, allV, globalV))));
+      shuffle(rPool).slice(0, cnt.rhyme).forEach(r => qs.push(makeRhymeQ(r, rPool, globalR)));
       return shuffle(qs);
+    }
+
+    // ===== 錯題本 =====
+    const wbKey = q => q.type === 'rhyme' ? `r|${q.lid}|${q.r.a}|${q.r.b}` : `v|${q.lid}|${q.v.w}`;
+    const wbCount = () => Object.keys(store.wrongBook).length;
+    function wbLookup(e) {
+      const L = LESSONS.find(l => l.id === e.lid);
+      if (!L) return null;
+      if (e.t === 'r') { const r = (L.rhymes || []).find(x => x.a === e.a && x.b === e.b); return r ? { L, r: tagL(L)(r) } : null; }
+      const v = L.vocab.find(x => x.w === e.w);
+      return v ? { L, v: tagL(L)(v) } : null;
+    }
+    function buildWrongBookQuiz() {
+      const globalV = globalVocab(), globalR = globalRhymes();
+      const items = Object.values(store.wrongBook).sort((a, b) => b.n - a.n).slice(0, QUIZ_TOTAL);
+      return shuffle(items.map(e => {
+        const hit = wbLookup(e);
+        if (!hit) return null;
+        if (hit.r) return makeRhymeQ(hit.r, (hit.L.rhymes || []).map(tagL(hit.L)), globalR);
+        const type = shuffle(['spell', 'spell', 'mc', 'mcZh', 'listen'])[0];
+        return makeVocabQ(type, hit.v, hit.L.vocab.map(tagL(hit.L)), globalV);
+      }).filter(Boolean));
+    }
+    function updateWrongBookBadge() { $('wbCount').textContent = wbCount(); }
+
+    // 每答一題就記錄：錯題本 + 拼字自動學會
+    function recordAnswer(q, ok) {
+      const notes = [];
+      const k = wbKey(q);
+      if (!ok) {
+        const e = store.wrongBook[k] || (q.type === 'rhyme' ? { t: 'r', lid: q.lid, a: q.r.a, b: q.r.b, n: 0 } : { t: 'v', lid: q.lid, w: q.v.w, n: 0 });
+        e.n++; e.ok = 0; e.last = nowStr();
+        store.wrongBook[k] = e;
+      } else if (store.wrongBook[k]) {
+        store.wrongBook[k].ok = (store.wrongBook[k].ok || 0) + 1;
+        if (store.wrongBook[k].ok >= WB_GRADUATE) { delete store.wrongBook[k]; notes.push('📕 這個字從錯題本畢業了！'); }
+      }
+      if (q.type === 'spell') {
+        const sk = `${q.lid}|${q.v.w}`;
+        if (!ok) store.spellStreak[sk] = 0;
+        else if (!quizHintUsed) {
+          store.spellStreak[sk] = (store.spellStreak[sk] || 0) + 1;
+          const arr = store.learned[q.lid] || [];
+          if (store.spellStreak[sk] >= AUTO_LEARN && !arr.includes(q.v.w)) {
+            arr.push(q.v.w); store.learned[q.lid] = arr;
+            notes.push('🌟 拼對兩次，自動標記「學會了」！');
+          }
+        }
+      }
+      saveStore();
+      updateWrongBookBadge();
+      return notes;
+    }
+
+    // ===== 作答進度保存（關掉網頁或切換課文都不會不見）=====
+    const quizInProgress = () => !quizDone && quizList.length > 0 && quizIdx > 0 && quizIdx < quizList.length;
+    function confirmAbandon() {
+      if (!quizInProgress()) return true;
+      return confirm(`小考做到第 ${quizIdx + 1} / ${quizList.length} 題，確定要放棄這份考卷、重新出題嗎？`);
+    }
+    function saveQuizProgress() {
+      store.quizSaved = { list: quizList, idx: quizIdx, wrong: quizWrong.map(q => quizList.indexOf(q)), meta: quizMeta, round: quizRound };
+      saveStore();
+    }
+    function clearSavedQuiz() { if (store.quizSaved) { delete store.quizSaved; saveStore(); } }
+    function restoreQuiz(s) {
+      if (!s || !Array.isArray(s.list) || !s.list.length || !(s.idx > 0 && s.idx < s.list.length)) return false;
+      quizList = s.list; quizIdx = s.idx; quizWrong = (s.wrong || []).map(i => quizList[i]).filter(Boolean);
+      quizMeta = s.meta || quizMeta; quizRound = s.round || quizRound; quizDone = false; quizResumed = true;
+      quizScope = quizMeta.scope || 'current';
+      setScopeUI();
+      saveQuizProgress();
+      renderQuiz();
+      return true;
     }
 
     function startQuiz(wrongOnly = null) {
       quizList = buildQuiz(wrongOnly);
-      quizIdx = 0; quizWrong = []; quizAnswered = false; spellVal = '';
+      quizIdx = 0; quizWrong = []; quizAnswered = false; spellVal = ''; quizDone = false; quizResumed = false;
       if (!wrongOnly) quizRound++;
+      quizMeta = { scope: quizScope, scopeLabel: getQuizScopeLabel() + (wrongOnly ? '（錯題重練）' : ''), lessonId: quizScope === 'current' ? getLesson().id : null };
+      clearSavedQuiz();
+      renderQuiz();
+    }
+
+    function nextQuestion() {
+      quizIdx++;
+      if (quizIdx >= quizList.length) finishQuiz();
+      else { saveQuizProgress(); renderQuiz(); }
+    }
+
+    function finishQuiz() {
+      quizDone = true;
+      const score = quizList.length - quizWrong.length;
+      addStars(score >= Math.ceil(quizList.length * 0.8) ? 5 : 2);
+      logQuiz(quizMeta.scopeLabel, score, quizList.length, quizWrong);
+      clearSavedQuiz();
       renderQuiz();
     }
 
     function renderQuiz() {
       const box = $('quizCard');
-      if (quizIdx >= quizList.length) {
+      if (!quizList.length) {
+        box.innerHTML = quizScope === 'wrongbook'
+          ? '<div class="text-center space-y-2 py-6"><div class="text-5xl">📕</div><h2 class="text-xl font-extrabold text-emerald-700">錯題本是空的，太厲害了！</h2><p class="text-sm text-slate-500">小考答錯的字會自動收進來；複習時再答對 2 次就會畢業。</p></div>'
+          : '<div class="text-center py-6 text-slate-400">這個範圍沒有可以出的題目</div>';
+        return;
+      }
+      if (quizDone) {
         const score = quizList.length - quizWrong.length;
-        addStars(score >= 12 ? 5 : 2);
-        logQuiz(getQuizScopeLabel(), score, quizList.length, quizWrong);
+        const wrongList = [...new Set(quizWrong.map(q => q.type === 'rhyme' ? `${q.r.a}/${q.r.b}` : q.v.w))];
         box.innerHTML = `
           <div class="text-center space-y-3 py-4">
             <div class="text-5xl">${score === quizList.length ? '🏆' : '🎉'}</div>
             <h2 class="text-2xl font-extrabold text-amber-800">第 ${quizRound - 1} 回合完成！</h2>
             <p class="text-lg font-bold">答對 <span class="text-emerald-600">${score}</span> / ${quizList.length} 題（已寫入測驗紀錄）</p>
+            ${wrongList.length ? `<p class="text-xs text-rose-600">需複習：${wrongList.join('、')}<br><span class="text-slate-500">（已自動收進 📕 錯題本）</span></p>` : ''}
             <div class="flex flex-wrap justify-center gap-2 pt-2">
               ${quizWrong.length ? `<button id="retryWrongBtn" class="px-4 py-2.5 rounded-2xl bg-rose-500 text-white font-bold">🔁 重練錯題 (${quizWrong.length}題)</button>` : ''}
               <button id="againQuizBtn" class="px-4 py-2.5 rounded-2xl bg-amber-500 text-white font-bold">🎲 隨機產生新題目</button>
@@ -825,8 +1092,26 @@
       }
 
       const q = quizList[quizIdx];
-      quizAnswered = false; spellVal = '';
-      const hdr = `<div class="flex items-center justify-between text-xs font-bold"><span class="px-2.5 py-1 rounded-full bg-amber-100 text-amber-800">${q.lIcon} ${q.lTitle}</span><span class="text-slate-500">第 ${quizIdx + 1} / ${quizList.length} 題</span></div>`;
+      quizAnswered = false; spellVal = ''; quizHintUsed = false;
+      const pct = Math.round((quizIdx / quizList.length) * 100);
+      let banner = '';
+      if (quizResumed) {
+        banner = `<div class="p-2.5 rounded-xl bg-emerald-50 border border-emerald-200 text-xs font-bold text-emerald-700">▶️ 已接續上次沒做完的小考（${quizMeta.scopeLabel}）</div>`;
+        quizResumed = false;
+      }
+      if (quizMeta.lessonId && quizMeta.lessonId !== getLesson().id) {
+        const ql = LESSONS.find(l => l.id === quizMeta.lessonId);
+        banner += `<div class="p-2.5 rounded-xl bg-sky-50 border border-sky-200 text-xs font-bold text-sky-800 flex flex-wrap items-center justify-between gap-2">
+            <span>📌 這份考卷是《${ql ? ql.title : ''}》，你已經切換到別課了。可以繼續作答，或改考目前這課。</span>
+            <button id="switchQuizBtn" class="px-2.5 py-1 rounded-lg bg-sky-500 text-white whitespace-nowrap">改考目前這課</button>
+          </div>`;
+      }
+      const hdr = `${banner}<div class="space-y-1.5"><div class="flex items-center justify-between gap-2 text-xs font-bold"><span class="px-2.5 py-1 rounded-full bg-amber-100 text-amber-800 truncate">${q.lIcon} ${q.lTitle}</span><span class="text-slate-500 whitespace-nowrap">第 ${quizIdx + 1} / ${quizList.length} 題 · 錯 ${quizWrong.length}</span></div><div class="h-1.5 rounded-full bg-amber-100 overflow-hidden"><div class="h-full bg-amber-500 rounded-full transition-all" style="width:${pct}%"></div></div></div>`;
+
+      const bindBanner = () => {
+        if ($('switchQuizBtn')) $('switchQuizBtn').onclick = () => { if (confirmAbandon()) startQuiz(); };
+      };
+      const showNotes = notes => notes.length ? `<div class="text-xs text-amber-700 mt-1">${notes.join('<br>')}</div>` : '';
 
       if (q.type === 'spell') {
         const target = q.v.w.toLowerCase();
@@ -840,23 +1125,27 @@
             <button id="qSpk" class="px-3 py-1 rounded-xl bg-sky-100 text-sky-800 text-xs font-bold">🔊 聽發音</button>
             <div id="spellSlots" class="flex flex-wrap justify-center gap-1.5 py-2"></div>
             <div id="spellTiles" class="flex flex-wrap justify-center gap-1.5">
-              ${tiles.map((ch, i) => `<button data-ti="${i}" data-ch="${ch}" class="tile-btn w-10 h-10 rounded-xl bg-amber-100 hover:bg-amber-200 font-extrabold text-lg text-amber-900 border border-amber-300">${ch}</button>`).join('')}
+              ${tiles.map((ch, i) => `<button data-ti="${i}" data-ch="${esc(ch)}" class="tile-btn w-10 h-10 rounded-xl bg-amber-100 hover:bg-amber-200 font-extrabold text-lg text-amber-900 border border-amber-300">${esc(ch)}</button>`).join('')}
             </div>
-            <div class="flex justify-center gap-2 pt-2 text-xs font-bold">
+            <div class="flex flex-wrap justify-center gap-2 pt-2 text-xs font-bold">
               <button id="hintBtn" class="px-3 py-1.5 rounded-xl bg-indigo-100 text-indigo-800">💡 提示一個字母</button>
+              <button id="undoBtn" class="px-3 py-1.5 rounded-xl bg-slate-100 text-slate-700">↩️ 退一格</button>
               <button id="clearBtn" class="px-3 py-1.5 rounded-xl bg-slate-100 text-slate-700">⌫ 清除</button>
               <button id="submitSpellBtn" class="px-4 py-1.5 rounded-xl bg-emerald-500 text-white">✅ 送出答案</button>
             </div>
+            <div class="hidden md:block text-[11px] text-slate-400">⌨️ 可以直接用鍵盤打字：Backspace 退一格、Enter 送出</div>
             <div id="qFeedback" class="text-sm font-bold min-h-[24px]"></div>
           </div>`;
+        bindBanner();
         $('qSpk').onclick = () => speakQueue([{ en: q.v.w, zh: '' }]);
 
+        const used = []; // 依序按下的字母方塊，給「退一格」用
         const drawSlots = () => {
           let ptr = 0;
           $('spellSlots').innerHTML = target.split('').map(c => {
             if (c === ' ') return '<span class="w-4"></span>';
             const ch = spellVal[ptr++] || '';
-            return `<span class="w-8 h-9 flex items-center justify-center rounded-lg border-2 ${ch ? 'border-amber-500 bg-amber-50 font-extrabold text-lg' : 'border-slate-300 bg-slate-50'}">${ch}</span>`;
+            return `<span class="w-8 h-9 flex items-center justify-center rounded-lg border-2 ${ch ? 'border-amber-500 bg-amber-50 font-extrabold text-lg' : 'border-slate-300 bg-slate-50'}">${esc(ch)}</span>`;
           }).join('');
         };
         drawSlots();
@@ -864,20 +1153,30 @@
         $('spellTiles').querySelectorAll('.tile-btn').forEach(b => b.onclick = () => {
           if (quizAnswered || spellVal.length >= lettersOnly.length) return;
           spellVal += b.dataset.ch;
+          used.push(b);
           b.disabled = true; b.classList.add('opacity-30');
           drawSlots();
         });
+        $('undoBtn').onclick = () => {
+          if (quizAnswered || !used.length) return;
+          const b = used.pop();
+          b.disabled = false; b.classList.remove('opacity-30');
+          spellVal = spellVal.slice(0, -1);
+          drawSlots();
+        };
         $('clearBtn').onclick = () => {
           if (quizAnswered) return;
-          spellVal = '';
+          spellVal = ''; used.length = 0;
           $('spellTiles').querySelectorAll('.tile-btn').forEach(b => { b.disabled = false; b.classList.remove('opacity-30'); });
           drawSlots();
         };
         $('hintBtn').onclick = () => {
           if (quizAnswered || spellVal.length >= lettersOnly.length) return;
+          // 先把錯的字母退掉，再提示下一個正確字母
+          while (used.length && !lettersOnly.startsWith(spellVal)) $('undoBtn').click();
           const nextCh = lettersOnly[spellVal.length];
           const btn = [...$('spellTiles').querySelectorAll('.tile-btn')].find(b => !b.disabled && b.dataset.ch === nextCh);
-          if (btn) btn.click();
+          if (btn) { quizHintUsed = true; btn.click(); }
         };
         $('submitSpellBtn').onclick = () => {
           if (quizAnswered) return;
@@ -885,47 +1184,90 @@
           const ok = spellVal.toLowerCase() === lettersOnly;
           beep(ok);
           if (!ok) quizWrong.push(q);
-          $('qFeedback').innerHTML = ok
-            ? `<span class="text-emerald-600">⭕ 答對了！就是 ${q.v.w}</span>`
-            : `<span class="text-rose-600">❌ 正確拼法是：${q.v.w}</span>`;
-          setTimeout(() => { quizIdx++; renderQuiz(); }, 1100);
+          const notes = recordAnswer(q, ok);
+          $('qFeedback').innerHTML = (ok
+            ? `<span class="text-emerald-600">⭕ 答對了！就是 ${esc(q.v.w)}</span>`
+            : `<span class="text-rose-600">❌ 正確拼法是：${esc(q.v.w)}</span>`) + showNotes(notes);
+          setTimeout(nextQuestion, notes.length ? 1700 : 1100);
         };
       } else {
-        const isMc = q.type === 'mc';
+        const t = q.type;
+        const typeLabel = { mc: '🔤 英翻中', mcZh: '🀄 中翻英：選出正確的英文', listen: '🎧 聽力：聽發音，選出正確的單字', rhyme: '🎵 押韻配對' }[t];
+        const qText = t === 'mc' ? `${q.v.e} ${esc(q.v.w)}`
+          : t === 'mcZh' ? `${q.v.e} ${q.v.zh}`
+          : t === 'listen' ? '<button id="listenBtn" class="px-6 py-4 rounded-3xl bg-sky-500 hover:bg-sky-600 text-white text-2xl shadow">🔊 再聽一次</button>'
+          : `哪個字和 "${esc(q.r.a)}" 押韻？`;
+        const optText = o => (t === 'listen' || t === 'mcZh') && q.emo ? `${q.emo[o] || ''} ${esc(o)}` : esc(o);
         box.innerHTML = `${hdr}
           <div class="text-center space-y-3">
-            <div class="text-xs font-bold text-indigo-600">${isMc ? '🔤 英翻中' : '🎵 押韻配對'}</div>
-            <div class="text-3xl font-extrabold text-slate-800">${isMc ? `${q.v.e} ${q.v.w}` : `哪個字和 "${q.r.a}" 押韻？`}</div>
-            <button id="qSpk" class="px-3 py-1 rounded-xl bg-sky-100 text-sky-800 text-xs font-bold">🔊 聽發音</button>
+            <div class="text-xs font-bold text-indigo-600">${typeLabel}</div>
+            <div class="text-3xl font-extrabold text-slate-800">${qText}</div>
+            ${t === 'mc' || t === 'rhyme' ? '<button id="qSpk" class="px-3 py-1 rounded-xl bg-sky-100 text-sky-800 text-xs font-bold">🔊 聽發音</button>' : ''}
             <div class="grid grid-cols-2 gap-2.5 pt-1">
-              ${q.opts.map(o => `<button data-opt="${o}" class="opt-btn p-3 rounded-2xl border-2 border-amber-200 hover:bg-amber-50 font-bold text-base">${o}</button>`).join('')}
+              ${q.opts.map((o, i) => `<button data-opt="${esc(o)}" class="opt-btn relative p-3 rounded-2xl border-2 border-amber-200 hover:bg-amber-50 font-bold text-base"><span class="hidden md:inline absolute left-2 top-1 text-[10px] text-slate-300">${i + 1}</span>${optText(o)}</button>`).join('')}
             </div>
             <div id="qFeedback" class="text-sm font-bold min-h-[24px]"></div>
           </div>`;
-        $('qSpk').onclick = () => speakQueue([{ en: isMc ? q.v.w : q.r.a, zh: '' }]);
+        bindBanner();
+        const sayWord = () => speakQueue([{ en: t === 'rhyme' ? q.r.a : q.v.w, zh: '' }]);
+        if ($('qSpk')) $('qSpk').onclick = sayWord;
+        if ($('listenBtn')) {
+          $('listenBtn').onclick = sayWord;
+          if (curTab === 'quiz') setTimeout(() => { if (quizList[quizIdx] === q && !quizAnswered) sayWord(); }, 300);
+        }
         box.querySelectorAll('.opt-btn').forEach(b => b.onclick = () => {
           if (quizAnswered) return;
           quizAnswered = true;
           const ok = b.dataset.opt === q.ans;
           beep(ok);
           if (!ok) quizWrong.push(q);
+          const notes = recordAnswer(q, ok);
           b.classList.add(ok ? 'bg-emerald-100' : 'bg-rose-100', ok ? 'border-emerald-500' : 'border-rose-500');
-          $('qFeedback').innerHTML = ok ? '<span class="text-emerald-600">⭕ 太棒了，答對！</span>' : `<span class="text-rose-600">❌ 正確答案是：${q.ans}</span>`;
-          setTimeout(() => { quizIdx++; renderQuiz(); }, 1000);
+          if (!ok) box.querySelectorAll('.opt-btn').forEach(x => { if (x.dataset.opt === q.ans) x.classList.add('border-emerald-500', 'bg-emerald-50'); });
+          const ansText = t === 'listen' || t === 'mcZh' ? `${q.emo?.[q.ans] || ''} ${esc(q.ans)}` : esc(q.ans);
+          $('qFeedback').innerHTML = (ok ? '<span class="text-emerald-600">⭕ 太棒了，答對！</span>' : `<span class="text-rose-600">❌ 正確答案是：${ansText}</span>`) + showNotes(notes);
+          if (t === 'mcZh' || t === 'listen') speakQueue([{ en: q.ans, zh: '' }]); // 作答後唸出正確英文
+          setTimeout(nextQuestion, (t === 'mcZh' || t === 'listen' || notes.length) ? 1600 : 1000);
         });
       }
     }
 
-    document.querySelectorAll('.scope-btn').forEach(b => b.onclick = () => {
-      quizScope = b.dataset.scope;
+    // 電腦鍵盤：拼字直接打字；選擇題按 1～4
+    document.addEventListener('keydown', e => {
+      if (curTab !== 'quiz' || e.ctrlKey || e.metaKey || e.altKey) return;
+      if (e.target.closest && e.target.closest('input, textarea, select')) return;
+      if (!$('lessonPicker').classList.contains('hidden') || !$('profilePanel').classList.contains('hidden')) return;
+      const q = quizList[quizIdx];
+      if (!q || quizDone || quizAnswered) return;
+      if (q.type === 'spell') {
+        if (e.key === 'Enter') { e.preventDefault(); $('submitSpellBtn')?.click(); }
+        else if (e.key === 'Backspace') { e.preventDefault(); $('undoBtn')?.click(); }
+        else if (e.key.length === 1 && e.key !== ' ') {
+          const ch = e.key.toLowerCase();
+          const btn = [...document.querySelectorAll('#spellTiles .tile-btn')].find(b => !b.disabled && b.dataset.ch === ch);
+          if (btn) { e.preventDefault(); btn.click(); }
+        }
+      } else if (/^[1-4]$/.test(e.key)) {
+        document.querySelectorAll('#quizCard .opt-btn')[+e.key - 1]?.click();
+      }
+    });
+
+    function setScopeUI() {
       document.querySelectorAll('.scope-btn').forEach(x => {
         const on = x.dataset.scope === quizScope;
         x.classList.toggle('bg-amber-500', on); x.classList.toggle('text-white', on);
       });
       $('customScopeBox').classList.toggle('hidden', quizScope !== 'custom');
       if (quizScope === 'custom') renderCustomScope();
+    }
+    function setQuizScope(scope) {
+      if (!confirmAbandon()) return false;
+      quizScope = scope;
+      setScopeUI();
       startQuiz();
-    });
+      return true;
+    }
+    document.querySelectorAll('.scope-btn').forEach(b => b.onclick = () => setQuizScope(b.dataset.scope));
 
     // 自選課文：分組 + 全選本組／清除本組
     function renderCustomScope() {
@@ -954,7 +1296,7 @@
             </div>
             <div class="flex flex-wrap gap-1.5">
               ${idxs.map(i => { const l = LESSONS[i]; return `
-                <label title="${l.title}" class="flex items-center gap-1 px-2 py-1 rounded-lg border cursor-pointer ${customLessonIds.has(l.id) ? 'bg-amber-100 border-amber-400' : 'bg-white border-amber-200'}">
+                <label title="${esc(l.title)}" class="flex items-center gap-1 px-2 py-1 rounded-lg border cursor-pointer ${customLessonIds.has(l.id) ? 'bg-amber-100 border-amber-400' : 'bg-white border-amber-200'}">
                   <input type="checkbox" value="${l.id}" ${customLessonIds.has(l.id) ? 'checked' : ''} class="c-scope accent-amber-500" /> ${l.icon} L${i + 1}
                 </label>`; }).join('')}
             </div>
@@ -962,7 +1304,8 @@
       });
       box.innerHTML = html;
 
-      const apply = () => { renderCustomScope(); startQuiz(); };
+      // 改選範圍後重新出題（作答中會先確認；選擇不放棄時，新範圍會用在下一份考卷）
+      const apply = () => { renderCustomScope(); if (confirmAbandon()) startQuiz(); };
       box.querySelectorAll('.c-scope').forEach(cb => cb.onchange = () => {
         cb.checked ? customLessonIds.add(cb.value) : customLessonIds.delete(cb.value);
         apply();
@@ -972,7 +1315,7 @@
       box.querySelectorAll('[data-cs-on]').forEach(b => b.onclick = () => { rangeIdx(...groupRange(+b.dataset.csOn)).forEach(i => customLessonIds.add(LESSONS[i].id)); apply(); });
       box.querySelectorAll('[data-cs-off]').forEach(b => b.onclick = () => { rangeIdx(...groupRange(+b.dataset.csOff)).forEach(i => customLessonIds.delete(LESSONS[i].id)); apply(); });
     }
-    $('newQuizBtn').onclick = () => startQuiz();
+    $('newQuizBtn').onclick = () => { if (confirmAbandon()) startQuiz(); };
 
     // ===== 4. 趣味延伸：配對遊戲 + 小卡產生器 =====
     function renderMatch() {
@@ -1062,6 +1405,8 @@
 
     // ===== 5. 個人紀錄 =====
     function renderRecords() {
+      renderWrongBookList();
+      renderBackupInfo();
       const totalVocab = LESSONS.reduce((s, l) => s + l.vocab.length, 0);
       const totalLearned = LESSONS.reduce((s, l) => s + (store.learned[l.id]?.length || 0), 0);
       $('recStars').textContent = store.stars || 0;
@@ -1123,7 +1468,7 @@
                 ${q.wrongWords && q.wrongWords.length ? `<div class="text-[11px] text-rose-600">需複習：${q.wrongWords.join('、')}</div>` : '<div class="text-[11px] text-emerald-600">🏆 全部答對！</div>'}
               </div>`;
           }).join('')
-        : '<div class="text-xs text-slate-400 text-center py-6">尚無測驗紀錄，完成一次「16題小考」就會自動記錄分數與錯題！</div>';
+        : '<div class="text-xs text-slate-400 text-center py-6">尚無測驗紀錄，完成一次「30題小考」就會自動記錄分數與錯題！</div>';
     }
 
     $('clearRecordsBtn').onclick = () => {
@@ -1146,13 +1491,179 @@
     $('enVoiceSel').onchange = e => enVoiceName = e.target.value;
     $('zhVoiceSel').onchange = e => zhVoiceName = e.target.value;
 
+    // ===== 錯題本清單（個人紀錄頁）=====
+    function renderWrongBookList() {
+      const items = Object.entries(store.wrongBook).sort((a, b) => b[1].n - a[1].n);
+      $('wbRecCount').textContent = `共 ${items.length} 個`;
+      $('wbList').innerHTML = items.length ? items.map(([k, e]) => {
+        const hit = wbLookup(e);
+        const label = !hit ? esc(e.w || `${e.a}/${e.b}`) : hit.r ? `🎵 ${esc(hit.r.a)} / ${esc(hit.r.b)}` : `${hit.v.e || ''} ${esc(hit.v.w)} <span class="font-normal text-slate-500">${esc(hit.v.zh)}</span>`;
+        const where = hit ? `${hit.L.icon} L${LESSONS.indexOf(hit.L) + 1}` : '';
+        return `<div class="p-2 rounded-xl bg-rose-50/60 border border-rose-100 flex items-center justify-between gap-2 text-xs">
+            <div class="min-w-0"><div class="font-bold text-slate-800 truncate">${label}</div>
+              <div class="text-[11px] text-slate-500">${where} · 錯 ${e.n} 次 · 再答對 ${Math.max(0, WB_GRADUATE - (e.ok || 0))} 次畢業</div></div>
+            <div class="flex gap-1 shrink-0">
+              ${hit && hit.v ? `<button data-spk="${esc(hit.v.w)}" class="wb-spk px-2 py-1 rounded-lg bg-white border border-rose-200">🔊</button>` : ''}
+              <button data-del="${esc(k)}" class="wb-del px-2 py-1 rounded-lg bg-white border border-rose-200 text-rose-500" title="移出錯題本">✕</button>
+            </div></div>`;
+      }).join('') : '<div class="col-span-full text-xs text-slate-400 text-center py-4">目前沒有錯題 🎉</div>';
+      $('wbList').querySelectorAll('.wb-spk').forEach(b => b.onclick = () => speakQueue([{ en: b.dataset.spk, zh: '' }]));
+      $('wbList').querySelectorAll('.wb-del').forEach(b => b.onclick = () => { delete store.wrongBook[b.dataset.del]; saveStore(); updateWrongBookBadge(); renderWrongBookList(); });
+    }
+    $('wbStartBtn').onclick = () => { switchTab('quiz'); setQuizScope('wrongbook'); };
+    $('wbClearBtn').onclick = () => {
+      if (!wbCount() || !confirm('確定要清空錯題本嗎？')) return;
+      store.wrongBook = {}; saveStore(); updateWrongBookBadge(); renderWrongBookList();
+    };
+
+    // ===== 使用者面板 =====
+    let newAvatar = AVATARS[1];
+    const profileStars = id => id === profiles.current ? (store.stars || 0) : (readJSON(dataKey(id), {}).stars || 0);
+    function renderProfileHeader() {
+      const p = curProfile();
+      $('profileAvatar').textContent = p.avatar;
+      $('profileName').textContent = p.name;
+    }
+    function renderProfilePanel() {
+      $('profileList').innerHTML = profiles.list.map(p => {
+        const on = p.id === profiles.current;
+        return `<div class="p-2.5 rounded-2xl border-2 flex items-center gap-2 ${on ? 'border-sky-500 bg-sky-50' : 'border-slate-100 bg-white'}">
+            <button data-pid="${esc(p.id)}" class="pf-switch flex-1 min-w-0 flex items-center gap-2 text-left">
+              <span class="text-3xl">${esc(p.avatar)}</span>
+              <span class="min-w-0"><span class="block font-extrabold text-slate-800 truncate">${esc(p.name)}${on ? ' <span class="text-[11px] text-sky-600">· 使用中</span>' : ''}</span>
+              <span class="block text-[11px] text-slate-500">⭐ ${profileStars(p.id)}</span></span>
+            </button>
+            <button data-pid="${esc(p.id)}" class="pf-rename w-8 h-8 rounded-lg bg-white border border-slate-200" title="改名">✏️</button>
+            ${profiles.list.length > 1 ? `<button data-pid="${esc(p.id)}" class="pf-del w-8 h-8 rounded-lg bg-white border border-rose-200" title="刪除">🗑️</button>` : ''}
+          </div>`;
+      }).join('');
+      $('profileList').querySelectorAll('.pf-switch').forEach(b => b.onclick = () => switchProfile(b.dataset.pid));
+      $('profileList').querySelectorAll('.pf-rename').forEach(b => b.onclick = () => {
+        const p = profiles.list.find(x => x.id === b.dataset.pid);
+        const name = prompt('新的名字：', p.name);
+        if (name && name.trim()) { p.name = name.trim().slice(0, 12); saveProfiles(); renderProfilePanel(); renderProfileHeader(); }
+      });
+      $('profileList').querySelectorAll('.pf-del').forEach(b => b.onclick = () => {
+        const p = profiles.list.find(x => x.id === b.dataset.pid);
+        if (!confirm(`確定刪除「${p.name}」和他的所有學習紀錄嗎？（建議先匯出備份）`)) return;
+        localStorage.removeItem(dataKey(p.id));
+        profiles.list = profiles.list.filter(x => x.id !== p.id);
+        if (profiles.current === p.id) { profiles.current = profiles.list[0].id; saveProfiles(); location.reload(); return; }
+        saveProfiles(); renderProfilePanel();
+      });
+      $('avatarChoices').innerHTML = AVATARS.map(a => `<button data-av="${a}" class="av-btn w-10 h-10 rounded-xl text-2xl border-2 ${a === newAvatar ? 'border-sky-500 bg-sky-50' : 'border-slate-100 bg-white'}">${a}</button>`).join('');
+      $('avatarChoices').querySelectorAll('.av-btn').forEach(b => b.onclick = () => { newAvatar = b.dataset.av; renderProfilePanel(); });
+      renderBackupInfo();
+      renderInstallBox();
+    }
+    function switchProfile(id) {
+      if (id === profiles.current) { closeProfilePanel(); return; }
+      saveStore();
+      profiles.current = id; saveProfiles();
+      location.reload();
+    }
+    $('addProfileBtn').onclick = () => {
+      const name = $('newProfileName').value.trim();
+      if (!name) { $('newProfileName').focus(); return; }
+      const id = 'p' + Date.now().toString(36);
+      profiles.list.push({ id, name: name.slice(0, 12), avatar: newAvatar });
+      switchProfile(id);
+    };
+    function openProfilePanel() { renderProfilePanel(); $('profilePanel').classList.remove('hidden'); document.body.style.overflow = 'hidden'; }
+    function closeProfilePanel() { $('profilePanel').classList.add('hidden'); document.body.style.overflow = ''; }
+    $('profileBtn').onclick = openProfilePanel;
+    $('openProfileBtn2').onclick = openProfilePanel;
+    $('profileClose').onclick = closeProfilePanel;
+    $('profileBackdrop').onclick = closeProfilePanel;
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('profilePanel').classList.contains('hidden')) closeProfilePanel(); });
+
+    // ===== 備份：匯出／匯入 =====
+    function renderBackupInfo() {
+      const last = profiles.lastBackup;
+      let txt;
+      if (!last) txt = '⚠️ 還沒有備份過，建議匯出一次備份檔。';
+      else {
+        const days = Math.floor((Date.now() - new Date(last).getTime()) / 86400000);
+        txt = `上次備份：${last.slice(0, 10)}（${days} 天前）${days >= 14 ? ' — 建議再備份一次' : ''}`;
+      }
+      const who = `目前使用者：${curProfile().avatar} ${curProfile().name}（共 ${profiles.list.length} 位）`;
+      $('backupInfo').innerHTML = `${esc(who)}<br>${esc(txt)}`;
+      if ($('backupInfo2')) $('backupInfo2').textContent = txt;
+    }
+    $('exportBtn').onclick = () => {
+      saveStore();
+      const data = {};
+      profiles.list.forEach(p => { data[p.id] = readJSON(dataKey(p.id), {}); });
+      profiles.lastBackup = new Date().toISOString();
+      saveProfiles();
+      const payload = { app: 'kidsEngFun', version: 1, exportedAt: profiles.lastBackup, profiles, data };
+      const blob = new Blob([JSON.stringify(payload)], { type: 'application/json' });
+      const a = document.createElement('a');
+      const d = new Date(), pad = n => String(n).padStart(2, '0');
+      a.href = URL.createObjectURL(blob);
+      a.download = `kids-english-backup-${d.getFullYear()}${pad(d.getMonth() + 1)}${pad(d.getDate())}.json`;
+      document.body.appendChild(a); a.click();
+      setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+      renderBackupInfo();
+    };
+    $('importBtn').onclick = () => $('importFile').click();
+    $('importFile').onchange = async e => {
+      const f = e.target.files[0];
+      e.target.value = '';
+      if (!f) return;
+      try {
+        const obj = JSON.parse(await f.text());
+        const ok = obj && obj.app === 'kidsEngFun' && obj.profiles && Array.isArray(obj.profiles.list) && obj.profiles.list.length && obj.data && typeof obj.data === 'object';
+        if (!ok) throw new Error('格式不符');
+        const list = obj.profiles.list.filter(p => p && /^[\w-]{1,40}$/.test(p.id)).map(p => ({ id: p.id, name: String(p.name || '小朋友').slice(0, 12), avatar: String(p.avatar || '🧒').slice(0, 4) }));
+        if (!list.length) throw new Error('沒有使用者資料');
+        const when = obj.exportedAt ? String(obj.exportedAt).slice(0, 10) : '未知';
+        if (!confirm(`這份備份有 ${list.length} 位使用者（${list.map(p => p.name).join('、')}），備份日期 ${when}。\n匯入後會「取代」這台裝置上目前所有的學習紀錄，確定嗎？`)) return;
+        profiles.list.forEach(p => localStorage.removeItem(dataKey(p.id)));
+        list.forEach(p => localStorage.setItem(dataKey(p.id), JSON.stringify(obj.data[p.id] || {})));
+        const cur = list.some(p => p.id === obj.profiles.current) ? obj.profiles.current : list[0].id;
+        localStorage.setItem(PROFILE_KEY, JSON.stringify({ current: cur, list, lastBackup: obj.exportedAt || null }));
+        alert('✅ 匯入完成！');
+        location.reload();
+      } catch (err) {
+        alert('❌ 這個檔案不是小小英文樂園的備份檔，無法匯入。');
+      }
+    };
+
+    // ===== 安裝到主畫面（PWA）=====
+    let deferredInstall = null;
+    const isStandalone = () => window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+    const isIOS = () => /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferredInstall = e; if (!$('profilePanel').classList.contains('hidden')) renderInstallBox(); });
+    function renderInstallBox() {
+      const box = $('installBox');
+      if (isStandalone()) { box.innerHTML = '✅ 已經安裝在主畫面，沒有網路也能使用。'; return; }
+      if (deferredInstall) {
+        box.innerHTML = '<p class="mb-2">安裝後會像 App 一樣從主畫面打開，沒有網路也能學。</p><button id="installBtn" class="w-full py-2 rounded-xl bg-amber-500 text-white font-bold">📲 安裝到主畫面</button>';
+        $('installBtn').onclick = async () => { deferredInstall.prompt(); await deferredInstall.userChoice; deferredInstall = null; renderInstallBox(); };
+        return;
+      }
+      box.innerHTML = isIOS()
+        ? '<p><b>iPhone／iPad：</b>用 <b>Safari</b> 開啟本網站 → 點下方的「分享」⬆️ → 選「<b>加入主畫面</b>」。</p><p class="mt-1 text-slate-500">加入後，紀錄也比較不會被 Safari 自動清掉。</p>'
+        : '<p>Android（Chrome）：點右上角「⋮」→「<b>安裝應用程式</b>」或「加到主畫面」。<br>電腦（Chrome／Edge）：網址列右邊的「安裝」圖示。</p>';
+    }
+    if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+      window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
+    }
+    // 請瀏覽器盡量不要自動清除本站資料
+    navigator.storage?.persist?.().catch(() => {});
+
     // 初始化
     $('starCount').textContent = store.stars || 0;
+    renderProfileHeader();
     updateRateUI();
-    document.querySelector('.scope-btn[data-scope="current"]').classList.add('bg-amber-500', 'text-white');
+    updateWrongBookBadge();
+    const savedQuiz = store.quizSaved; // 先記下未完成的考卷，selectLesson 會重新出題
     const lastIdx = LESSONS.findIndex(l => l.id === store.lastLessonId);
-    selectLesson(lastIdx >= 0 ? lastIdx : 0); // 回到上次學的那一課（selectLesson 內已產生小考）
+    selectLesson(lastIdx >= 0 ? lastIdx : 0);
     customLessonIds = new Set([getLesson().id]);
+    setScopeUI();
+    if (savedQuiz) restoreQuiz(savedQuiz);
     switchTab('cards');
   </script>
 </body>

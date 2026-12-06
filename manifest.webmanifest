@@ -1,0 +1,15 @@
+{
+  "name": "小小英文樂園",
+  "short_name": "英文樂園",
+  "description": "有聲單字卡、課文朗讀、小考與錯題本的兒童英文學習網",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#fffbeb",
+  "theme_color": "#f59e0b",
+  "lang": "zh-Hant",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}

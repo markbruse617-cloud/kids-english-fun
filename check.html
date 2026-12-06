@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>課文資料檢查 — 小小英文樂園</title>
+  <style>
+    body { font-family: 'Noto Sans TC', 'Microsoft JhengHei', system-ui, sans-serif; background: #fffbeb; color: #1e293b; margin: 0; padding: 16px; }
+    .wrap { max-width: 900px; margin: 0 auto; }
+    h1 { color: #b45309; font-size: 22px; margin: 0 0 4px; }
+    .muted { color: #64748b; font-size: 13px; }
+    .card { background: #fff; border: 1px solid #fde68a; border-radius: 16px; padding: 14px; margin: 12px 0; }
+    .sum { display: flex; flex-wrap: wrap; gap: 8px; }
+    .pill { padding: 6px 12px; border-radius: 999px; font-weight: 700; font-size: 14px; }
+    .p-err { background: #ffe4e6; color: #be123c; } .p-warn { background: #fef3c7; color: #b45309; } .p-ok { background: #dcfce7; color: #15803d; } .p-info { background: #e0f2fe; color: #0369a1; }
+    details { border-top: 1px solid #f1f5f9; padding: 8px 0; }
+    summary { cursor: pointer; font-weight: 700; }
+    ul { margin: 6px 0 0; padding-left: 20px; font-size: 13px; }
+    li { margin: 3px 0; }
+    .err { color: #be123c; } .warn { color: #b45309; } .info { color: #0369a1; }
+    textarea { width: 100%; min-height: 140px; box-sizing: border-box; border: 1px solid #fcd34d; border-radius: 12px; padding: 10px; font-family: ui-monospace, Consolas, monospace; font-size: 12px; }
+    button { border: 0; border-radius: 12px; padding: 8px 14px; font-weight: 700; cursor: pointer; }
+    .btn-a { background: #f59e0b; color: #fff; } .btn-b { background: #fff; border: 1px solid #e2e8f0; color: #475569; }
+    label { font-size: 13px; font-weight: 700; color: #475569; }
+    code { background: #f1f5f9; padding: 1px 5px; border-radius: 6px; }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <h1>🛠️ 課文資料檢查（家長用）</h1>
+  <div class="muted">自動檢查 <code>lessons.js</code> 有沒有缺欄位、重複、容易讓孩子混淆的地方。<b class="err">紅色＝錯誤</b>（會讓網站出問題，一定要改）、<b class="warn">黃色＝提醒</b>（可以運作，但建議調整）、<b class="info">藍色＝資訊</b>。</div>
+
+  <div class="card">
+    <label><input type="checkbox" id="onlyProblems" checked /> 只顯示有問題的課</label>
+    <details style="border:0">
+      <summary>📝 新課文還沒上傳？先貼上來檢查</summary>
+      <p class="muted">貼上一整課（從 <code>{</code> 到 <code>}</code>）、好幾課，或整份 lessons.js 都可以。會跟網站上現有的課文一起檢查（例如 id 是否重複）。</p>
+      <textarea id="paste" placeholder="{ id: 'lesson-36', date: '2026/12/10', title: '...', ... }"></textarea>
+      <div style="display:flex;gap:8px;margin-top:8px">
+        <button class="btn-a" id="checkPaste">檢查貼上的內容</button>
+        <button class="btn-b" id="checkSite">改回檢查網站上的 lessons.js</button>
+      </div>
+      <div id="pasteErr" class="err" style="margin-top:6px;font-size:13px"></div>
+    </details>
+  </div>
+
+  <div class="card"><div class="sum" id="summary"></div></div>
+  <div class="card" id="report"></div>
+</div>
+
+<script src="./lessons.js"></script>
+<script>
+  const SITE = Array.isArray(window.LESSONS) ? window.LESSONS : [];
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  const CARD_TYPES = ['dream', 'season', 'hero', 'animal'];
+  const zhCore = zh => String(zh).replace(/（[^）]*）|\([^)]*\)/g, '').split(/[、，,／/]/).map(s => s.trim()).filter(Boolean);
+  const zhClash = (a, b) => { const A = zhCore(a), B = zhCore(b); return A.some(x => B.some(y => x === y || x.includes(y) || y.includes(x))); };
+
+  function checkAll(lessons, newIds = null) {
+    const report = []; // { title, items: [{lvl, msg}] }
+    const global = [];
+    const ids = {};
+    lessons.forEach((l, i) => { const id = l && l.id; if (id) (ids[id] = ids[id] || []).push(i + 1); });
+    Object.entries(ids).forEach(([id, arr]) => { if (arr.length > 1) global.push({ lvl: 'err', msg: `id「${id}」重複出現在第 ${arr.join('、')} 課（每課的 id 必須不同，否則學習紀錄會混在一起）` }); });
+
+    lessons.forEach((l, i) => {
+      if (newIds && !newIds.has(l && l.id)) return; // 貼上模式只列出新貼的課
+      const items = [];
+      const E = m => items.push({ lvl: 'err', msg: m }), W = m => items.push({ lvl: 'warn', msg: m }), I = m => items.push({ lvl: 'info', msg: m });
+      const name = `L${i + 1} ${l && l.icon ? l.icon : ''} ${l && l.title ? l.title : '(沒有標題)'}`;
+      if (!l || typeof l !== 'object') { report.push({ title: name, items: [{ lvl: 'err', msg: '不是正確的課文物件' }] }); return; }
+
+      // 基本欄位
+      ['id', 'date', 'title', 'subtitle', 'icon'].forEach(k => { if (!l[k] || typeof l[k] !== 'string') E(`缺少「${k}」`); });
+      if (l.date && !/^\d{4}\/\d{2}\/\d{2}$/.test(l.date)) W(`日期格式建議寫成 2026/12/06（目前是「${l.date}」）`);
+      if (l.defaultCard && !CARD_TYPES.includes(l.defaultCard)) W(`defaultCard「${l.defaultCard}」不在 ${CARD_TYPES.join(' / ')} 裡，會用預設的夢想小卡`);
+
+      // 課文段落
+      if (!Array.isArray(l.stanzas) || !l.stanzas.length) E('缺少課文段落 stanzas');
+      else l.stanzas.forEach((st, si) => {
+        if (!st.title) W(`第 ${si + 1} 段沒有標題`);
+        if (!Array.isArray(st.lines) || !st.lines.length) { E(`第 ${si + 1} 段沒有句子 lines`); return; }
+        st.lines.forEach((ln, li) => { if (!ln.en) E(`第 ${si + 1} 段第 ${li + 1} 句缺英文 en`); if (!ln.zh) W(`第 ${si + 1} 段第 ${li + 1} 句缺中文 zh`); });
+        const text = st.lines.map(x => x.en || '').join(' ').toLowerCase();
+        (st.rh || []).forEach(w => { if (!new RegExp(`\\b${String(w).toLowerCase().replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`).test(text)) I(`第 ${si + 1} 段的重點字「${w}」在句子裡找不到，不會被標示出來`); });
+      });
+
+      // 單字
+      const V = Array.isArray(l.vocab) ? l.vocab : [];
+      if (!V.length) E('缺少單字 vocab');
+      const seenW = {};
+      V.forEach((v, vi) => {
+        const tag = `單字 #${vi + 1}${v.w ? `「${v.w}」` : ''}`;
+        if (!v.w) E(`${tag} 缺英文 w`);
+        if (!v.zh) E(`${tag} 缺中文 zh`);
+        if (!v.e) W(`${tag} 沒有表情符號 e（拼字題和聽力題會少了圖示提示）`);
+        if (!v.ex) W(`${tag} 沒有例句 ex`); else if (!v.exZh) W(`${tag} 有例句但沒有中文翻譯 exZh`);
+        if (v.w) {
+          const k = v.w.toLowerCase();
+          if (seenW[k]) E(`單字「${v.w}」在同一課重複出現（#${seenW[k]} 和 #${vi + 1}）`); else seenW[k] = vi + 1;
+          if (/[^a-zA-Z\s'\-]/.test(v.w)) W(`單字「${v.w}」含有字母以外的符號，拼字題會出現奇怪的方塊`);
+          if (v.w !== v.w.trim() || /\s{2,}/.test(v.w)) W(`單字「${v.w}」前後或中間有多餘的空白`);
+          if (v.w.replace(/\s/g, '').length > 14) I(`單字「${v.w}」很長（${v.w.replace(/\s/g, '').length} 個字母），拼字題會比較難`);
+        }
+      });
+      if (V.length && V.length < 15) I(`只有 ${V.length} 個單字，「只考本課」時拼字題出不滿 15 題（會自動用其他題型補足 30 題）`);
+      // 中文意思太像（中翻英、英翻中容易兩個都對）
+      const clashes = [];
+      for (let a = 0; a < V.length; a++) for (let b = a + 1; b < V.length; b++) {
+        if (V[a].zh && V[b].zh && V[a].w && V[b].w && V[a].w.toLowerCase() !== V[b].w.toLowerCase() && zhClash(V[a].zh, V[b].zh)) clashes.push(`${V[a].w}（${V[a].zh}）↔ ${V[b].w}（${V[b].zh}）`);
+      }
+      if (clashes.length) I(`中文意思相近的單字（小考已自動避免它們互當選項，僅供參考）：${clashes.join('；')}`);
+
+      // 押韻
+      const R = Array.isArray(l.rhymes) ? l.rhymes : [];
+      if (!R.length) W('沒有押韻組 rhymes（押韻題會改用其他課的押韻）');
+      else if (R.length < 3) I(`只有 ${R.length} 組押韻，押韻題數會比較少`);
+      R.forEach((r, ri) => { if (!r.a || !r.b) E(`押韻 #${ri + 1} 缺 a 或 b`); if (!r.snd) W(`押韻 #${ri + 1}（${r.a}/${r.b}）缺韻腳 snd，小考可能出現兩個都押韻的選項`); if (r.a && r.b && r.a.toLowerCase() === r.b.toLowerCase()) E(`押韻 #${ri + 1} 的 a 和 b 一樣（${r.a}）`); });
+      const bySnd = {};
+      R.forEach(r => { if (r.snd) (bySnd[r.snd] = bySnd[r.snd] || []).push(`${r.a}/${r.b}`); });
+      Object.entries(bySnd).forEach(([snd, arr]) => { if (arr.length > 1 && !l.matchPairs) W(`有 ${arr.length} 組押韻是同一個韻 ${snd}（${arr.join('、')}）：「押韻配對樂」遊戲裡可能出現兩個都對、卻只算一個對的情況`); });
+
+      // 配對遊戲
+      if (l.matchPairs) {
+        if (!l.matchMode) E('有 matchPairs 但缺少 matchMode（配對遊戲標題會出錯）');
+        else ['title', 'sub', 'lHdr', 'rHdr'].forEach(k => { if (!l.matchMode[k]) W(`matchMode 缺少「${k}」`); });
+        const left = l.matchPairs.map(p => p.a), right = l.matchPairs.map(p => p.b);
+        if (new Set(left).size !== left.length) W('配對遊戲左邊有重複的字');
+        if (new Set(right).size !== right.length) W('配對遊戲右邊有重複的答案');
+        if (l.matchPairs.length > 8) I(`配對遊戲有 ${l.matchPairs.length} 組，一次只會隨機出 8 組`);
+      }
+      if (l.focusQuestion && (!l.focusQuestion.en || !l.focusQuestion.zh)) W('focusQuestion 缺英文或中文');
+      (l.connections || []).forEach((c, ci) => { if (!c.label || !c.en) W(`延伸活動 #${ci + 1} 缺 label 或 en`); });
+
+      report.push({ title: name, items });
+    });
+    return { global, report };
+  }
+
+  function render(lessons, newIds = null) {
+    const { global, report } = checkAll(lessons, newIds);
+    const all = [...global, ...report.flatMap(r => r.items)];
+    const n = lvl => all.filter(x => x.lvl === lvl).length;
+    $('summary').innerHTML = `
+      <span class="pill p-info">📚 ${newIds ? `檢查貼上的 ${newIds.size} 課` : `共 ${lessons.length} 課`}</span>
+      <span class="pill ${n('err') ? 'p-err' : 'p-ok'}">❌ 錯誤 ${n('err')}</span>
+      <span class="pill p-warn">⚠️ 提醒 ${n('warn')}</span>
+      <span class="pill p-info">ℹ️ 資訊 ${n('info')}</span>
+      ${!n('err') && !n('warn') ? '<span class="pill p-ok">✅ 沒有需要修正的地方</span>' : ''}`;
+    const only = $('onlyProblems').checked;
+    const icon = { err: '❌', warn: '⚠️', info: 'ℹ️' };
+    let html = global.length ? `<details open><summary class="err">整份資料</summary><ul>${global.map(x => `<li class="${x.lvl}">${icon[x.lvl]} ${esc(x.msg)}</li>`).join('')}</ul></details>` : '';
+    report.forEach(r => {
+      const bad = r.items.filter(x => x.lvl !== 'info');
+      if (only && !bad.length) return;
+      const e = r.items.filter(x => x.lvl === 'err').length, w = r.items.filter(x => x.lvl === 'warn').length;
+      const badge = e ? `<span class="err">❌${e}</span> ` : '';
+      const badge2 = w ? `<span class="warn">⚠️${w}</span>` : '';
+      html += `<details ${e ? 'open' : ''}><summary>${esc(r.title)} ${badge}${badge2}${!e && !w ? ' <span style="color:#15803d">✅</span>' : ''}</summary>
+        <ul>${r.items.length ? r.items.map(x => `<li class="${x.lvl}">${icon[x.lvl]} ${esc(x.msg)}</li>`).join('') : '<li style="color:#15803d">✅ 沒有問題</li>'}</ul></details>`;
+    });
+    $('report').innerHTML = html || '<div class="muted">✅ 所有課文都沒有錯誤或提醒（取消勾選「只顯示有問題的課」可以看資訊項目）</div>';
+  }
+
+  let mode = 'site', pasted = null, pastedIds = null;
+  const rerender = () => mode === 'site' ? render(SITE) : render(pasted, pastedIds);
+
+  if (!SITE.length) {
+    $('summary').innerHTML = '<span class="pill p-err">❌ 找不到 lessons.js，或內容有語法錯誤，網站目前無法載入課文</span>';
+    $('report').innerHTML = '<div class="muted">請確認 lessons.js 和 check.html 在同一個資料夾。如果剛修改過 lessons.js，可能是少了逗號、括號或引號；可以把內容貼到上面的方框檢查，會顯示錯誤位置。</div>';
+  } else rerender();
+
+  $('onlyProblems').onchange = rerender;
+  $('checkSite').onclick = () => { mode = 'site'; $('pasteErr').textContent = ''; rerender(); };
+  $('checkPaste').onclick = () => {
+    $('pasteErr').textContent = '';
+    let txt = $('paste').value.trim();
+    if (!txt) return;
+    txt = txt.replace(/^\s*window\.LESSONS\s*=\s*/, '').replace(/;\s*$/, '');
+    let data;
+    try { data = new Function(`return (${txt});`)(); }
+    catch (e) {
+      try { data = new Function(`return [${txt}];`)(); }
+      catch (e2) { $('pasteErr').textContent = `❌ 語法錯誤：${e.message}（常見原因：少了逗號、括號沒有成對、引號沒關）`; return; }
+    }
+    const arr = Array.isArray(data) ? data : [data];
+    pastedIds = new Set(arr.map(x => x && x.id));
+    // 與網站現有課文合併（同 id 視為更新版），才能檢查 id 重複
+    const isWhole = arr.length >= SITE.length;
+    if (!isWhole) {
+      const dup = arr.filter(x => x && SITE.some(l => l.id === x.id)).map(x => `${x.id}（網站上的 L${SITE.findIndex(l => l.id === x.id) + 1}）`);
+      if (dup.length) $('pasteErr').innerHTML = `<span class="warn">⚠️ 這些 id 網站上已經有了：${esc(dup.join('、'))}。如果是「修改舊課」沒關係；如果是「新的一課」，請改成新的 id，不然會蓋掉舊課的學習紀錄。</span>`;
+    }
+    pasted = isWhole ? arr : [...SITE.filter(l => !pastedIds.has(l.id)), ...arr];
+    if (isWhole) pastedIds = null;
+    mode = 'paste';
+    rerender();
+  };
+</script>
+</body>
+</html>
