@@ -2161,5 +2161,122 @@ window.LESSONS = [
       { a: 'grumpy', b: '😠 壞脾氣的' },
       { a: 'forest', b: '🌲 森林' }
     ]
+  },
+  {
+    id: 'lesson-22',
+    date: '2026/12/06',
+    title: 'After School',
+    subtitle: '放學後的快樂時光（Written by Elizabeth Jane Pustilnik）',
+    icon: '🎒',
+    defaultCard: 'dream',
+    focusQuestion: {
+      en: 'What are some ways to have fun after school?',
+      zh: '放學後有哪些好玩的方式可以度過呢？'
+    },
+    stanzas: [
+      {
+        title: '第 1 組 · 讀書與玩球（P.3-4）',
+        emoji: '📝⚽',
+        lines: [
+          { en: 'I like to study after school.', zh: '我喜歡在放學後讀書。' },
+          { en: 'I like to play after school.', zh: '我喜歡在放學後玩耍。' }
+        ],
+        rh: ['study', 'play', 'after', 'school']
+      },
+      {
+        title: '第 2 組 · 跳舞與演戲（P.5-6）',
+        emoji: '🩰🎭',
+        lines: [
+          { en: 'I like to dance after school.', zh: '我喜歡在放學後跳舞。' },
+          { en: 'I like to act after school.', zh: '我喜歡在放學後演戲。' }
+        ],
+        rh: ['dance', 'act', 'after', 'school']
+      },
+      {
+        title: '第 3 組 · 閱讀與唱歌（P.7-8）',
+        emoji: '📚🎤',
+        lines: [
+          { en: 'I like to read after school.', zh: '我喜歡在放學後閱讀。' },
+          { en: 'I like to sing after school.', zh: '我喜歡在放學後唱歌。' }
+        ],
+        rh: ['read', 'sing', 'after', 'school']
+      },
+      {
+        title: '第 4 組 · 騎腳踏車與同樂（P.9-10）',
+        emoji: '🚲🎉',
+        lines: [
+          { en: 'I like to bike after school.', zh: '我喜歡在放學後騎腳踏車。' },
+          { en: 'We like to have fun after school.', zh: '我們喜歡在放學後玩得開心。' }
+        ],
+        rh: ['bike', 'fun', 'after', 'school']
+      }
+    ],
+    connections: [
+      {
+        icon: '🎨',
+        label: 'Writing and Art · 寫作與美術',
+        en: 'Make a new page for this book. Draw a picture and write this sentence: I like to ___ after school.',
+        zh: '為這本書製作新的一頁。畫一張圖並寫下這個句子：「我喜歡在放學後 ___。」'
+      },
+      {
+        icon: '📊',
+        label: 'Math · 數學統計',
+        en: 'What do your classmates do after school? Make a bar graph as a class to show this information.',
+        zh: '你的同學們放學後都做些什麼呢？全班一起製作一張長條圖來呈現這些資訊。'
+      }
+    ],
+    vocab: [
+      // 核心單字 (Words to Know)
+      { w: 'act', p: 'v. /ækt/', zh: '演戲、表演', e: '🎭', core: true, ex: 'I like to act after school.', exZh: '我喜歡在放學後演戲。' },
+      { w: 'bike', p: 'v. /baɪk/', zh: '騎腳踏車（也作名詞：腳踏車）', e: '🚲', core: true, ex: 'I like to bike after school.', exZh: '我喜歡在放學後騎腳踏車。' },
+      { w: 'dance', p: 'v. /dæns/', zh: '跳舞', e: '🩰', core: true, ex: 'I like to dance after school.', exZh: '我喜歡在放學後跳舞。' },
+      { w: 'play', p: 'v. /pleɪ/', zh: '玩耍、運動', e: '⚽', core: true, ex: 'I like to play after school.', exZh: '我喜歡在放學後玩耍。' },
+      { w: 'sing', p: 'v. /sɪŋ/', zh: '唱歌', e: '🎤', core: true, ex: 'I like to sing after school.', exZh: '我喜歡在放學後唱歌。' },
+      { w: 'study', p: 'v. /ˈstʌdi/', zh: '讀書、學習', e: '📝', core: true, ex: 'I like to study after school.', exZh: '我喜歡在放學後讀書。' },
+      // 課文與 Connections 延伸單字
+      { w: 'after', p: 'prep. /ˈæftər/', zh: '在……之後', e: '⏰', ex: 'We like to have fun after school.', exZh: '我們喜歡在放學後玩得開心。' },
+      { w: 'school', p: 'n. /skuːl/', zh: '學校', e: '🏫', ex: 'I walk home after school.', exZh: '我放學後走路回家。' },
+      { w: 'read', p: 'v. /riːd/', zh: '閱讀、看書', e: '📚', ex: 'I like to read after school.', exZh: '我喜歡在放學後閱讀。' },
+      { w: 'fun', p: 'n. /fʌn/', zh: '樂趣、好玩的事', e: '🎉', ex: 'We like to have fun after school.', exZh: '我們喜歡在放學後玩得開心。' },
+      { w: 'like', p: 'v. /laɪk/', zh: '喜歡', e: '❤️', ex: 'I like to sing with my friends.', exZh: '我喜歡和朋友一起唱歌。' },
+      { w: 'classmate', p: 'n. /ˈklæsmeɪt/', zh: '同學', e: '🧑‍🤝‍🧑', ex: 'What do your classmates do after school?', exZh: '你的同學們放學後都做些什麼？' },
+      { w: 'bar graph', p: 'n. /ˈbɑːr ɡræf/', zh: '長條圖', e: '📊', ex: 'Make a bar graph as a class.', exZh: '全班一起製作一張長條圖。' },
+      { w: 'information', p: 'n. /ˌɪnfərˈmeɪʃn/', zh: '資訊、資料', e: 'ℹ️', ex: 'The graph shows this information.', exZh: '這張圖表呈現了這些資訊。' },
+      { w: 'page', p: 'n. /peɪdʒ/', zh: '頁、書頁', e: '📄', ex: 'Make a new page for this book.', exZh: '為這本書製作新的一頁。' },
+      { w: 'picture', p: 'n. /ˈpɪktʃər/', zh: '圖畫、圖片', e: '🖼️', ex: 'Draw a picture of your favorite activity.', exZh: '畫一張你最喜歡的活動的圖。' },
+      // 主題擴充（放學後活動與場景）
+      { w: 'soccer', p: 'n. /ˈsɑːkər/', zh: '足球', e: '⚽', ex: 'The boys play soccer on the grass.', exZh: '男孩們在草地上踢足球。' },
+      { w: 'library', p: 'n. /ˈlaɪbreri/', zh: '圖書館', e: '📖', ex: 'She likes to read in the library.', exZh: '她喜歡在圖書館看書。' },
+      { w: 'stage', p: 'n. /steɪdʒ/', zh: '舞台', e: '🎪', ex: 'He acts in a play on the stage.', exZh: '他在舞台上演出話劇。' },
+      { w: 'song', p: 'n. /sɔːŋ/', zh: '歌曲', e: '🎵', ex: 'They sing a happy song together.', exZh: '他們一起唱一首快樂的歌。' },
+      { w: 'helmet', p: 'n. /ˈhelmɪt/', zh: '安全帽、頭盔', e: '🪖', ex: 'Wear a helmet when you bike.', exZh: '騎腳踏車時要戴安全帽。' },
+      { w: 'homework', p: 'n. /ˈhoʊmwɜːrk/', zh: '家庭作業', e: '✏️', ex: 'I do my homework before dinner.', exZh: '我在晚餐前寫家庭作業。' },
+      { w: 'draw', p: 'v. /drɔː/', zh: '畫畫', e: '🖍️', ex: 'I like to draw animals after school.', exZh: '我喜歡在放學後畫動物。' },
+      { w: 'club', p: 'n. /klʌb/', zh: '社團、俱樂部', e: '🌟', ex: 'She joins the dance club at school.', exZh: '她參加了學校的舞蹈社。' }
+    ],
+    rhymes: [
+      { a: 'play', b: 'day', snd: '/eɪ/' },
+      { a: 'sing', b: 'ring', snd: '/ɪŋ/' },
+      { a: 'bike', b: 'like', snd: '/aɪk/' },
+      { a: 'read', b: 'seed', snd: '/iːd/' },
+      { a: 'fun', b: 'run', snd: '/ʌn/' },
+      { a: 'school', b: 'cool', snd: '/uːl/' }
+    ],
+    matchMode: {
+      title: '🎒 放學活動配對樂',
+      sub: '先點左邊英文動詞、再點右邊對應的中文意思配成一對！點英文就會發音喔！',
+      lHdr: '⬅️ 放學活動',
+      rHdr: '➡️ 中文意思'
+    },
+    matchPairs: [
+      { a: 'study', b: '📝 讀書' },
+      { a: 'play', b: '⚽ 玩耍' },
+      { a: 'dance', b: '🩰 跳舞' },
+      { a: 'act', b: '🎭 演戲' },
+      { a: 'read', b: '📚 閱讀' },
+      { a: 'sing', b: '🎤 唱歌' },
+      { a: 'bike', b: '🚲 騎腳踏車' },
+      { a: 'have fun', b: '🎉 玩得開心' }
+    ]
   }
 ];
