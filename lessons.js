@@ -3143,5 +3143,564 @@ window.LESSONS = [
       { a: 'helpful', b: '🤝 樂於助人的（7個字母）' },
       { a: 'great', b: '🌟 很棒的' }
     ]
+  },
+  {
+    id: 'lesson-31',
+    date: '2026/12/06',
+    title: 'At the Lake',
+    subtitle: '湖邊的快樂時光',
+    icon: '🏞️',
+    defaultCard: 'season',
+    focusQuestion: {
+      en: 'What can you see at the lake?',
+      zh: '你在湖邊可以看到什麼呢？'
+    },
+    stanzas: [
+      {
+        title: '第 1 組 · 泳衣與碼頭（P.3-4）',
+        emoji: '🩳🪵',
+        lines: [
+          { en: 'This swimsuit.', zh: '這件泳衣（泳褲）。' },
+          { en: 'This dock.', zh: '這座碼頭（木棧道）。' }
+        ],
+        rh: ['swimsuit', 'dock']
+      },
+      {
+        title: '第 2 組 · 小船與大樹（P.5-6）',
+        emoji: '🚤🌳',
+        lines: [
+          { en: 'This boat.', zh: '這艘船。' },
+          { en: 'This tree.', zh: '這棵樹。' }
+        ],
+        rh: ['boat', 'tree']
+      },
+      {
+        title: '第 3 組 · 魚兒與岩石（P.7-8）',
+        emoji: '🐟🪨',
+        lines: [
+          { en: 'This fish.', zh: '這條魚。' },
+          { en: 'This rock.', zh: '這塊岩石。' }
+        ],
+        rh: ['fish', 'rock']
+      },
+      {
+        title: '第 4 組 · 青蛙與湖泊（P.9-10）',
+        emoji: '🐸🏞️',
+        lines: [
+          { en: 'This frog.', zh: '這隻青蛙。' },
+          { en: 'This lake.', zh: '這座湖泊。' }
+        ],
+        rh: ['frog', 'lake']
+      }
+    ],
+    connections: [
+      {
+        icon: '🎨',
+        label: 'Writing and Art · 寫作與美術',
+        en: 'What else could you see at the lake? Draw a picture and write this sentence: This ___.',
+        zh: '你在湖邊還可以看到什麼別的東西呢？畫一張圖並寫下這個句子：「這個 ___。」'
+      },
+      {
+        icon: '🔬',
+        label: 'Science · 自然科學',
+        en: 'What plants and animals live at the lake? Share your ideas with a partner.',
+        zh: '有哪些植物和動物住在湖邊呢？和夥伴分享你的想法。'
+      }
+    ],
+    vocab: [
+      // 核心單字 (Words to Know)
+      { w: 'boat', p: 'n. /boʊt/', zh: '船、小船', e: '🚤', core: true, ex: 'We ride in a fast boat on the lake.', exZh: '我們在湖上搭乘一艘快艇。' },
+      { w: 'dock', p: 'n. /dɑːk/', zh: '碼頭、木棧道', e: '🪵', core: true, ex: 'The boy sits on the wooden dock.', exZh: '小男孩坐在木頭碼頭上。' },
+      { w: 'fish', p: 'n. /fɪʃ/', zh: '魚（單複數同形）', e: '🐟', core: true, ex: 'A blue fish swims in the clear water.', exZh: '一條藍色的魚在清澈的水裡游泳。' },
+      { w: 'lake', p: 'n. /leɪk/', zh: '湖、湖泊', e: '🏞️', core: true, ex: 'What can you see at the lake?', exZh: '你在湖邊可以看到什麼呢？' },
+      { w: 'rock', p: 'n. /rɑːk/', zh: '岩石、大石頭', e: '🪨', core: true, ex: 'He sits on top of a big gray rock.', exZh: '他坐在一塊灰色大岩石的頂端。' },
+      { w: 'swimsuit', p: 'n. /ˈswɪmsuːt/', zh: '泳衣、泳褲', e: '🩳', core: true, ex: 'He wears a red swimsuit to swim.', exZh: '他穿著紅色泳褲去游泳。' },
+      // 課文與 Connections 延伸單字
+      { w: 'tree', p: 'n. /triː/', zh: '樹、大樹', e: '🌳', ex: 'A tall tree grows next to the lake.', exZh: '一棵大樹長在湖邊。' },
+      { w: 'frog', p: 'n. /frɔːɡ/', zh: '青蛙', e: '🐸', ex: 'A green frog sits near the rock.', exZh: '一隻綠色青蛙坐在岩石旁邊。' },
+      { w: 'plant', p: 'n. /plænt/', zh: '植物', e: '🌿', ex: 'What plants live at the lake?', exZh: '有哪些植物生長在湖邊？' },
+      { w: 'live', p: 'v. /lɪv/', zh: '居住、生存', e: '🏡', ex: 'Fish and frogs live at the lake.', exZh: '魚和青蛙住在湖邊。' },
+      // 插圖與主題擴充（湖邊活動與自然景物）
+      { w: 'float', p: 'v. /floʊt/', zh: '漂浮', e: '🛟', ex: 'He can float on his back in the water.', exZh: '他可以在水面上仰漂。' },
+      { w: 'swim', p: 'v. /swɪm/', zh: '游泳', e: '🏊', ex: 'It is fun to swim in the lake.', exZh: '在湖裡游泳很好玩。' },
+      { w: 'life jacket', p: 'n. /ˈlaɪf dʒækɪt/', zh: '救生衣', e: '🦺', ex: 'Wear a life jacket on the boat.', exZh: '搭船時要穿救生衣。' },
+      { w: 'rope', p: 'n. /roʊp/', zh: '繩子', e: '🪢', ex: 'The boy holds onto the tree rope.', exZh: '小男孩抓著樹上的繩子。' },
+      { w: 'swing', p: 'v. /swɪŋ/', zh: '擺盪、盪鞦韆', e: '🤸', ex: 'He likes to swing over the water.', exZh: '他喜歡在水面上方盪來盪去。' },
+      { w: 'pine', p: 'n. /paɪn/', zh: '松樹', e: '🌲', ex: 'Green pine trees stand around the lake.', exZh: '綠色的松樹環繞著湖泊。' },
+      { w: 'water', p: 'n. /ˈwɔːtər/', zh: '水、湖水', e: '💧', ex: 'The lake water is cool and blue.', exZh: '湖水涼爽又湛藍。' },
+      { w: 'splash', p: 'v. /splæʃ/', zh: '濺起水花', e: '💦', ex: 'The boat makes a big splash.', exZh: '小船濺起好大的水花。' },
+      { w: 'hat', p: 'n. /hæt/', zh: '帽子', e: '👒', ex: 'Dad wears a sun hat on the boat.', exZh: '爸爸在船上戴著遮陽帽。' },
+      { w: 'sunglasses', p: 'n. /ˈsʌnɡlæsɪz/', zh: '太陽眼鏡', e: '🕶️', ex: 'Wear sunglasses on a sunny day.', exZh: '大晴天要戴太陽眼鏡。' },
+      { w: 'shore', p: 'n. /ʃɔːr/', zh: '岸邊、湖岸', e: '🏖️', ex: 'Mom and Dad relax on the shore.', exZh: '爸爸媽媽在岸邊放鬆休息。' },
+      { w: 'duck', p: 'n. /dʌk/', zh: '鴨子', e: '🦆', ex: 'Ducks love to paddle on the lake.', exZh: '鴨子喜歡在湖面上划水。' },
+      { w: 'turtle', p: 'n. /ˈtɜːrtl/', zh: '烏龜', e: '🐢', ex: 'A turtle rests on a warm rock.', exZh: '一隻烏龜在溫暖的石頭上休息。' },
+      { w: 'summer', p: 'n. /ˈsʌmər/', zh: '夏天', e: '☀️', ex: 'We visit the lake in summer.', exZh: '我們在夏天去湖邊玩。' }
+    ],
+    rhymes: [
+      { a: 'dock', b: 'rock', snd: '/ɑːk/' },
+      { a: 'boat', b: 'float', snd: '/oʊt/' },
+      { a: 'lake', b: 'cake', snd: '/eɪk/' },
+      { a: 'tree', b: 'see', snd: '/iː/' },
+      { a: 'fish', b: 'wish', snd: '/ɪʃ/' },
+      { a: 'frog', b: 'log', snd: '/ɔːɡ/' }
+    ],
+    matchMode: {
+      title: '🏞️ 湖邊探索配對樂',
+      sub: '先點左邊英文單字、再點右邊對應的中文意思配成一對！點英文就會發音喔！',
+      lHdr: '⬅️ 湖邊事物',
+      rHdr: '➡️ 中文意思'
+    },
+    matchPairs: [
+      { a: 'swimsuit', b: '🩳 泳衣' },
+      { a: 'dock', b: '🪵 碼頭' },
+      { a: 'boat', b: '🚤 小船' },
+      { a: 'tree', b: '🌳 大樹' },
+      { a: 'fish', b: '🐟 魚兒' },
+      { a: 'rock', b: '🪨 岩石' },
+      { a: 'frog', b: '🐸 青蛙' },
+      { a: 'lake', b: '🏞️ 湖泊' }
+    ]
+  },
+  {
+    id: 'lesson-32',
+    date: '2026/12/06',
+    title: 'The Backyard',
+    subtitle: '我們的後院',
+    icon: '🏡',
+    defaultCard: 'season',
+    focusQuestion: {
+      en: 'What things are in the backyard in this book?',
+      zh: '這本書裡的後院有哪些東西呢？'
+    },
+    stanzas: [
+      {
+        title: '第 1 組 · 圍欄與狗狗（P.3-4）',
+        emoji: '🪵🐶',
+        lines: [
+          { en: 'The fence.', zh: '這道圍欄。' },
+          { en: 'The dog.', zh: '這隻狗。' }
+        ],
+        rh: ['fence', 'dog']
+      },
+      {
+        title: '第 2 組 · 鞦韆與皮球（P.5-6）',
+        emoji: '🛋️🔴',
+        lines: [
+          { en: 'The swing.', zh: '這座鞦韆。' },
+          { en: 'The ball.', zh: '這顆球。' }
+        ],
+        rh: ['swing', 'ball']
+      },
+      {
+        title: '第 3 組 · 花朵與大樹（P.7-8）',
+        emoji: '🌷🌳',
+        lines: [
+          { en: 'The flowers.', zh: '這些花朵。' },
+          { en: 'The tree.', zh: '這棵樹。' }
+        ],
+        rh: ['flowers', 'tree']
+      },
+      {
+        title: '第 4 組 · 水管與後院（P.9-10）',
+        emoji: '🚿🏡',
+        lines: [
+          { en: 'The hose.', zh: '這條水管。' },
+          { en: 'The backyard.', zh: '這座後院。' }
+        ],
+        rh: ['hose', 'backyard']
+      }
+    ],
+    vocab: [
+      // 課文核心單字
+      { w: 'fence', p: 'n. /fens/', zh: '圍欄、木柵欄', e: '🪵', core: true, ex: 'A brown wooden fence is around the yard.', exZh: '一道棕色的木頭圍欄圍著院子。' },
+      { w: 'dog', p: 'n. /dɔːɡ/', zh: '狗', e: '🐶', core: true, ex: 'The spotted dog runs in the backyard.', exZh: '這隻斑點狗在後院裡奔跑。' },
+      { w: 'swing', p: 'n. /swɪŋ/', zh: '鞦韆、搖椅', e: '🛋️', core: true, ex: 'We sit and relax on the purple swing.', exZh: '我們坐在紫色的鞦韆椅上放鬆。' },
+      { w: 'ball', p: 'n. /bɔːl/', zh: '球', e: '🔴', core: true, ex: 'The red ball sits on the green grass.', exZh: '紅色的球停在綠色的草地上。' },
+      { w: 'flowers', p: 'n. /ˈflaʊərz/', zh: '花朵（複數）', e: '🌷', core: true, ex: 'Yellow and pink flowers bloom in the yard.', exZh: '黃色和粉紅色的花在院子裡盛開。' },
+      { w: 'tree', p: 'n. /triː/', zh: '樹、大樹', e: '🌳', core: true, ex: 'A big green tree gives us shade.', exZh: '一棵綠色大樹為我們遮蔭。' },
+      { w: 'hose', p: 'n. /hoʊz/', zh: '水管、軟管', e: '🚿', core: true, ex: 'Water comes out of the green hose.', exZh: '水從綠色的水管裡流出來。' },
+      { w: 'backyard', p: 'n. /ˌbækˈjɑːrd/', zh: '後院', e: '🏡', core: true, ex: 'What things are in the backyard?', exZh: '後院裡有哪些東西呢？' },
+      // 插圖延伸單字
+      { w: 'grass', p: 'n. /ɡræs/', zh: '草、草地', e: '🌱', ex: 'The backyard has bright green grass.', exZh: '後院有翠綠的草地。' },
+      { w: 'bird', p: 'n. /bɜːrd/', zh: '小鳥', e: '🐦', ex: 'A little bird flies near the fence.', exZh: '一隻小鳥在圍欄附近飛翔。' },
+      { w: 'cat', p: 'n. /kæt/', zh: '貓', e: '🐱', ex: 'A cat sits on top of the fence.', exZh: '一隻貓坐在圍欄上面。' },
+      { w: 'bee', p: 'n. /biː/', zh: '蜜蜂', e: '🐝', ex: 'A busy bee buzzes over the flowers.', exZh: '一隻忙碌的蜜蜂在花朵上方嗡嗡飛。' },
+      { w: 'leaf', p: 'n. /liːf/', zh: '葉子', e: '🍃', ex: 'A green leaf falls from the tree.', exZh: '一片綠葉從樹上飄落下來。' },
+      { w: 'water', p: 'n. /ˈwɔːtər/', zh: '水', e: '💧', ex: 'We water the flowers with the hose.', exZh: '我們用水管幫花朵澆水。' },
+      { w: 'pillow', p: 'n. /ˈpɪloʊ/', zh: '枕頭、抱枕', e: '🟣', ex: 'There are two purple pillows on the swing.', exZh: '鞦韆上有兩個紫色的抱枕。' },
+      { w: 'bush', p: 'n. /bʊʃ/', zh: '灌木叢', e: '🌿', ex: 'Red roses grow on the green bush.', exZh: '紅色的玫瑰長在綠色的灌木叢上。' },
+      // 主題擴充（後院與戶外活動）
+      { w: 'garden', p: 'n. /ˈɡɑːrdn/', zh: '花園、菜園', e: '🌻', ex: 'We plant pretty flowers in the garden.', exZh: '我們在花園裡種漂亮的花。' },
+      { w: 'dirt', p: 'n. /dɜːrt/', zh: '泥土、土壤', e: '🟤', ex: 'Flowers grow in the brown dirt.', exZh: '花朵在棕色的泥土裡生長。' },
+      { w: 'puddle', p: 'n. /ˈpʌdl/', zh: '水窪、水坑', e: '💦', ex: 'The hose made a small puddle on the grass.', exZh: '水管在草地上積了一小攤水窪。' },
+      { w: 'play', p: 'v. /pleɪ/', zh: '玩耍', e: '⚽', ex: 'The dog likes to play with the ball.', exZh: '狗狗喜歡玩這顆球。' },
+      { w: 'outside', p: 'adv. /ˌaʊtˈsaɪd/', zh: '在外面、戶外', e: '☀️', ex: 'Let us go outside to the backyard.', exZh: '我們一起去外面的後院吧。' },
+      { w: 'sunny', p: 'adj. /ˈsʌni/', zh: '晴朗的、陽光普照的', e: '🌤️', ex: 'It is a warm and sunny day.', exZh: '今天是溫暖又晴朗的一天。' },
+      { w: 'gate', p: 'n. /ɡeɪt/', zh: '大門、柵欄門', e: '🚪', ex: 'Close the backyard gate so the dog stays safe.', exZh: '關好後院的門，讓狗狗待在安全的地方。' },
+      { w: 'lawn', p: 'n. /lɔːn/', zh: '草坪', e: '🏡', ex: 'Dad mows the green lawn on weekends.', exZh: '爸爸週末會修剪綠色的草坪。' }
+    ],
+    rhymes: [
+      { a: 'dog', b: 'frog', snd: '/ɔːɡ/' },
+      { a: 'swing', b: 'ring', snd: '/ɪŋ/' },
+      { a: 'ball', b: 'tall', snd: '/ɔːl/' },
+      { a: 'tree', b: 'bee', snd: '/iː/' },
+      { a: 'hose', b: 'rose', snd: '/oʊz/' },
+      { a: 'yard', b: 'hard', snd: '/ɑːrd/' }
+    ],
+    matchMode: {
+      title: '🏡 後院物品配對樂',
+      sub: '先點左邊英文單字、再點右邊對應的中文意思配成一對！點英文就會發音喔！',
+      lHdr: '⬅️ 後院事物',
+      rHdr: '➡️ 中文意思'
+    },
+    matchPairs: [
+      { a: 'fence', b: '🪵 圍欄' },
+      { a: 'dog', b: '🐶 狗狗' },
+      { a: 'swing', b: '🛋️ 鞦韆' },
+      { a: 'ball', b: '🔴 皮球' },
+      { a: 'flowers', b: '🌷 花朵' },
+      { a: 'tree', b: '🌳 大樹' },
+      { a: 'hose', b: '🚿 水管' },
+      { a: 'backyard', b: '🏡 後院' }
+    ]
+  },
+  {
+    id: 'lesson-33',
+    date: '2026/12/06',
+    title: 'The Baseball Game',
+    subtitle: '熱血的棒球比賽',
+    icon: '⚾',
+    defaultCard: 'hero',
+    focusQuestion: {
+      en: 'What can you see at a baseball game?',
+      zh: '你在棒球比賽中可以看到什麼呢？'
+    },
+    stanzas: [
+      {
+        title: '第 1 組 · 球場與壘包（P.3-4）',
+        emoji: '🏟️⬜',
+        lines: [
+          { en: 'This field.', zh: '這座球場。' },
+          { en: 'This base.', zh: '這個壘包。' }
+        ],
+        rh: ['field', 'base']
+      },
+      {
+        title: '第 2 組 · 球棒與棒球（P.5-6）',
+        emoji: '🏏⚾',
+        lines: [
+          { en: 'This bat.', zh: '這支球棒。' },
+          { en: 'This baseball.', zh: '這顆棒球。' }
+        ],
+        rh: ['bat', 'baseball']
+      },
+      {
+        title: '第 3 組 · 球帽與頭盔（P.7-8）',
+        emoji: '🧢🪖',
+        lines: [
+          { en: 'This hat.', zh: '這頂帽子（棒球帽）。' },
+          { en: 'This helmet.', zh: '這頂頭盔（打擊頭盔）。' }
+        ],
+        rh: ['hat', 'helmet']
+      },
+      {
+        title: '第 4 組 · 球衣與球隊（P.9-10）',
+        emoji: '👕🤝',
+        lines: [
+          { en: 'This uniform.', zh: '這套制服（球衣）。' },
+          { en: 'This team.', zh: '這支球隊。' }
+        ],
+        rh: ['uniform', 'team']
+      }
+    ],
+    connections: [
+      {
+        icon: '🎨',
+        label: 'Writing and Art · 寫作與美術',
+        en: 'Draw a picture of yourself playing baseball. Label the items in your picture.',
+        zh: '畫一張自己正在打棒球的圖，並標示出圖中物品的名稱。'
+      },
+      {
+        icon: '🔬',
+        label: 'Science · 自然科學',
+        en: 'What do you think is the best time of year to play baseball? Why? Share your ideas with a partner.',
+        zh: '你覺得一年當中什麼時候最適合打棒球？為什麼？和夥伴分享你的想法。'
+      }
+    ],
+    vocab: [
+      // 核心單字 (Words to Know)
+      { w: 'base', p: 'n. /beɪs/', zh: '壘、壘包', e: '⬜', core: true, ex: 'Run fast to the first base!', exZh: '快跑向一壘！' },
+      { w: 'baseball', p: 'n. /ˈbeɪsbɔːl/', zh: '棒球', e: '⚾', core: true, ex: 'He holds a white baseball in his hand.', exZh: '他手裡拿著一顆白色的棒球。' },
+      { w: 'bat', p: 'n. /bæt/', zh: '球棒', e: '🏏', core: true, ex: 'Swing the bat to hit the ball.', exZh: '揮動球棒把球打出去。' },
+      { w: 'helmet', p: 'n. /ˈhelmɪt/', zh: '頭盔、安全帽', e: '🪖', core: true, ex: 'The red helmet keeps his head safe.', exZh: '紅色的頭盔保護他的頭。' },
+      { w: 'team', p: 'n. /tiːm/', zh: '球隊、隊伍', e: '🤝', core: true, ex: 'Our baseball team plays together.', exZh: '我們的棒球隊一起比賽。' },
+      { w: 'uniform', p: 'n. /ˈjuːnɪfɔːrm/', zh: '制服、球衣', e: '👕', core: true, ex: 'He wears a white striped uniform.', exZh: '他穿著一套白色條紋球衣。' },
+      // 課文與 Connections 延伸單字
+      { w: 'field', p: 'n. /fiːld/', zh: '球場、場地', e: '🏟️', ex: 'The green baseball field is very big.', exZh: '綠色的棒球場非常大。' },
+      { w: 'hat', p: 'n. /hæt/', zh: '帽子、棒球帽', e: '🧢', ex: 'She wears a bright blue baseball hat.', exZh: '她戴著一頂亮藍色的棒球帽。' },
+      { w: 'game', p: 'n. /ɡeɪm/', zh: '比賽、遊戲', e: '🏆', ex: 'What can you see at a baseball game?', exZh: '你在棒球比賽中可以看到什麼？' },
+      { w: 'item', p: 'n. /ˈaɪtəm/', zh: '物品、項目', e: '🏷️', ex: 'Label the items in your picture.', exZh: '標示出你圖畫中的物品。' },
+      { w: 'season', p: 'n. /ˈsiːzn/', zh: '季節、球季', e: '🌤️', ex: 'Spring is a great season for baseball.', exZh: '春天是打棒球的好季節。' },
+      // 主題擴充（棒球裝備與動作）
+      { w: 'glove', p: 'n. /ɡlʌv/', zh: '棒球手套', e: '🧤', ex: 'Catch the baseball with your glove.', exZh: '用你的手套接住棒球。' },
+      { w: 'pitcher', p: 'n. /ˈpɪtʃər/', zh: '投手', e: '🤾', ex: 'The pitcher throws the ball fast.', exZh: '投手把球投得很快。' },
+      { w: 'batter', p: 'n. /ˈbætər/', zh: '打擊手', e: '🏏', ex: 'The batter waits for a good pitch.', exZh: '打擊手等待一顆好球。' },
+      { w: 'catcher', p: 'n. /ˈkætʃər/', zh: '捕手', e: '🥅', ex: 'The catcher squats behind home plate.', exZh: '捕手蹲在本壘板後方。' },
+      { w: 'throw', p: 'v. /θroʊ/', zh: '投擲、丟', e: '💨', ex: 'Throw the ball to your teammate.', exZh: '把球傳給你的隊友。' },
+      { w: 'catch', p: 'v. /kætʃ/', zh: '接住', e: '🙌', ex: 'Nice catch in the outfield!', exZh: '外野接殺得太漂亮了！' },
+      { w: 'hit', p: 'v. /hɪt/', zh: '打擊、擊中', e: '💥', ex: 'She can hit the ball very far.', exZh: '她可以把球打得很遠。' },
+      { w: 'run', p: 'v. /rʌn/', zh: '跑壘、跑步', e: '🏃', ex: 'Run around all four bases!', exZh: '繞著四個壘包跑一圈！' },
+      { w: 'home run', p: 'n. /ˌhoʊm ˈrʌn/', zh: '全壘打', e: '🎉', ex: 'The crowd cheered for the home run!', exZh: '全場觀眾為這支全壘打歡呼！' },
+      { w: 'score', p: 'n. /skɔːr/', zh: '分數、得分', e: '🔢', ex: 'Our team got a high score.', exZh: '我們隊拿到了高分。' },
+      { w: 'coach', p: 'n. /koʊtʃ/', zh: '教練', e: '📣', ex: 'The coach teaches us how to bat.', exZh: '教練教我們如何打擊。' },
+      { w: 'fan', p: 'n. /fæn/', zh: '球迷、粉絲', e: '👏', ex: 'Every fan claps for the players.', exZh: '每位球迷都為球員鼓掌。' },
+      { w: 'spring', p: 'n. /sprɪŋ/', zh: '春天', e: '🌱', ex: 'Baseball games often start in spring.', exZh: '棒球賽季通常在春天開打。' }
+    ],
+    rhymes: [
+      { a: 'bat', b: 'hat', snd: '/æt/' },
+      { a: 'base', b: 'race', snd: '/eɪs/' },
+      { a: 'team', b: 'dream', snd: '/iːm/' },
+      { a: 'game', b: 'name', snd: '/eɪm/' },
+      { a: 'ball', b: 'tall', snd: '/ɔːl/' },
+      { a: 'hit', b: 'mitt', snd: '/ɪt/' }
+    ],
+    matchMode: {
+      title: '⚾ 棒球比賽配對樂',
+      sub: '先點左邊英文單字、再點右邊對應的中文意思配成一對！點英文就會發音喔！',
+      lHdr: '⬅️ 棒球裝備與場地',
+      rHdr: '➡️ 中文意思'
+    },
+    matchPairs: [
+      { a: 'field', b: '🏟️ 球場' },
+      { a: 'base', b: '⬜ 壘包' },
+      { a: 'bat', b: '🏏 球棒' },
+      { a: 'baseball', b: '⚾ 棒球' },
+      { a: 'hat', b: '🧢 棒球帽' },
+      { a: 'helmet', b: '🪖 頭盔' },
+      { a: 'uniform', b: '👕 球衣' },
+      { a: 'team', b: '🤝 球隊' }
+    ]
+  },
+  {
+    id: 'lesson-34',
+    date: '2026/12/06',
+    title: 'The Birthday Party',
+    subtitle: '快樂的生日派對',
+    icon: '🎂',
+    defaultCard: 'dream',
+    focusQuestion: {
+      en: 'What can you see at a birthday party?',
+      zh: '你在生日派對上可以看到什麼呢？'
+    },
+    stanzas: [
+      {
+        title: '第 1 組 · 賓客與氣球（P.3-4）',
+        emoji: '🧑‍🤝‍🧑🎈',
+        lines: [
+          { en: 'The guests.', zh: '這些賓客（客人）。' },
+          { en: 'The balloons.', zh: '這些氣球。' }
+        ],
+        rh: ['guests', 'balloons']
+      },
+      {
+        title: '第 2 組 · 派對帽與禮物（P.5-6）',
+        emoji: '🎉🎁',
+        lines: [
+          { en: 'The hats.', zh: '這些派對帽。' },
+          { en: 'The gifts.', zh: '這些禮物。' }
+        ],
+        rh: ['hats', 'gifts']
+      },
+      {
+        title: '第 3 組 · 蛋糕與唱歌（P.7-8）',
+        emoji: '🎂🎶',
+        lines: [
+          { en: 'The cake.', zh: '這個蛋糕。' },
+          { en: 'The singing.', zh: '大家的歌聲（唱歌）。' }
+        ],
+        rh: ['cake', 'singing']
+      },
+      {
+        title: '第 4 組 · 蠟燭與生日派對（P.9-10）',
+        emoji: '🕯️🥳',
+        lines: [
+          { en: 'The candles.', zh: '這些蠟燭。' },
+          { en: 'The birthday party.', zh: '這場生日派對。' }
+        ],
+        rh: ['candles', 'birthday', 'party']
+      }
+    ],
+    connections: [
+      {
+        icon: '🎨',
+        label: 'Writing and Art · 寫作與美術',
+        en: 'What is your favorite part of a birthday party? Draw a picture and label it.',
+        zh: '生日派對中你最喜歡哪個部分？畫一張圖並標上名稱。'
+      },
+      {
+        icon: '🤝',
+        label: 'Social Studies · 社會探索',
+        en: 'How would you like to celebrate your birthday? Why? Share your answer with a friend.',
+        zh: '你會想怎麼慶祝自己的生日？為什麼呢？和朋友分享你的答案。'
+      }
+    ],
+    vocab: [
+      // 核心單字 (Words to Know)
+      { w: 'birthday', p: 'n. /ˈbɜːrθdeɪ/', zh: '生日', e: '🎂', core: true, ex: 'Happy birthday to you!', exZh: '祝你生日快樂！' },
+      { w: 'balloons', p: 'n. /bəˈluːnz/', zh: '氣球（複數）', e: '🎈', core: true, ex: 'Colorful balloons float above the table.', exZh: '五顏六色的氣球飄在桌子上方。' },
+      { w: 'candles', p: 'n. /ˈkændlz/', zh: '蠟燭（複數）', e: '🕯️', core: true, ex: 'There are six candles on the cake.', exZh: '蛋糕上有六根蠟燭。' },
+      { w: 'gifts', p: 'n. /ɡɪfts/', zh: '禮物（複數）', e: '🎁', core: true, ex: 'She opens her birthday gifts with a big smile.', exZh: '她帶著大大的笑容拆開生日禮物。' },
+      { w: 'guests', p: 'n. /ɡests/', zh: '賓客、客人（複數）', e: '🧑‍🤝‍🧑', core: true, ex: 'The guests arrive at the front door.', exZh: '賓客們來到大門前。' },
+      { w: 'singing', p: 'n. /ˈsɪŋɪŋ/', zh: '唱歌、歌聲', e: '🎶', core: true, ex: 'Everyone joins in the birthday singing.', exZh: '每個人都一起加入唱生日歌。' },
+      // 課文與 Connections 延伸單字
+      { w: 'hats', p: 'n. /hæts/', zh: '帽子、派對帽（複數）', e: '🎉', ex: 'All the kids wear striped party hats.', exZh: '所有小朋友都戴著條紋派對帽。' },
+      { w: 'cake', p: 'n. /keɪk/', zh: '蛋糕', e: '🍰', ex: 'The birthday cake looks yummy!', exZh: '這個生日蛋糕看起來好美味！' },
+      { w: 'party', p: 'n. /ˈpɑːrti/', zh: '派對、聚會', e: '🥳', ex: 'What can you see at a birthday party?', exZh: '你在生日派對上可以看到什麼呢？' },
+      { w: 'celebrate', p: 'v. /ˈselɪbreɪt/', zh: '慶祝', e: '🎊', ex: 'How would you like to celebrate your birthday?', exZh: '你會想怎麼慶祝你的生日？' },
+      { w: 'favorite', p: 'adj. /ˈfeɪvərɪt/', zh: '最喜歡的', e: '❤️', ex: 'Eating cake is my favorite part.', exZh: '吃蛋糕是我最喜歡的部分。' },
+      { w: 'friend', p: 'n. /frend/', zh: '朋友', e: '🤝', ex: 'Share your answer with a friend.', exZh: '和朋友分享你的答案。' },
+      // 插圖與主題擴充（生日派對場景）
+      { w: 'crown', p: 'n. /kraʊn/', zh: '皇冠', e: '👑', ex: 'The birthday girl wears a yellow crown.', exZh: '壽星女孩戴著一頂黃色皇冠。' },
+      { w: 'wish', p: 'n. /wɪʃ/', zh: '願望、許願', e: '🌟', ex: 'Close your eyes and make a wish!', exZh: '閉上眼睛許個願吧！' },
+      { w: 'blow', p: 'v. /bloʊ/', zh: '吹、吹熄', e: '💨', ex: 'Blow out all the candles on the cake.', exZh: '把蛋糕上的蠟燭全部吹熄。' },
+      { w: 'sprinkles', p: 'n. /ˈsprɪŋklz/', zh: '彩色糖針、糖粒', e: '🧁', ex: 'The white cake has colorful sprinkles on top.', exZh: '白色蛋糕上面撒了彩色的糖粒。' },
+      { w: 'ribbon', p: 'n. /ˈrɪbən/', zh: '緞帶', e: '🎀', ex: 'The gift box is tied with a pink ribbon.', exZh: '禮物盒上綁著一條粉紅色緞帶。' },
+      { w: 'card', p: 'n. /kɑːrd/', zh: '卡片、生日卡', e: '💌', ex: 'I wrote a birthday card for you.', exZh: '我寫了一張生日卡片給你。' },
+      { w: 'music', p: 'n. /ˈmjuːzɪk/', zh: '音樂', e: '🎵', ex: 'Happy music plays at the party.', exZh: '派對上播放著歡樂的音樂。' },
+      { w: 'clap', p: 'v. /klæp/', zh: '拍手、鼓掌', e: '👏', ex: 'The friends clap their hands and sing.', exZh: '朋友們一邊拍手一邊唱歌。' },
+      { w: 'smile', p: 'v. /smaɪl/', zh: '微笑', e: '😊', ex: 'Everyone has a big smile on their face.', exZh: '每個人臉上都掛著大大的笑容。' },
+      { w: 'slice', p: 'n. /slaɪs/', zh: '一片、一塊（蛋糕）', e: '🍰', ex: 'Each guest gets a slice of cake.', exZh: '每位客人都分到一塊蛋糕。' },
+      { w: 'sweet', p: 'adj. /swiːt/', zh: '甜的', e: '🍬', ex: 'The frosting on the cake is very sweet.', exZh: '蛋糕上的糖霜非常甜。' },
+      { w: 'banner', p: 'n. /ˈbænər/', zh: '布條、三角彩旗', e: '🚩', ex: 'Pink and white banners hang on the wall.', exZh: '牆上掛著粉紅與白色的三角彩旗。' }
+    ],
+    rhymes: [
+      { a: 'hats', b: 'cats', snd: '/æts/' },
+      { a: 'cake', b: 'make', snd: '/eɪk/' },
+      { a: 'wish', b: 'dish', snd: '/ɪʃ/' },
+      { a: 'blow', b: 'glow', snd: '/oʊ/' },
+      { a: 'sweet', b: 'treat', snd: '/iːt/' },
+      { a: 'crown', b: 'town', snd: '/aʊn/' }
+    ],
+    matchMode: {
+      title: '🎂 生日派對配對樂',
+      sub: '先點左邊英文單字、再點右邊對應的中文意思配成一對！點英文就會發音喔！',
+      lHdr: '⬅️ 派對事物',
+      rHdr: '➡️ 中文意思'
+    },
+    matchPairs: [
+      { a: 'guests', b: '🧑‍🤝‍🧑 賓客' },
+      { a: 'balloons', b: '🎈 氣球' },
+      { a: 'hats', b: '🎉 派對帽' },
+      { a: 'gifts', b: '🎁 禮物' },
+      { a: 'cake', b: '🎂 蛋糕' },
+      { a: 'singing', b: '🎶 唱歌' },
+      { a: 'candles', b: '🕯️ 蠟燭' },
+      { a: 'birthday party', b: '🥳 生日派對' }
+    ]
+  },
+  {
+    id: 'lesson-35',
+    date: '2026/12/06',
+    title: 'Fido Gets Dressed',
+    subtitle: '狗狗費多穿衣服',
+    icon: '🐶',
+    defaultCard: 'animal',
+    focusQuestion: {
+      en: 'What does Fido wear?',
+      zh: '狗狗費多穿戴了哪些衣物呢？'
+    },
+    stanzas: [
+      {
+        title: '第 1 組 · 冬天保暖穿搭（P.3-5）',
+        emoji: '❄️🧥',
+        lines: [
+          { en: 'My sweater.', zh: '我的毛衣。' },
+          { en: 'My boots.', zh: '我的靴子。' },
+          { en: 'My hat.', zh: '我的帽子。（保暖毛帽）' }
+        ],
+        rh: ['sweater', 'boots', 'hat']
+      },
+      {
+        title: '第 2 組 · 雨天出門穿搭（P.6-7）',
+        emoji: '🌧️🧣',
+        lines: [
+          { en: 'My scarf.', zh: '我的圍巾（領巾）。' },
+          { en: 'My hat.', zh: '我的帽子。（遮雨帽）' }
+        ],
+        rh: ['scarf', 'hat']
+      },
+      {
+        title: '第 3 組 · 夏天玩水穿搭（P.8-9）',
+        emoji: '☀️🕶️',
+        lines: [
+          { en: 'My sunglasses.', zh: '我的太陽眼鏡。' },
+          { en: 'My hat.', zh: '我的帽子。（遮陽帽）' }
+        ],
+        rh: ['sunglasses', 'hat']
+      },
+      {
+        title: '第 4 組 · 萬聖節變裝（P.10-12）',
+        emoji: '🎃🧙',
+        lines: [
+          { en: 'My cape.', zh: '我的披風。' },
+          { en: 'My mask.', zh: '我的面具。' },
+          { en: 'My hat.', zh: '我的帽子。（巫師帽）' }
+        ],
+        rh: ['cape', 'mask', 'hat']
+      }
+    ],
+    vocab: [
+      // 課文與標題核心單字
+      { w: 'sweater', p: 'n. /ˈswetər/', zh: '毛衣', e: '🧶', core: true, ex: 'Fido wears a warm blue sweater.', exZh: '費多穿著一件溫暖的藍色毛衣。' },
+      { w: 'boots', p: 'n. /buːts/', zh: '靴子（複數）', e: '🥾', core: true, ex: 'Put on your yellow boots in the snow.', exZh: '下雪天穿上你的黃色靴子。' },
+      { w: 'hat', p: 'n. /hæt/', zh: '帽子', e: '👒', core: true, ex: 'Fido has a different hat for every season.', exZh: '費多每個季節都有不同的帽子。' },
+      { w: 'scarf', p: 'n. /skɑːrf/', zh: '圍巾、領巾', e: '🧣', core: true, ex: 'Tie the red scarf around Fido’s neck.', exZh: '把紅色領巾繫在費多的脖子上。' },
+      { w: 'sunglasses', p: 'n. /ˈsʌnɡlæsɪz/', zh: '太陽眼鏡', e: '🕶️', core: true, ex: 'Yellow sunglasses look cool in summer.', exZh: '夏天戴黃色太陽眼鏡看起來很酷。' },
+      { w: 'cape', p: 'n. /keɪp/', zh: '披風、斗篷', e: '🦸', core: true, ex: 'He wears a dark blue cape for Halloween.', exZh: '他為了萬聖節穿上一件深藍色披風。' },
+      { w: 'mask', p: 'n. /mæsk/', zh: '面具、眼罩', e: '🎭', core: true, ex: 'The black mask covers his eyes.', exZh: '黑色的面具遮住了牠的眼睛。' },
+      { w: 'wear', p: 'v. /wer/', zh: '穿、戴', e: '👕', core: true, ex: 'What does Fido wear?', exZh: '費多穿戴了什麼呢？' },
+      { w: 'dressed', p: 'adj. /drest/', zh: '穿好衣服的', e: '✨', core: true, ex: 'The kids help Fido get dressed.', exZh: '孩子們幫費多穿好衣服。' },
+      // 插圖與季節延伸單字
+      { w: 'dog', p: 'n. /dɔːɡ/', zh: '狗', e: '🐶', ex: 'Fido is a cute white dog.', exZh: '費多是一隻可愛的白色小狗。' },
+      { w: 'raincoat', p: 'n. /ˈreɪnkoʊt/', zh: '雨衣', e: '🧥', ex: 'She wears a bright yellow raincoat.', exZh: '她穿著一件亮黃色的雨衣。' },
+      { w: 'umbrella', p: 'n. /ʌmˈbrelə/', zh: '雨傘', e: '☂️', ex: 'Open the umbrella when it rains.', exZh: '下雨的時候打開雨傘。' },
+      { w: 'snow', p: 'n. /snoʊ/', zh: '雪、下雪', e: '❄️', ex: 'White snow falls outside the door.', exZh: '門外飄著白色的雪。' },
+      { w: 'pool', p: 'n. /puːl/', zh: '泳池、戲水池', e: '🏊', ex: 'The boy plays in the blue pool.', exZh: '小男孩在藍色的戲水池裡玩。' },
+      { w: 'pumpkin', p: 'n. /ˈpʌmpkɪn/', zh: '南瓜', e: '🎃', ex: 'She holds an orange pumpkin bucket.', exZh: '她提著一個橘色的南瓜桶。' },
+      { w: 'costume', p: 'n. /ˈkɑːstuːm/', zh: '裝扮、變裝服裝', e: '🧙', ex: 'Fido wears a fun Halloween costume.', exZh: '費多穿著有趣的萬聖節變裝服。' },
+      { w: 'wizard', p: 'n. /ˈwɪzərd/', zh: '巫師、魔法師', e: '🪄', ex: 'The starry hat looks like a wizard hat.', exZh: '這頂星星帽看起來像巫師帽。' },
+      // 主題擴充（衣物與天氣）
+      { w: 'winter', p: 'n. /ˈwɪntər/', zh: '冬天', e: '⛄', ex: 'We wear warm clothes in winter.', exZh: '我們在冬天穿保暖的衣服。' },
+      { w: 'summer', p: 'n. /ˈsʌmər/', zh: '夏天', e: '☀️', ex: 'Summer is hot and sunny.', exZh: '夏天又熱又晴朗。' },
+      { w: 'rain', p: 'n. /reɪn/', zh: '雨、下雨', e: '🌧️', ex: 'A red hat keeps the rain away.', exZh: '紅帽子可以幫忙擋雨。' },
+      { w: 'jacket', p: 'n. /ˈdʒækɪt/', zh: '夾克、外套', e: '🧥', ex: 'Zip up your jacket before going out.', exZh: '出門前把外套拉鍊拉起來。' },
+      { w: 'gloves', p: 'n. /ɡlʌvz/', zh: '手套（複數）', e: '🧤', ex: 'Gloves keep your hands warm.', exZh: '手套讓你的雙手保持溫暖。' },
+      { w: 'shoes', p: 'n. /ʃuːz/', zh: '鞋子（複數）', e: '👟', ex: 'Put on your shoes by the door.', exZh: '在門邊穿上你的鞋子。' },
+      { w: 'clothes', p: 'n. /kloʊðz/', zh: '衣服、服裝', e: '👗', ex: 'We choose clothes for the weather.', exZh: '我們依照天氣挑選衣服。' }
+    ],
+    rhymes: [
+      { a: 'hat', b: 'cat', snd: '/æt/' },
+      { a: 'boots', b: 'suits', snd: '/uːts/' },
+      { a: 'cape', b: 'shape', snd: '/eɪp/' },
+      { a: 'mask', b: 'ask', snd: '/æsk/' },
+      { a: 'wear', b: 'bear', snd: '/er/' },
+      { a: 'rain', b: 'train', snd: '/eɪn/' }
+    ],
+    matchMode: {
+      title: '🐶 費多穿搭配對樂',
+      sub: '先點左邊英文衣物、再點右邊對應的中文意思配成一對！點英文就會發音喔！',
+      lHdr: '⬅️ 衣物配件',
+      rHdr: '➡️ 中文意思'
+    },
+    matchPairs: [
+      { a: 'sweater', b: '🧶 毛衣' },
+      { a: 'boots', b: '🥾 靴子' },
+      { a: 'hat', b: '👒 帽子' },
+      { a: 'scarf', b: '🧣 圍巾／領巾' },
+      { a: 'sunglasses', b: '🕶️ 太陽眼鏡' },
+      { a: 'cape', b: '🦸 披風' },
+      { a: 'mask', b: '🎭 面具' },
+      { a: 'raincoat', b: '🧥 雨衣' }
+    ]
   }
 ];
