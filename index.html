@@ -41,8 +41,15 @@
         </div>
       </div>
 
-      <!-- 課文切換列 -->
-      <div id="lessonBar" class="flex gap-1.5 overflow-x-auto no-scrollbar pb-0.5"></div>
+      <!-- 課文切換列（上一課／目前課文／下一課） -->
+      <div class="flex items-center gap-1.5">
+        <button id="prevLessonBtn" title="上一課" class="shrink-0 w-10 h-10 rounded-xl bg-white border border-amber-200 font-extrabold text-amber-700 hover:bg-amber-50 disabled:opacity-30 disabled:cursor-not-allowed">◀</button>
+        <button id="lessonPickerBtn" class="flex-1 min-w-0 h-10 px-3 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-extrabold text-sm shadow-sm flex items-center justify-between gap-2">
+          <span id="curLessonLabel" class="truncate"></span>
+          <span class="shrink-0 text-xs bg-white/25 rounded-lg px-2 py-0.5">📚 選課 ▾</span>
+        </button>
+        <button id="nextLessonBtn" title="下一課" class="shrink-0 w-10 h-10 rounded-xl bg-white border border-amber-200 font-extrabold text-amber-700 hover:bg-amber-50 disabled:opacity-30 disabled:cursor-not-allowed">▶</button>
+      </div>
 
       <!-- 語音控制列 -->
       <div class="flex flex-wrap items-center gap-1.5 text-xs bg-amber-50/80 p-1.5 rounded-xl border border-amber-100">
@@ -270,6 +277,23 @@
     </section>
   </main>
 
+  <!-- 選課面板（手機：底部滑出；電腦：置中視窗） -->
+  <div id="lessonPicker" class="hidden fixed inset-0 z-50 flex items-end md:items-center justify-center">
+    <div id="pickerBackdrop" class="absolute inset-0 bg-slate-900/40"></div>
+    <div class="relative w-full md:max-w-3xl bg-white rounded-t-3xl md:rounded-3xl shadow-2xl flex flex-col max-h-[88vh] md:max-h-[80vh]">
+      <div class="p-4 pb-3 space-y-2.5 border-b border-amber-100">
+        <div class="flex items-center justify-between">
+          <h2 class="font-extrabold text-lg text-amber-800">📚 選擇課文 <span id="pickerTotal" class="text-xs font-bold text-slate-400"></span></h2>
+          <button id="pickerClose" class="w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 font-bold text-slate-600">✕</button>
+        </div>
+        <input id="pickerSearch" type="text" placeholder="🔍 輸入課名、中文或課號（如 21）..." class="w-full text-sm px-3 py-2 rounded-xl border border-amber-300 bg-amber-50/50 focus:outline-none focus:ring-2 focus:ring-amber-400" />
+        <div id="pickerRecent" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar text-xs"></div>
+        <div id="pickerGroups" class="flex gap-1.5 overflow-x-auto no-scrollbar text-xs"></div>
+      </div>
+      <div id="pickerGrid" class="p-4 grid grid-cols-2 md:grid-cols-3 gap-2 overflow-y-auto" style="padding-bottom: calc(1rem + env(safe-area-inset-bottom));"></div>
+    </div>
+  </div>
+
   <!-- 手機版底部導覽 -->
   <nav class="md:hidden fixed bottom-0 inset-x-0 bg-white border-t border-amber-200 flex z-40 shadow-lg">
     <button data-tab="cards" class="tab-btn flex-1 py-2.5 text-xs font-bold flex flex-col items-center"><span>🃏</span>單字卡</button>
@@ -439,23 +463,127 @@
     }
 
     // ===== 課文切換與搜尋 =====
-    function renderLessonBar() {
-      $('lessonBar').innerHTML = LESSONS.map((l, i) => `
-        <button data-lidx="${i}" class="px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap border transition ${i === curLessonIdx ? 'bg-amber-500 text-white border-amber-500 shadow-sm' : 'bg-white text-slate-700 border-amber-200 hover:bg-amber-50'}">
-          ${l.icon} L${i + 1}: ${l.title}
-        </button>`).join('');
-      $('lessonBar').querySelectorAll('button').forEach(b => b.onclick = () => selectLesson(+b.dataset.lidx));
+    // ===== 分組（每 10 課一組）=====
+    const GROUP_SIZE = 10;
+    const groupCount = () => Math.ceil(LESSONS.length / GROUP_SIZE);
+    const groupRange = g => [g * GROUP_SIZE, Math.min((g + 1) * GROUP_SIZE, LESSONS.length)];
+    const groupLabel = g => { const [a, b] = groupRange(g); return `L${a + 1}–${b}`; };
+    const rangeIdx = (a, b) => Array.from({ length: b - a }, (_, k) => a + k);
+    let pickerGroup = 0;
+
+    function lessonStatus(l) {
+      const learned = store.learned[l.id]?.length || 0;
+      const total = l.vocab.length;
+      const reads = store.readLogs.filter(x => x.lessonId === l.id).length;
+      const q = store.quizLogs.find(x => x.scope === `${l.icon} ${l.title}`); // 最近一次「只考本課」
+      return { learned, total, pct: total ? Math.round(learned / total * 100) : 0, reads, quizRate: q ? q.rate : null };
     }
+
+    function renderLessonNav() {
+      const L = getLesson();
+      $('curLessonLabel').innerHTML = `${L.icon} L${curLessonIdx + 1}: ${L.title}`;
+      $('prevLessonBtn').disabled = curLessonIdx === 0;
+      $('nextLessonBtn').disabled = curLessonIdx === LESSONS.length - 1;
+    }
+    $('prevLessonBtn').onclick = () => { if (curLessonIdx > 0) selectLesson(curLessonIdx - 1); };
+    $('nextLessonBtn').onclick = () => { if (curLessonIdx < LESSONS.length - 1) selectLesson(curLessonIdx + 1); };
+
+    // ===== 選課面板 =====
+    function lessonCardHtml(i) {
+      const l = LESSONS[i], s = lessonStatus(l), on = i === curLessonIdx;
+      const qCls = s.quizRate === null ? '' : (s.quizRate >= 80 ? 'bg-emerald-100 text-emerald-700' : (s.quizRate >= 60 ? 'bg-amber-100 text-amber-700' : 'bg-rose-100 text-rose-600'));
+      return `
+        <button data-lidx="${i}" class="pk-item text-left p-2.5 rounded-2xl border-2 transition ${on ? 'pk-current border-amber-500 bg-amber-50 shadow' : 'border-slate-100 bg-white hover:border-amber-300 hover:bg-amber-50/50'}">
+          <div class="flex items-center justify-between text-[11px] font-bold">
+            <span class="${on ? 'text-amber-700' : 'text-slate-400'}">L${i + 1}${on ? ' · 目前' : ''}</span>
+            <span class="flex items-center gap-1">${s.reads ? '<span title="讀過">✅</span>' : ''}${s.quizRate !== null ? `<span class="px-1.5 rounded-full ${qCls}" title="最近一次本課小考">${s.quizRate}%</span>` : ''}</span>
+          </div>
+          <div class="flex items-start gap-1.5 mt-1">
+            <span class="text-2xl leading-none">${l.icon}</span>
+            <span class="font-extrabold text-sm text-slate-800 leading-snug line-clamp-2">${l.title}</span>
+          </div>
+          <div class="hidden sm:block text-[11px] text-slate-500 truncate mt-0.5">${l.subtitle}</div>
+          <div class="flex items-center gap-1.5 mt-1.5">
+            <div class="flex-1 h-1.5 rounded-full bg-slate-100 overflow-hidden"><div class="h-full bg-emerald-500 rounded-full" style="width:${s.pct}%"></div></div>
+            <span class="text-[10px] font-bold text-slate-400 whitespace-nowrap">${s.learned}/${s.total}字</span>
+          </div>
+        </button>`;
+    }
+
+    function renderPicker() {
+      const q = $('pickerSearch').value.trim().toLowerCase();
+      $('pickerTotal').textContent = `共 ${LESSONS.length} 課`;
+
+      // 最近學過（不含目前這課）
+      const recent = (store.recentLessons || [])
+        .map(id => LESSONS.findIndex(l => l.id === id))
+        .filter(i => i >= 0 && i !== curLessonIdx).slice(0, 3);
+      $('pickerRecent').innerHTML = recent.length
+        ? '<span class="shrink-0 font-bold text-slate-500">🕘 最近學過：</span>' + recent.map(i =>
+            `<button data-lidx="${i}" class="pk-item shrink-0 px-2.5 py-1 rounded-full border border-sky-200 bg-sky-50 text-sky-800 font-bold whitespace-nowrap hover:bg-sky-100">${LESSONS[i].icon} L${i + 1} ${LESSONS[i].title}</button>`).join('')
+        : '';
+      $('pickerRecent').classList.toggle('hidden', !recent.length || !!q);
+
+      // 分組頁籤
+      $('pickerGroups').classList.toggle('hidden', !!q || groupCount() <= 1);
+      $('pickerGroups').innerHTML = rangeIdx(0, groupCount()).map(g => {
+        const [a, b] = groupRange(g);
+        const done = rangeIdx(a, b).filter(i => lessonStatus(LESSONS[i]).reads > 0).length;
+        const on = g === pickerGroup;
+        const hasCur = curLessonIdx >= a && curLessonIdx < b;
+        return `<button data-g="${g}" class="pk-group shrink-0 px-3 py-1.5 rounded-xl border font-bold whitespace-nowrap ${on ? 'bg-amber-500 text-white border-amber-500' : 'bg-white text-slate-700 border-amber-200 hover:bg-amber-50'}">${hasCur ? '📍' : ''}${groupLabel(g)} <span class="${on ? 'text-white/80' : 'text-slate-400'}">✅${done}/${b - a}</span></button>`;
+      }).join('');
+
+      // 課文清單
+      let idxs;
+      if (q) {
+        const num = q.replace(/^l/, '');
+        idxs = LESSONS.map((_, i) => i).filter(i => {
+          const l = LESSONS[i];
+          return String(i + 1) === num || l.title.toLowerCase().includes(q) || l.subtitle.toLowerCase().includes(q) || l.date.includes(q);
+        });
+      } else {
+        idxs = rangeIdx(...groupRange(pickerGroup));
+      }
+      $('pickerGrid').innerHTML = idxs.length
+        ? idxs.map(lessonCardHtml).join('')
+        : '<div class="col-span-full text-center text-sm text-slate-400 py-8">找不到符合的課文 🙈</div>';
+
+      document.querySelectorAll('#lessonPicker .pk-item').forEach(b => b.onclick = () => { closePicker(); selectLesson(+b.dataset.lidx); });
+      document.querySelectorAll('#lessonPicker .pk-group').forEach(b => b.onclick = () => { pickerGroup = +b.dataset.g; renderPicker(); $('pickerGrid').scrollTop = 0; });
+    }
+
+    function openPicker() {
+      pickerGroup = Math.floor(curLessonIdx / GROUP_SIZE);
+      $('pickerSearch').value = '';
+      renderPicker();
+      $('lessonPicker').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+      $('pickerGrid').querySelector('.pk-current')?.scrollIntoView({ block: 'nearest' });
+    }
+    function closePicker() {
+      $('lessonPicker').classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+    $('lessonPickerBtn').onclick = openPicker;
+    $('pickerClose').onclick = closePicker;
+    $('pickerBackdrop').onclick = closePicker;
+    $('pickerSearch').oninput = renderPicker;
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('lessonPicker').classList.contains('hidden')) closePicker(); });
 
     function selectLesson(idx) {
       stopTTS();
       curLessonIdx = idx;
       const L = getLesson();
+      // 記住上次學到哪一課 + 最近學過
+      store.lastLessonId = L.id;
+      store.recentLessons = [L.id, ...(store.recentLessons || []).filter(id => id !== L.id)].slice(0, 4);
+      saveStore();
       $('headerSub').textContent = `${L.date} · ${L.subtitle}`;
       cardOrder = L.vocab.map((_, i) => i);
       cardPos = 0;
       curMaker = L.defaultCard || 'dream';
-      renderLessonBar();
+      renderLessonNav();
       renderCard();
       renderRead();
       if (quizScope === 'current') startQuiz();
@@ -795,18 +923,55 @@
         x.classList.toggle('bg-amber-500', on); x.classList.toggle('text-white', on);
       });
       $('customScopeBox').classList.toggle('hidden', quizScope !== 'custom');
-      if (quizScope === 'custom') {
-        $('customScopeBox').innerHTML = LESSONS.map((l, i) => `
-          <label class="flex items-center gap-1 px-2.5 py-1 rounded-lg bg-amber-50 border border-amber-200 cursor-pointer">
-            <input type="checkbox" value="${l.id}" ${customLessonIds.has(l.id) ? 'checked' : ''} class="c-scope accent-amber-500" /> ${l.icon} L${i + 1}
-          </label>`).join('');
-        $('customScopeBox').querySelectorAll('.c-scope').forEach(cb => cb.onchange = () => {
-          cb.checked ? customLessonIds.add(cb.value) : customLessonIds.delete(cb.value);
-          startQuiz();
-        });
-      }
+      if (quizScope === 'custom') renderCustomScope();
       startQuiz();
     });
+
+    // 自選課文：分組 + 全選本組／清除本組
+    function renderCustomScope() {
+      const box = $('customScopeBox');
+      const n = customLessonIds.size;
+      const btn = 'px-2 py-0.5 rounded-lg border font-bold';
+      let html = `
+        <div class="w-full flex flex-wrap items-center justify-between gap-2">
+          <span class="font-bold text-slate-600">已選 <span class="text-amber-700">${n}</span> 課${n ? '' : '（未選時只考目前這課）'}</span>
+          <div class="flex gap-1.5">
+            <button data-cs="all" class="${btn} bg-white border-amber-300 text-amber-800">全選</button>
+            <button data-cs="none" class="${btn} bg-white border-slate-200 text-slate-600">全部清除</button>
+          </div>
+        </div>`;
+      rangeIdx(0, groupCount()).forEach(g => {
+        const idxs = rangeIdx(...groupRange(g));
+        const sel = idxs.filter(i => customLessonIds.has(LESSONS[i].id)).length;
+        html += `
+          <div class="w-full rounded-xl border border-amber-100 bg-amber-50/30 p-2 space-y-1.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-extrabold text-amber-800">${groupLabel(g)} <span class="text-slate-400 font-bold">(${sel}/${idxs.length})</span></span>
+              <div class="flex gap-1">
+                <button data-cs-on="${g}" class="${btn} bg-white border-amber-300 text-amber-800">全選本組</button>
+                <button data-cs-off="${g}" class="${btn} bg-white border-slate-200 text-slate-600">清除本組</button>
+              </div>
+            </div>
+            <div class="flex flex-wrap gap-1.5">
+              ${idxs.map(i => { const l = LESSONS[i]; return `
+                <label title="${l.title}" class="flex items-center gap-1 px-2 py-1 rounded-lg border cursor-pointer ${customLessonIds.has(l.id) ? 'bg-amber-100 border-amber-400' : 'bg-white border-amber-200'}">
+                  <input type="checkbox" value="${l.id}" ${customLessonIds.has(l.id) ? 'checked' : ''} class="c-scope accent-amber-500" /> ${l.icon} L${i + 1}
+                </label>`; }).join('')}
+            </div>
+          </div>`;
+      });
+      box.innerHTML = html;
+
+      const apply = () => { renderCustomScope(); startQuiz(); };
+      box.querySelectorAll('.c-scope').forEach(cb => cb.onchange = () => {
+        cb.checked ? customLessonIds.add(cb.value) : customLessonIds.delete(cb.value);
+        apply();
+      });
+      box.querySelector('[data-cs="all"]').onclick = () => { LESSONS.forEach(l => customLessonIds.add(l.id)); apply(); };
+      box.querySelector('[data-cs="none"]').onclick = () => { customLessonIds.clear(); apply(); };
+      box.querySelectorAll('[data-cs-on]').forEach(b => b.onclick = () => { rangeIdx(...groupRange(+b.dataset.csOn)).forEach(i => customLessonIds.add(LESSONS[i].id)); apply(); });
+      box.querySelectorAll('[data-cs-off]').forEach(b => b.onclick = () => { rangeIdx(...groupRange(+b.dataset.csOff)).forEach(i => customLessonIds.delete(LESSONS[i].id)); apply(); });
+    }
     $('newQuizBtn').onclick = () => startQuiz();
 
     // ===== 4. 趣味延伸：配對遊戲 + 小卡產生器 =====
@@ -985,9 +1150,10 @@
     $('starCount').textContent = store.stars || 0;
     updateRateUI();
     document.querySelector('.scope-btn[data-scope="current"]').classList.add('bg-amber-500', 'text-white');
-    selectLesson(0);
+    const lastIdx = LESSONS.findIndex(l => l.id === store.lastLessonId);
+    selectLesson(lastIdx >= 0 ? lastIdx : 0); // 回到上次學的那一課（selectLesson 內已產生小考）
+    customLessonIds = new Set([getLesson().id]);
     switchTab('cards');
-    startQuiz();
   </script>
 </body>
 </html>
