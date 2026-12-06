@@ -2278,5 +2278,870 @@ window.LESSONS = [
       { a: 'bike', b: '🚲 騎腳踏車' },
       { a: 'have fun', b: '🎉 玩得開心' }
     ]
+  },
+  {
+    id: 'lesson-23',
+    date: '2026/12/06',
+    title: 'The Bookstore',
+    subtitle: '逛逛書店（Written by Sarah Ghusson）',
+    icon: '📚',
+    defaultCard: 'dream',
+    focusQuestion: {
+      en: 'What can you see in a bookstore?',
+      zh: '你在書店裡可以看到什麼呢？'
+    },
+    stanzas: [
+      {
+        title: '第 1 組 · 推門走進書店（P.3-4）',
+        emoji: '🚪🏠',
+        lines: [
+          { en: 'The door.', zh: '這扇門。' },
+          { en: 'The room.', zh: '這個空間（房間）。' }
+        ],
+        rh: ['door', 'room']
+      },
+      {
+        title: '第 2 組 · 書本與店員（P.5-6）',
+        emoji: '📖🧑‍💼',
+        lines: [
+          { en: 'The books.', zh: '這些書本。' },
+          { en: 'The helpers.', zh: '這些小幫手（店員）。' }
+        ],
+        rh: ['books', 'helpers']
+      },
+      {
+        title: '第 3 組 · 椅子與故事（P.7-8）',
+        emoji: '🛋️🐉',
+        lines: [
+          { en: 'The chair.', zh: '這張椅子。' },
+          { en: 'The story.', zh: '這個故事。' }
+        ],
+        rh: ['chair', 'story']
+      },
+      {
+        title: '第 4 組 · 點心與書店（P.9-10）',
+        emoji: '🧁🏪',
+        lines: [
+          { en: 'The snacks.', zh: '這些點心。' },
+          { en: 'The bookstore.', zh: '這間書店。' }
+        ],
+        rh: ['snacks', 'bookstore']
+      }
+    ],
+    connections: [
+      {
+        icon: '🎨',
+        label: 'Writing and Art · 寫作與美術',
+        en: 'What is something else you can see at a bookstore? Draw a picture and label it.',
+        zh: '你在書店裡還可以看到什麼別的東西呢？畫一張圖並標上名稱。'
+      },
+      {
+        icon: '🤝',
+        label: 'Social Studies · 社會探索',
+        en: 'How is a bookstore different from a library? How is it the same? Discuss your ideas with a partner.',
+        zh: '書店和圖書館有什麼不一樣？又有什麼相同的地方？和夥伴討論你的想法。'
+      }
+    ],
+    vocab: [
+      // 核心單字 (Words to Know)
+      { w: 'bookstore', p: 'n. /ˈbʊkstɔːr/', zh: '書店', e: '🏪', core: true, ex: 'What can you see in a bookstore?', exZh: '你在書店裡可以看到什麼呢？' },
+      { w: 'chair', p: 'n. /tʃer/', zh: '椅子', e: '🛋️', core: true, ex: 'We sit on the red chair to read.', exZh: '我們坐在紅色的椅子上看書。' },
+      { w: 'helpers', p: 'n. /ˈhelpərz/', zh: '幫手、店員（複數）', e: '🧑‍💼', core: true, ex: 'The helpers find a good book for us.', exZh: '店員幫我們找了一本好書。' },
+      { w: 'room', p: 'n. /ruːm/', zh: '房間、室內空間', e: '🏠', core: true, ex: 'The room is full of colorful books.', exZh: '這個空間裡擺滿了五顏六色的書。' },
+      { w: 'snacks', p: 'n. /snæks/', zh: '點心、零食（複數）', e: '🧁', core: true, ex: 'We buy sweet snacks at the bookstore.', exZh: '我們在書店買了甜甜的點心。' },
+      { w: 'story', p: 'n. /ˈstɔːri/', zh: '故事', e: '📖', core: true, ex: 'Grandma reads a fun story to me.', exZh: '奶奶唸了一個有趣的故事給我聽。' },
+      // 課文與 Connections 延伸單字
+      { w: 'door', p: 'n. /dɔːr/', zh: '門', e: '🚪', ex: 'Open the red door to go inside.', exZh: '打開紅色的門走進去。' },
+      { w: 'books', p: 'n. /bʊks/', zh: '書本（複數）', e: '📚', ex: 'There are many books on the shelf.', exZh: '書架上有好多書。' },
+      { w: 'library', p: 'n. /ˈlaɪbreri/', zh: '圖書館', e: '🏛️', ex: 'How is a bookstore different from a library?', exZh: '書店和圖書館有什麼不同？' },
+      { w: 'label', p: 'v. /ˈleɪbl/', zh: '標示、貼標籤', e: '🏷️', ex: 'Draw a picture and label it.', exZh: '畫一張圖並標上名稱。' },
+      { w: 'same', p: 'adj. /seɪm/', zh: '相同的', e: '👯', ex: 'How is it the same?', exZh: '它有什麼相同的地方？' },
+      { w: 'discuss', p: 'v. /dɪˈskʌs/', zh: '討論', e: '💬', ex: 'Discuss your ideas with a partner.', exZh: '和夥伴討論你的想法。' },
+      // 主題擴充（書店場景與閱讀）
+      { w: 'shelf', p: 'n. /ʃelf/', zh: '架子、書架', e: '🗄️', ex: 'Put the book back on the shelf.', exZh: '把書放回書架上。' },
+      { w: 'buy', p: 'v. /baɪ/', zh: '買、購買', e: '🛍️', ex: 'You can buy new books at a bookstore.', exZh: '你可以在書店買新書。' },
+      { w: 'borrow', p: 'v. /ˈbɑːroʊ/', zh: '借入', e: '🔄', ex: 'You can borrow books from a library.', exZh: '你可以從圖書館借書。' },
+      { w: 'bag', p: 'n. /bæɡ/', zh: '袋子、提袋', e: '👜', ex: 'She puts the new book in her bag.', exZh: '她把新書放進袋子裡。' },
+      { w: 'cupcake', p: 'n. /ˈkʌpkeɪk/', zh: '杯子蛋糕', e: '🧁', ex: 'The girl holds a pink cupcake.', exZh: '小女孩拿著一個粉紅色的杯子蛋糕。' },
+      { w: 'donut', p: 'n. /ˈdoʊnʌt/', zh: '甜甜圈', e: '🍩', ex: 'There are yummy donuts in the case.', exZh: '櫃子裡有美味的甜甜圈。' },
+      { w: 'table', p: 'n. /ˈteɪbl/', zh: '桌子', e: '🪵', ex: 'Kids sit around the round table.', exZh: '小朋友們圍坐在圓桌旁。' },
+      { w: 'glasses', p: 'n. /ˈɡlæsɪz/', zh: '眼鏡', e: '👓', ex: 'Grandma wears glasses to read.', exZh: '奶奶戴著眼鏡看書。' },
+      { w: 'grandma', p: 'n. /ˈɡrænmɑː/', zh: '奶奶、外婆', e: '👵', ex: 'I go to the bookstore with Grandma.', exZh: '我和奶奶一起去書店。' },
+      { w: 'coat', p: 'n. /koʊt/', zh: '外套、大衣', e: '🧥', ex: 'She wears a bright yellow coat.', exZh: '她穿著一件亮黃色的外套。' },
+      { w: 'quiet', p: 'adj. /ˈkwaɪət/', zh: '安靜的', e: '🤫', ex: 'The bookstore is warm and quiet.', exZh: '書店裡既溫暖又安靜。' },
+      { w: 'castle', p: 'n. /ˈkæsl/', zh: '城堡', e: '🏰', ex: 'There is a white castle in the story.', exZh: '故事裡有一座白色的城堡。' }
+    ],
+    rhymes: [
+      { a: 'door', b: 'store', snd: '/ɔːr/' },
+      { a: 'room', b: 'broom', snd: '/uːm/' },
+      { a: 'book', b: 'look', snd: '/ʊk/' },
+      { a: 'chair', b: 'bear', snd: '/er/' },
+      { a: 'snack', b: 'back', snd: '/æk/' },
+      { a: 'coat', b: 'boat', snd: '/oʊt/' }
+    ],
+    matchMode: {
+      title: '📚 書店探索配對樂',
+      sub: '先點左邊英文單字、再點右邊對應的中文意思配成一對！點英文就會發音喔！',
+      lHdr: '⬅️ 書店裡的事物',
+      rHdr: '➡️ 中文意思'
+    },
+    matchPairs: [
+      { a: 'door', b: '🚪 門' },
+      { a: 'room', b: '🏠 房間／空間' },
+      { a: 'books', b: '📚 書本' },
+      { a: 'helpers', b: '🧑‍💼 店員／幫手' },
+      { a: 'chair', b: '🛋️ 椅子' },
+      { a: 'story', b: '📖 故事' },
+      { a: 'snacks', b: '🧁 點心' },
+      { a: 'bookstore', b: '🏪 書店' }
+    ]
+  },
+  {
+    id: 'lesson-24',
+    date: '2026/12/06',
+    title: 'Christmas Eve',
+    subtitle: '平安夜（Written by Anthony Curran）',
+    icon: '🎄',
+    defaultCard: 'season',
+    focusQuestion: {
+      en: 'What can be seen on Christmas Eve?',
+      zh: '在平安夜可以看到哪些事物呢？'
+    },
+    stanzas: [
+      {
+        title: '第 1 組 · 燈飾與大餐（P.3-4）',
+        emoji: '✨🍽️',
+        lines: [
+          { en: 'The lights.', zh: '這些彩燈。' },
+          { en: 'The meal.', zh: '這頓大餐。' }
+        ],
+        rh: ['lights', 'meal']
+      },
+      {
+        title: '第 2 組 · 蛋酒與聖誕樹（P.5-6）',
+        emoji: '🥛🎄',
+        lines: [
+          { en: 'The eggnog.', zh: '這杯蛋酒。' },
+          { en: 'The tree.', zh: '這棵聖誕樹。' }
+        ],
+        rh: ['eggnog', 'tree']
+      },
+      {
+        title: '第 3 組 · 賀卡與禮物（P.7-8）',
+        emoji: '💌🎁',
+        lines: [
+          { en: 'The cards.', zh: '這些卡片。' },
+          { en: 'The presents.', zh: '這些禮物。' }
+        ],
+        rh: ['cards', 'presents']
+      },
+      {
+        title: '第 4 組 · 聖誕襪與餅乾（P.9-10）',
+        emoji: '🧦🍪',
+        lines: [
+          { en: 'The stockings.', zh: '這些聖誕襪。' },
+          { en: 'The cookies.', zh: '這些餅乾。' }
+        ],
+        rh: ['stockings', 'cookies']
+      }
+    ],
+    connections: [
+      {
+        icon: '🎨',
+        label: 'Writing and Art · 寫作與美術',
+        en: 'Draw and label a picture of your favorite holiday.',
+        zh: '畫一張你最喜歡的節日的圖並標上名稱。'
+      },
+      {
+        icon: '🤝',
+        label: 'Social Studies · 社會探索',
+        en: 'As a class, discuss different winter holidays. How are the holidays the same and different? Share your ideas with a friend.',
+        zh: '全班一起討論不同的冬季節日。這些節日有什麼相同和不同的地方？和朋友分享你的想法。'
+      }
+    ],
+    vocab: [
+      // 核心單字 (Words to Know)
+      { w: 'cookies', p: 'n. /ˈkʊkiz/', zh: '餅乾（複數）', e: '🍪', core: true, ex: 'We leave milk and cookies for Santa.', exZh: '我們留了牛奶和餅乾給聖誕老人。' },
+      { w: 'eggnog', p: 'n. /ˈeɡnɑːɡ/', zh: '蛋酒（聖誕傳統飲品）', e: '🥛', core: true, ex: 'She drinks a glass of sweet eggnog.', exZh: '她喝了一杯甜甜的蛋酒。' },
+      { w: 'lights', p: 'n. /laɪts/', zh: '燈光、彩燈（複數）', e: '✨', core: true, ex: 'The house has bright Christmas lights.', exZh: '房子上有閃亮的聖誕彩燈。' },
+      { w: 'meal', p: 'n. /miːl/', zh: '一餐、大餐', e: '🍽️', core: true, ex: 'The family eats a big meal together.', exZh: '全家人一起享用豐盛的大餐。' },
+      { w: 'presents', p: 'n. /ˈpreznts/', zh: '禮物（複數）', e: '🎁', core: true, ex: 'There are many presents under the tree.', exZh: '聖誕樹下有好多禮物。' },
+      { w: 'stockings', p: 'n. /ˈstɑːkɪŋz/', zh: '聖誕襪（複數）', e: '🧦', core: true, ex: 'Four colorful stockings hang on the wall.', exZh: '牆上掛著四隻五顏六色的聖誕襪。' },
+      // 課文與 Connections 延伸單字
+      { w: 'Christmas Eve', p: 'n. /ˌkrɪsməs ˈiːv/', zh: '平安夜、聖誕夜', e: '🌟', ex: 'What can be seen on Christmas Eve?', exZh: '在平安夜可以看到哪些事物呢？' },
+      { w: 'tree', p: 'n. /triː/', zh: '樹、聖誕樹', e: '🎄', ex: 'We put a gold star on top of the tree.', exZh: '我們在聖誕樹頂端放上一顆金色星星。' },
+      { w: 'cards', p: 'n. /kɑːrdz/', zh: '卡片、賀卡（複數）', e: '💌', ex: 'We put Christmas cards on the table.', exZh: '我們把聖誕卡片擺在桌上。' },
+      { w: 'holiday', p: 'n. /ˈhɑːlədeɪ/', zh: '節日、假日', e: '🎉', ex: 'Draw a picture of your favorite holiday.', exZh: '畫一張你最喜歡的節日的圖。' },
+      { w: 'winter', p: 'n. /ˈwɪntər/', zh: '冬天、冬季', e: '❄️', ex: 'Discuss different winter holidays.', exZh: '討論不同的冬季節日。' },
+      { w: 'favorite', p: 'adj. /ˈfeɪvərɪt/', zh: '最喜歡的', e: '❤️', ex: 'Christmas is my favorite holiday.', exZh: '聖誕節是我最喜歡的節日。' },
+      // 主題擴充（平安夜與聖誕節場景）
+      { w: 'Santa', p: 'n. /ˈsæntə/', zh: '聖誕老人', e: '🎅', ex: 'Santa comes on Christmas Eve.', exZh: '聖誕老人在平安夜到來。' },
+      { w: 'snow', p: 'n. /snoʊ/', zh: '雪、白雪', e: '🌨️', ex: 'White snow covers the roof.', exZh: '白雪覆蓋了屋頂。' },
+      { w: 'snowman', p: 'n. /ˈsnoʊmæn/', zh: '雪人', e: '⛄', ex: 'A snowman stands in front of the house.', exZh: '房子前面站著一個雪人。' },
+      { w: 'candy cane', p: 'n. /ˈkændi keɪn/', zh: '拐杖糖', e: '🍬', ex: 'Red and white candy canes hang on the tree.', exZh: '紅白相間的拐杖糖掛在樹上。' },
+      { w: 'bell', p: 'n. /bel/', zh: '鈴鐺', e: '🔔', ex: 'Listen to the jingling bell!', exZh: '聽聽叮噹響的鈴鐺聲！' },
+      { w: 'ribbon', p: 'n. /ˈrɪbən/', zh: '緞帶', e: '🎀', ex: 'Each present has a pretty ribbon.', exZh: '每個禮物上都有一條漂亮的緞帶。' },
+      { w: 'chimney', p: 'n. /ˈtʃɪmni/', zh: '煙囪', e: '🏠', ex: 'Smoke rises from the chimney.', exZh: '煙從煙囪裡飄出來。' },
+      { w: 'milk', p: 'n. /mɪlk/', zh: '牛奶', e: '🥛', ex: 'There is a glass of milk next to the cookies.', exZh: '餅乾旁邊有一杯牛奶。' },
+      { w: 'candle', p: 'n. /ˈkændl/', zh: '蠟燭', e: '🕯️', ex: 'A warm candle glows on the dinner table.', exZh: '餐桌上點著溫暖發光的蠟燭。' },
+      { w: 'family', p: 'n. /ˈfæməli/', zh: '家人、家庭', e: '👨‍👩‍👧‍👦', ex: 'I love spending Christmas Eve with my family.', exZh: '我喜歡和家人一起度過平安夜。' },
+      { w: 'gift', p: 'n. /ɡɪft/', zh: '禮物（同 present）', e: '🎁', ex: 'This purple box is a special gift.', exZh: '這個紫色的盒子是一份特別的禮物。' },
+      { w: 'merry', p: 'adj. /ˈmeri/', zh: '愉快的、歡樂的', e: '🥳', ex: 'Merry Christmas to everyone!', exZh: '祝大家聖誕快樂！' }
+    ],
+    rhymes: [
+      { a: 'lights', b: 'nights', snd: '/aɪts/' },
+      { a: 'meal', b: 'feel', snd: '/iːl/' },
+      { a: 'tree', b: 'see', snd: '/iː/' },
+      { a: 'cards', b: 'yards', snd: '/ɑːrdz/' },
+      { a: 'snow', b: 'glow', snd: '/oʊ/' },
+      { a: 'bell', b: 'tell', snd: '/el/' }
+    ],
+    matchMode: {
+      title: '🎄 平安夜事物配對樂',
+      sub: '先點左邊英文單字、再點右邊對應的中文意思配成一對！點英文就會發音喔！',
+      lHdr: '⬅️ 平安夜事物',
+      rHdr: '➡️ 中文意思'
+    },
+    matchPairs: [
+      { a: 'lights', b: '✨ 彩燈' },
+      { a: 'meal', b: '🍽️ 大餐' },
+      { a: 'eggnog', b: '🥛 蛋酒' },
+      { a: 'tree', b: '🎄 聖誕樹' },
+      { a: 'cards', b: '💌 賀卡' },
+      { a: 'presents', b: '🎁 禮物' },
+      { a: 'stockings', b: '🧦 聖誕襪' },
+      { a: 'cookies', b: '🍪 餅乾' }
+    ]
+  },
+  {
+    id: 'lesson-25',
+    date: '2026/12/06',
+    title: 'City Street',
+    subtitle: '熱鬧的城市街道',
+    icon: '🏙️',
+    defaultCard: 'hero',
+    focusQuestion: {
+      en: 'What do you see in a city?',
+      zh: '你在城市裡會看到什麼呢？'
+    },
+    stanzas: [
+      {
+        title: '第 1 組 · 階梯與人行道（P.3-4）',
+        emoji: '🪜🚶',
+        lines: [
+          { en: 'The steps.', zh: '這些階梯。' },
+          { en: 'The sidewalk.', zh: '這條人行道。' }
+        ],
+        rh: ['steps', 'sidewalk']
+      },
+      {
+        title: '第 2 組 · 美食與大樓（P.5-6）',
+        emoji: '🌭🏢',
+        lines: [
+          { en: 'The food.', zh: '這些食物。' },
+          { en: 'The buildings.', zh: '這些建築物（大樓）。' }
+        ],
+        rh: ['food', 'buildings']
+      },
+      {
+        title: '第 3 組 · 計程車與公車（P.7-8）',
+        emoji: '🚕🚌',
+        lines: [
+          { en: 'The taxi.', zh: '這輛計程車。' },
+          { en: 'The bus.', zh: '這輛公車。' }
+        ],
+        rh: ['taxi', 'bus']
+      },
+      {
+        title: '第 4 組 · 人群與街道（P.9-10）',
+        emoji: '👥🛣️',
+        lines: [
+          { en: 'The people.', zh: '這些人們。' },
+          { en: 'The street.', zh: '這條街道。' }
+        ],
+        rh: ['people', 'street']
+      }
+    ],
+    connections: [
+      {
+        icon: '🎨',
+        label: 'Writing and Art · 寫作與美術',
+        en: 'Draw a picture of a city you know. Write the name of the city on your picture.',
+        zh: '畫一張你認識的城市的圖，並在圖上寫下這個城市的名字。'
+      },
+      {
+        icon: '🤝',
+        label: 'Social Studies · 社會探索',
+        en: 'What is the difference between a city and a farm? Share your ideas with a partner.',
+        zh: '城市和農場之間有什麼不同呢？和夥伴分享你的想法。'
+      }
+    ],
+    vocab: [
+      // 核心單字 (Words to Know)
+      { w: 'buildings', p: 'n. /ˈbɪldɪŋz/', zh: '建築物、大樓（複數）', e: '🏢', core: true, ex: 'There are tall buildings in the city.', exZh: '城市裡有高聳的大樓。' },
+      { w: 'bus', p: 'n. /bʌs/', zh: '公車、巴士', e: '🚌', core: true, ex: 'People wait for the bus on the street.', exZh: '人們在街上等公車。' },
+      { w: 'city', p: 'n. /ˈsɪti/', zh: '城市', e: '🏙️', core: true, ex: 'What do you see in a city?', exZh: '你在城市裡會看到什麼呢？' },
+      { w: 'food', p: 'n. /fuːd/', zh: '食物、美食', e: '🌭', core: true, ex: 'You can buy yummy food on the street.', exZh: '你可以在街上買到美味的食物。' },
+      { w: 'people', p: 'n. /ˈpiːpl/', zh: '人們', e: '👥', core: true, ex: 'Many people walk in the city.', exZh: '許多人在城市裡走動。' },
+      { w: 'sidewalk', p: 'n. /ˈsaɪdwɔːk/', zh: '人行道', e: '🚶', core: true, ex: 'Walk safely on the sidewalk.', exZh: '安全地走在人行道上。' },
+      { w: 'steps', p: 'n. /steps/', zh: '階梯、台階（複數）', e: '🪜', core: true, ex: 'The orange cat runs down the steps.', exZh: '橘貓跑下階梯。' },
+      { w: 'street', p: 'n. /striːt/', zh: '街道、馬路', e: '🛣️', core: true, ex: 'The city street is very busy.', exZh: '城市街道非常熱鬧。' },
+      { w: 'taxi', p: 'n. /ˈtæksi/', zh: '計程車', e: '🚕', core: true, ex: 'A yellow taxi drives down the street.', exZh: '一輛黃色計程車沿著街道行駛。' },
+      // Connections 與插圖延伸單字
+      { w: 'farm', p: 'n. /fɑːrm/', zh: '農場', e: '🚜', ex: 'A farm is quieter than a city.', exZh: '農場比城市更安靜。' },
+      { w: 'difference', p: 'n. /ˈdɪfrəns/', zh: '差異、不同之處', e: '🔍', ex: 'What is the difference between a city and a farm?', exZh: '城市和農場之間有什麼不同？' },
+      { w: 'hot dog', p: 'n. /ˈhɑːt dɔːɡ/', zh: '熱狗', e: '🌭', ex: 'The food cart sells hot dogs.', exZh: '餐車在賣熱狗。' },
+      { w: 'pretzel', p: 'n. /ˈpretsl/', zh: '蝴蝶餅、椒鹽捲餅', e: '🥨', ex: 'I like to eat a warm pretzel.', exZh: '我喜歡吃熱呼呼的蝴蝶餅。' },
+      { w: 'umbrella', p: 'n. /ʌmˈbrelə/', zh: '雨傘、遮陽傘', e: '⛱️', ex: 'There is a big striped umbrella on the cart.', exZh: '餐車上有一把大條紋遮陽傘。' },
+      { w: 'window', p: 'n. /ˈwɪndoʊ/', zh: '窗戶', e: '🪟', ex: 'The green building has many windows.', exZh: '這棟綠色大樓有許多窗戶。' },
+      { w: 'drum', p: 'n. /drʌm/', zh: '鼓', e: '🥁', ex: 'A man plays the drum on the street.', exZh: '一位男士在街上打鼓。' },
+      // 主題擴充（城市生活與交通）
+      { w: 'sign', p: 'n. /saɪn/', zh: '標誌、招牌', e: '🛑', ex: 'Look at the red street sign.', exZh: '看那個紅色的路標。' },
+      { w: 'driver', p: 'n. /ˈdraɪvər/', zh: '司機、駕駛', e: '🧑‍✈️', ex: 'The taxi driver waves hello.', exZh: '計程車司機揮手打招呼。' },
+      { w: 'busy', p: 'adj. /ˈbɪzi/', zh: '忙碌的、熱鬧的', e: '⚡', ex: 'The city is always busy.', exZh: '城市總是很熱鬧。' },
+      { w: 'loud', p: 'adj. /laʊd/', zh: '大聲的、吵雜的', e: '📢', ex: 'City streets can be very loud.', exZh: '城市的街道有時會很吵雜。' },
+      { w: 'walk', p: 'v. /wɔːk/', zh: '走路、散步', e: '👟', ex: 'We walk our dog on the sidewalk.', exZh: '我們在人行道上遛狗。' },
+      { w: 'shop', p: 'n. /ʃɑːp/', zh: '商店', e: '🏪', ex: 'There is a small shop on the corner.', exZh: '轉角處有一間小商店。' },
+      { w: 'traffic', p: 'n. /ˈtræfɪk/', zh: '交通、車流', e: '🚦', ex: 'Watch out for the traffic!', exZh: '小心來往的車輛！' },
+      { w: 'crosswalk', p: 'n. /ˈkrɔːswɔːk/', zh: '斑馬線、行人穿越道', e: '🚶‍♂️', ex: 'Use the crosswalk to cross the street.', exZh: '過馬路要走斑馬線。' }
+    ],
+    rhymes: [
+      { a: 'street', b: 'feet', snd: '/iːt/' },
+      { a: 'bus', b: 'us', snd: '/ʌs/' },
+      { a: 'walk', b: 'talk', snd: '/ɔːk/' },
+      { a: 'sign', b: 'line', snd: '/aɪn/' },
+      { a: 'shop', b: 'stop', snd: '/ɑːp/' },
+      { a: 'drum', b: 'come', snd: '/ʌm/' }
+    ],
+    matchMode: {
+      title: '🏙️ 城市街道配對樂',
+      sub: '先點左邊英文單字、再點右邊對應的中文意思配成一對！點英文就會發音喔！',
+      lHdr: '⬅️ 城市事物',
+      rHdr: '➡️ 中文意思'
+    },
+    matchPairs: [
+      { a: 'steps', b: '🪜 階梯' },
+      { a: 'sidewalk', b: '🚶 人行道' },
+      { a: 'food', b: '🌭 食物' },
+      { a: 'buildings', b: '🏢 建築物' },
+      { a: 'taxi', b: '🚕 計程車' },
+      { a: 'bus', b: '🚌 公車' },
+      { a: 'people', b: '👥 人們' },
+      { a: 'street', b: '🛣️ 街道' }
+    ]
+  },
+  {
+    id: 'lesson-26',
+    date: '2026/12/06',
+    title: 'The City',
+    subtitle: '熱鬧的大城市',
+    icon: '🌆',
+    defaultCard: 'hero',
+    focusQuestion: {
+      en: 'How would you describe the city in this book?',
+      zh: '你會怎麼形容這本書裡的城市呢？'
+    },
+    stanzas: [
+      {
+        title: '第 1 組 · 街道與汽車（P.3-4）',
+        emoji: '🛣️🚗',
+        lines: [
+          { en: 'The streets.', zh: '這些街道。' },
+          { en: 'The cars.', zh: '這些汽車。' }
+        ],
+        rh: ['streets', 'cars']
+      },
+      {
+        title: '第 2 組 · 公車與商店（P.5-6）',
+        emoji: '🚌🏪',
+        lines: [
+          { en: 'The buses.', zh: '這些公車。' },
+          { en: 'The stores.', zh: '這些商店。' }
+        ],
+        rh: ['buses', 'stores']
+      },
+      {
+        title: '第 3 組 · 公園與高樓（P.7-8）',
+        emoji: '🌳🏢',
+        lines: [
+          { en: 'The park.', zh: '這座公園。' },
+          { en: 'The big buildings.', zh: '這些高大的建築物。' }
+        ],
+        rh: ['park', 'big', 'buildings']
+      },
+      {
+        title: '第 4 組 · 人群與噪音（P.9-10）',
+        emoji: '👥📢',
+        lines: [
+          { en: 'The people.', zh: '這些人們。' },
+          { en: 'The noise.', zh: '這些噪音（吵雜聲）。' }
+        ],
+        rh: ['people', 'noise']
+      }
+    ],
+    vocab: [
+      // 課文核心單字
+      { w: 'city', p: 'n. /ˈsɪti/', zh: '城市', e: '🌆', core: true, ex: 'How would you describe the city?', exZh: '你會怎麼形容這座城市？' },
+      { w: 'streets', p: 'n. /striːts/', zh: '街道（複數）', e: '🛣️', core: true, ex: 'The city has many wide streets.', exZh: '城市裡有許多寬闊的街道。' },
+      { w: 'cars', p: 'n. /kɑːrz/', zh: '汽車（複數）', e: '🚗', core: true, ex: 'Many cars drive on the road.', exZh: '許多汽車在馬路上行駛。' },
+      { w: 'buses', p: 'n. /ˈbʌsɪz/', zh: '公車（複數）', e: '🚌', core: true, ex: 'Yellow and blue buses stop here.', exZh: '黃色和藍色的公車在這裡停靠。' },
+      { w: 'stores', p: 'n. /stɔːrz/', zh: '商店（複數）', e: '🏪', core: true, ex: 'People shop at the stores.', exZh: '人們在商店裡購物。' },
+      { w: 'park', p: 'n. /pɑːrk/', zh: '公園', e: '🌳', core: true, ex: 'Kids like to play in the park.', exZh: '小朋友喜歡在公園裡玩耍。' },
+      { w: 'big', p: 'adj. /bɪɡ/', zh: '大的、高大的', e: '⬆️', core: true, ex: 'Look up at the big buildings.', exZh: '抬頭看看那些高大的建築物。' },
+      { w: 'buildings', p: 'n. /ˈbɪldɪŋz/', zh: '建築物、大樓（複數）', e: '🏢', core: true, ex: 'The big buildings reach the clouds.', exZh: '高大的建築物直達雲端。' },
+      { w: 'people', p: 'n. /ˈpiːpl/', zh: '人們', e: '👥', core: true, ex: 'Lots of people walk past the shop.', exZh: '好多人在商店前走過。' },
+      { w: 'noise', p: 'n. /nɔɪz/', zh: '噪音、吵雜聲', e: '📢', core: true, ex: 'The city has a lot of loud noise.', exZh: '城市裡有好多吵雜的聲音。' },
+      // Focus Question 與插圖延伸單字
+      { w: 'describe', p: 'v. /dɪˈskraɪb/', zh: '形容、描述', e: '💬', ex: 'Describe what you see in the picture.', exZh: '描述你在圖片中看到的東西。' },
+      { w: 'truck', p: 'n. /trʌk/', zh: '卡車', e: '🚚', ex: 'A big truck drives down the street.', exZh: '一輛大卡車沿著街道行駛。' },
+      { w: 'bridge', p: 'n. /brɪdʒ/', zh: '橋樑、高架橋', e: '🌉', ex: 'Cars drive over the high bridge.', exZh: '汽車開過高架橋。' },
+      { w: 'sale', p: 'n. /seɪl/', zh: '特賣、促銷', e: '🏷️', ex: 'The store has a big sale today.', exZh: '這間商店今天有大特賣。' },
+      { w: 'stroller', p: 'n. /ˈstroʊlər/', zh: '嬰兒推車', e: '👶', ex: 'Mom pushes the baby in a stroller.', exZh: '媽媽推著嬰兒車裡的寶寶。' },
+      { w: 'pond', p: 'n. /pɑːnd/', zh: '池塘', e: '🦆', ex: 'Toy boats sail on the park pond.', exZh: '玩具船在公園的池塘上航行。' },
+      { w: 'kite', p: 'n. /kaɪt/', zh: '風箏', e: '🪁', ex: 'A boy flies a kite in the park.', exZh: '一個男孩在公園裡放風箏。' },
+      { w: 'bench', p: 'n. /bentʃ/', zh: '長椅', e: '🪑', ex: 'We can rest on a park bench.', exZh: '我們可以在公園長椅上休息。' },
+      { w: 'phone', p: 'n. /foʊn/', zh: '電話、手機', e: '📱', ex: 'The man talks on his phone.', exZh: '這位男士正在講電話。' },
+      { w: 'wheelchair', p: 'n. /ˈwiːltʃer/', zh: '輪椅', e: '🧑‍🦽', ex: 'The sidewalk is wide for a wheelchair.', exZh: '人行道很寬，方便輪椅通行。' },
+      { w: 'fire truck', p: 'n. /ˈfaɪər trʌk/', zh: '消防車', e: '🚒', ex: 'The red fire truck makes a loud sound.', exZh: '紅色的消防車發出響亮的聲音。' },
+      { w: 'worker', p: 'n. /ˈwɜːrkər/', zh: '工人、工作者', e: '👷', ex: 'The worker fixes the broken street.', exZh: '工人正在修補破損的馬路。' },
+      { w: 'traffic light', p: 'n. /ˈtræfɪk laɪt/', zh: '紅綠燈', e: '🚦', ex: 'Stop when the traffic light is red.', exZh: '紅綠燈變紅燈時要停下來。' },
+      { w: 'smoke', p: 'n. /smoʊk/', zh: '煙、廢氣', e: '💨', ex: 'Gray smoke comes out of the car.', exZh: '汽車排出灰色的煙。' }
+    ],
+    rhymes: [
+      { a: 'cars', b: 'stars', snd: '/ɑːrz/' },
+      { a: 'stores', b: 'doors', snd: '/ɔːrz/' },
+      { a: 'park', b: 'dark', snd: '/ɑːrk/' },
+      { a: 'big', b: 'dig', snd: '/ɪɡ/' },
+      { a: 'noise', b: 'toys', snd: '/ɔɪz/' },
+      { a: 'kite', b: 'light', snd: '/aɪt/' }
+    ],
+    matchMode: {
+      title: '🌆 大城市探索配對樂',
+      sub: '先點左邊英文單字、再點右邊對應的中文意思配成一對！點英文就會發音喔！',
+      lHdr: '⬅️ 城市事物',
+      rHdr: '➡️ 中文意思'
+    },
+    matchPairs: [
+      { a: 'streets', b: '🛣️ 街道' },
+      { a: 'cars', b: '🚗 汽車' },
+      { a: 'buses', b: '🚌 公車' },
+      { a: 'stores', b: '🏪 商店' },
+      { a: 'park', b: '🌳 公園' },
+      { a: 'big buildings', b: '🏢 高樓大廈' },
+      { a: 'people', b: '👥 人們' },
+      { a: 'noise', b: '📢 噪音' }
+    ]
+  },
+  {
+    id: 'lesson-27',
+    date: '2026/12/06',
+    title: 'The Classroom',
+    subtitle: '我們的教室',
+    icon: '🏫',
+    defaultCard: 'dream',
+    focusQuestion: {
+      en: 'What things do you use in a classroom?',
+      zh: '你在教室裡會用到哪些東西呢？'
+    },
+    stanzas: [
+      {
+        title: '第 1 組 · 椅子與書桌（P.3-4）',
+        emoji: '🪑🪵',
+        lines: [
+          { en: 'The chair.', zh: '這張椅子。' },
+          { en: 'The desk.', zh: '這張書桌。' }
+        ],
+        rh: ['chair', 'desk']
+      },
+      {
+        title: '第 2 組 · 書本與紙張（P.5-6）',
+        emoji: '📖📄',
+        lines: [
+          { en: 'The book.', zh: '這本書。' },
+          { en: 'The paper.', zh: '這張紙。' }
+        ],
+        rh: ['book', 'paper']
+      },
+      {
+        title: '第 3 組 · 鉛筆與橡皮擦（P.7-8）',
+        emoji: '✏️🧽',
+        lines: [
+          { en: 'The pencil.', zh: '這支鉛筆。' },
+          { en: 'The eraser.', zh: '這個橡皮擦。' }
+        ],
+        rh: ['pencil', 'eraser']
+      },
+      {
+        title: '第 4 組 · 書包與教室（P.9-10）',
+        emoji: '🎒🏫',
+        lines: [
+          { en: 'The backpack.', zh: '這個書包。' },
+          { en: 'The classroom.', zh: '這間教室。' }
+        ],
+        rh: ['backpack', 'classroom']
+      }
+    ],
+    vocab: [
+      // 課文核心單字
+      { w: 'chair', p: 'n. /tʃer/', zh: '椅子', e: '🪑', core: true, ex: 'Sit on the wooden chair.', exZh: '坐在木頭椅子上。' },
+      { w: 'desk', p: 'n. /desk/', zh: '書桌、課桌', e: '🪵', core: true, ex: 'Put your book on the desk.', exZh: '把你的書放在書桌上。' },
+      { w: 'book', p: 'n. /bʊk/', zh: '書本', e: '📖', core: true, ex: 'The teacher reads a fun book.', exZh: '老師唸了一本有趣的書。' },
+      { w: 'paper', p: 'n. /ˈpeɪpər/', zh: '紙、紙張', e: '📄', core: true, ex: 'Write your name on the paper.', exZh: '在紙上寫下你的名字。' },
+      { w: 'pencil', p: 'n. /ˈpensl/', zh: '鉛筆', e: '✏️', core: true, ex: 'I draw with a yellow pencil.', exZh: '我用黃色鉛筆畫畫。' },
+      { w: 'eraser', p: 'n. /ɪˈreɪsər/', zh: '橡皮擦', e: '🧽', core: true, ex: 'Use the pink eraser to fix it.', exZh: '用粉紅色橡皮擦把它擦掉修改。' },
+      { w: 'backpack', p: 'n. /ˈbækpæk/', zh: '後背包、書包', e: '🎒', core: true, ex: 'My backpack is bright orange.', exZh: '我的書包是亮橘色的。' },
+      { w: 'classroom', p: 'n. /ˈklæsruːm/', zh: '教室', e: '🏫', core: true, ex: 'We learn together in the classroom.', exZh: '我們在教室裡一起學習。' },
+      // Focus Question 與插圖延伸單字
+      { w: 'use', p: 'v. /juːz/', zh: '使用', e: '🛠️', ex: 'What things do you use in a classroom?', exZh: '你在教室裡會用到哪些東西呢？' },
+      { w: 'things', p: 'n. /θɪŋz/', zh: '東西、物品（複數）', e: '📦', ex: 'Put your things in your backpack.', exZh: '把你的東西放進書包裡。' },
+      { w: 'teacher', p: 'n. /ˈtiːtʃər/', zh: '老師', e: '👩‍🏫', ex: 'The teacher shows us a picture book.', exZh: '老師給我們看一本繪本。' },
+      { w: 'student', p: 'n. /ˈstuːdnt/', zh: '學生', e: '🧑‍🎓', ex: 'Every student listens to the story.', exZh: '每位學生都在聽故事。' },
+      { w: 'scissors', p: 'n. /ˈsɪzərz/', zh: '剪刀', e: '✂️', ex: 'There are blue scissors on the desk.', exZh: '書桌上有一把藍色的剪刀。' },
+      { w: 'crayon', p: 'n. /ˈkreɪɑːn/', zh: '蠟筆', e: '🖍️', ex: 'Color the paper with a crayon.', exZh: '用蠟筆在紙上著色。' },
+      { w: 'rug', p: 'n. /rʌɡ/', zh: '地毯', e: '🟦', ex: 'The kids sit on the classroom rug.', exZh: '小朋友們坐在教室的地毯上。' },
+      // 主題擴充（教室與文具）
+      { w: 'board', p: 'n. /bɔːrd/', zh: '黑板、白板', e: '📋', ex: 'Look at the words on the board.', exZh: '看黑板上的單字。' },
+      { w: 'ruler', p: 'n. /ˈruːlər/', zh: '尺', e: '📏', ex: 'Draw a straight line with a ruler.', exZh: '用尺畫一條直線。' },
+      { w: 'glue', p: 'n. /ɡluː/', zh: '膠水', e: '🧴', ex: 'Use glue to stick the paper.', exZh: '用膠水把紙黏起來。' },
+      { w: 'notebook', p: 'n. /ˈnoʊtbʊk/', zh: '筆記本', e: '📓', ex: 'I write new words in my notebook.', exZh: '我在筆記本裡寫下新單字。' },
+      { w: 'pen', p: 'n. /pen/', zh: '原子筆、鋼筆', e: '🖊️', ex: 'The teacher writes with a red pen.', exZh: '老師用紅筆寫字。' },
+      { w: 'marker', p: 'n. /ˈmɑːrkər/', zh: '彩色筆、麥克筆', e: '🖍️', ex: 'Pass me the green marker, please.', exZh: '請把綠色彩色筆遞給我。' },
+      { w: 'clock', p: 'n. /klɑːk/', zh: '時鐘', e: '🕒', ex: 'The clock hangs on the wall.', exZh: '時鐘掛在牆上。' },
+      { w: 'write', p: 'v. /raɪt/', zh: '寫字', e: '✍️', ex: 'I like to write on lined paper.', exZh: '我喜歡在有格線的紙上寫字。' },
+      { w: 'learn', p: 'v. /lɜːrn/', zh: '學習', e: '💡', ex: 'We learn something new every day.', exZh: '我們每天都學習新事物。' }
+    ],
+    rhymes: [
+      { a: 'chair', b: 'bear', snd: '/er/' },
+      { a: 'book', b: 'look', snd: '/ʊk/' },
+      { a: 'room', b: 'broom', snd: '/uːm/' },
+      { a: 'pack', b: 'back', snd: '/æk/' },
+      { a: 'pen', b: 'ten', snd: '/en/' },
+      { a: 'write', b: 'bright', snd: '/aɪt/' }
+    ],
+    matchMode: {
+      title: '🏫 教室物品配對樂',
+      sub: '先點左邊英文單字、再點右邊對應的中文意思配成一對！點英文就會發音喔！',
+      lHdr: '⬅️ 教室物品',
+      rHdr: '➡️ 中文意思'
+    },
+    matchPairs: [
+      { a: 'chair', b: '🪑 椅子' },
+      { a: 'desk', b: '🪵 書桌' },
+      { a: 'book', b: '📖 書本' },
+      { a: 'paper', b: '📄 紙張' },
+      { a: 'pencil', b: '✏️ 鉛筆' },
+      { a: 'eraser', b: '🧽 橡皮擦' },
+      { a: 'backpack', b: '🎒 書包' },
+      { a: 'classroom', b: '🏫 教室' }
+    ]
+  },
+  {
+    id: 'lesson-28',
+    date: '2026/12/06',
+    title: 'Farm Animals',
+    subtitle: '農場裡的動物們',
+    icon: '🐮',
+    defaultCard: 'animal',
+    focusQuestion: {
+      en: 'What animals live on farms?',
+      zh: '有哪些動物住在農場裡呢？'
+    },
+    stanzas: [
+      {
+        title: '第 1 組 · 狗狗與小豬（P.3-4）',
+        emoji: '🐶🐷',
+        lines: [
+          { en: 'The dog.', zh: '這隻狗。' },
+          { en: 'The pig.', zh: '這隻豬。' }
+        ],
+        rh: ['dog', 'pig']
+      },
+      {
+        title: '第 2 組 · 公雞與山羊（P.5-6）',
+        emoji: '🐔🐐',
+        lines: [
+          { en: 'The chicken.', zh: '這隻雞。' },
+          { en: 'The goat.', zh: '這隻山羊。' }
+        ],
+        rh: ['chicken', 'goat']
+      },
+      {
+        title: '第 3 組 · 乳牛與鴨子（P.7-8）',
+        emoji: '🐮🦆',
+        lines: [
+          { en: 'The cow.', zh: '這頭乳牛。' },
+          { en: 'The duck.', zh: '這隻鴨子。' }
+        ],
+        rh: ['cow', 'duck']
+      },
+      {
+        title: '第 4 組 · 綿羊與動物們（P.9-10）',
+        emoji: '🐑🚜',
+        lines: [
+          { en: 'The sheep.', zh: '這隻綿羊。' },
+          { en: 'The animals.', zh: '這些動物們。' }
+        ],
+        rh: ['sheep', 'animals']
+      }
+    ],
+    vocab: [
+      // 課文核心單字
+      { w: 'farm', p: 'n. /fɑːrm/', zh: '農場', e: '🚜', core: true, ex: 'What animals live on farms?', exZh: '有哪些動物住在農場裡呢？' },
+      { w: 'animals', p: 'n. /ˈænɪmlz/', zh: '動物們（複數）', e: '🐾', core: true, ex: 'Many animals live together on the farm.', exZh: '許多動物一起住在農場裡。' },
+      { w: 'dog', p: 'n. /dɔːɡ/', zh: '狗', e: '🐶', core: true, ex: 'The brown dog wags its tail.', exZh: '這隻棕色的狗搖著尾巴。' },
+      { w: 'pig', p: 'n. /pɪɡ/', zh: '豬', e: '🐷', core: true, ex: 'The pink pig sits on the grass.', exZh: '這隻粉紅色的豬坐在草地上。' },
+      { w: 'chicken', p: 'n. /ˈtʃɪkɪn/', zh: '雞', e: '🐔', core: true, ex: 'The chicken pecks on the ground.', exZh: '這隻雞在地上啄食。' },
+      { w: 'goat', p: 'n. /ɡoʊt/', zh: '山羊', e: '🐐', core: true, ex: 'The goat jumps high in the air.', exZh: '這隻山羊跳得高高的。' },
+      { w: 'cow', p: 'n. /kaʊ/', zh: '乳牛、母牛', e: '🐮', core: true, ex: 'The black and white cow eats grass.', exZh: '這頭黑白相間的乳牛正在吃草。' },
+      { w: 'duck', p: 'n. /dʌk/', zh: '鴨子', e: '🦆', core: true, ex: 'The yellow duck flaps its wings.', exZh: '這隻黃色的鴨子拍打著翅膀。' },
+      { w: 'sheep', p: 'n. /ʃiːp/', zh: '綿羊（單複數同形）', e: '🐑', core: true, ex: 'The gray sheep has soft wool.', exZh: '這隻灰色的綿羊有柔軟的毛。' },
+      // Focus Question 與插圖延伸單字
+      { w: 'live', p: 'v. /lɪv/', zh: '居住、生活', e: '🏡', ex: 'Cows and pigs live on a farm.', exZh: '乳牛和豬住在農場裡。' },
+      { w: 'bell', p: 'n. /bel/', zh: '鈴鐺', e: '🔔', ex: 'The cow wears a yellow bell.', exZh: '乳牛脖子上戴著一個黃色鈴鐺。' },
+      { w: 'feather', p: 'n. /ˈfeðər/', zh: '羽毛', e: '🪶', ex: 'A yellow feather falls from the duck.', exZh: '一根黃色的羽毛從鴨子身上掉下來。' },
+      { w: 'horn', p: 'n. /hɔːrn/', zh: '角（動物的角）', e: '🐐', ex: 'The goat has two horns on its head.', exZh: '山羊頭上有兩隻角。' },
+      { w: 'tail', p: 'n. /teɪl/', zh: '尾巴', e: '🐕', ex: 'The pig has a short curly tail.', exZh: '小豬有一條短短捲捲的尾巴。' },
+      // 主題擴充（農場環境與產物）
+      { w: 'barn', p: 'n. /bɑːrn/', zh: '穀倉、牲口棚', e: '🏚️', ex: 'The animals sleep in the red barn.', exZh: '動物們睡在紅色的穀倉裡。' },
+      { w: 'farmer', p: 'n. /ˈfɑːrmər/', zh: '農夫', e: '🧑‍🌾', ex: 'The farmer feeds the farm animals.', exZh: '農夫餵食農場裡的動物。' },
+      { w: 'horse', p: 'n. /hɔːrs/', zh: '馬', e: '🐴', ex: 'A big horse runs across the field.', exZh: '一匹大馬跑過田野。' },
+      { w: 'rooster', p: 'n. /ˈruːstər/', zh: '公雞', e: '🐓', ex: 'The rooster crows in the morning.', exZh: '公雞在早上啼叫。' },
+      { w: 'turkey', p: 'n. /ˈtɜːrki/', zh: '火雞', e: '🦃', ex: 'A turkey also lives on the farm.', exZh: '火雞也住在農場裡。' },
+      { w: 'mud', p: 'n. /mʌd/', zh: '泥巴', e: '🟤', ex: 'Pigs like to play in the mud.', exZh: '豬喜歡在泥巴裡玩耍。' },
+      { w: 'wool', p: 'n. /wʊl/', zh: '羊毛', e: '🧶', ex: 'We get warm wool from sheep.', exZh: '我們從綿羊身上取得溫暖的羊毛。' },
+      { w: 'milk', p: 'n. /mɪlk/', zh: '牛奶', e: '🥛', ex: 'Cows give us fresh milk.', exZh: '乳牛提供給我們新鮮的牛奶。' },
+      { w: 'egg', p: 'n. /eɡ/', zh: '蛋、雞蛋', e: '🥚', ex: 'Chickens lay eggs every day.', exZh: '母雞每天都會下蛋。' },
+      { w: 'fence', p: 'n. /fens/', zh: '圍欄、柵欄', e: '🪵', ex: 'The wooden fence keeps animals safe.', exZh: '木頭圍欄保護動物們的安全。' }
+    ],
+    rhymes: [
+      { a: 'dog', b: 'frog', snd: '/ɔːɡ/' },
+      { a: 'pig', b: 'big', snd: '/ɪɡ/' },
+      { a: 'goat', b: 'boat', snd: '/oʊt/' },
+      { a: 'cow', b: 'now', snd: '/aʊ/' },
+      { a: 'duck', b: 'truck', snd: '/ʌk/' },
+      { a: 'sheep', b: 'sleep', snd: '/iːp/' }
+    ],
+    matchMode: {
+      title: '🐮 農場動物配對樂',
+      sub: '先點左邊英文單字、再點右邊對應的農場動物配成一對！點英文就會發音喔！',
+      lHdr: '⬅️ 英文名稱',
+      rHdr: '➡️ 農場動物'
+    },
+    matchPairs: [
+      { a: 'dog', b: '🐶 狗' },
+      { a: 'pig', b: '🐷 豬' },
+      { a: 'chicken', b: '🐔 雞' },
+      { a: 'goat', b: '🐐 山羊' },
+      { a: 'cow', b: '🐮 乳牛' },
+      { a: 'duck', b: '🦆 鴨子' },
+      { a: 'sheep', b: '🐑 綿羊' },
+      { a: 'animals', b: '🐾 動物們' }
+    ]
+  },
+  {
+    id: 'lesson-29',
+    date: '2026/12/06',
+    title: 'The Coast',
+    subtitle: '美麗的海岸',
+    icon: '🌊',
+    defaultCard: 'season',
+    focusQuestion: {
+      en: 'What can you see at the coast?',
+      zh: '你在海岸邊可以看到什麼呢？'
+    },
+    stanzas: [
+      {
+        title: '第 1 組 · 海洋與海浪（P.3-4）',
+        emoji: '🌊🏄',
+        lines: [
+          { en: 'The ocean.', zh: '這片海洋。' },
+          { en: 'The waves.', zh: '這些海浪。' }
+        ],
+        rh: ['ocean', 'waves']
+      },
+      {
+        title: '第 2 組 · 海灘與岩石（P.5-6）',
+        emoji: '🏖️🪨',
+        lines: [
+          { en: 'The beach.', zh: '這片海灘。' },
+          { en: 'The rocks.', zh: '這些岩石。' }
+        ],
+        rh: ['beach', 'rocks']
+      },
+      {
+        title: '第 3 組 · 懸崖與海鳥（P.7-8）',
+        emoji: '⛰️🕊️',
+        lines: [
+          { en: 'The cliff.', zh: '這座懸崖。' },
+          { en: 'The birds.', zh: '這些鳥兒。' }
+        ],
+        rh: ['cliff', 'birds']
+      },
+      {
+        title: '第 4 組 · 燈塔與海岸（P.9-10）',
+        emoji: '🚨🌅',
+        lines: [
+          { en: 'The lighthouse.', zh: '這座燈塔。' },
+          { en: 'The coast.', zh: '這片海岸。' }
+        ],
+        rh: ['lighthouse', 'coast']
+      }
+    ],
+    vocab: [
+      // 課文核心單字
+      { w: 'ocean', p: 'n. /ˈoʊʃn/', zh: '海洋、大海', e: '🌊', core: true, ex: 'The blue ocean is very big.', exZh: '藍色的海洋非常遼闊。' },
+      { w: 'waves', p: 'n. /weɪvz/', zh: '海浪（複數）', e: '🌊', core: true, ex: 'White waves splash on the sand.', exZh: '白色的海浪拍打在沙灘上。' },
+      { w: 'beach', p: 'n. /biːtʃ/', zh: '海灘、沙灘', e: '🏖️', core: true, ex: 'We walk on the sunny beach.', exZh: '我們在陽光普照的海灘上散步。' },
+      { w: 'rocks', p: 'n. /rɑːks/', zh: '岩石、石頭（複數）', e: '🪨', core: true, ex: 'There are big and small rocks on the sand.', exZh: '沙灘上有大大小小的石頭。' },
+      { w: 'cliff', p: 'n. /klɪf/', zh: '懸崖、峭壁', e: '⛰️', core: true, ex: 'Green grass grows on top of the cliff.', exZh: '懸崖頂端長著綠色的草。' },
+      { w: 'birds', p: 'n. /bɜːrdz/', zh: '鳥兒（複數）', e: '🕊️', core: true, ex: 'White birds fly near the cliff.', exZh: '白色的鳥兒在懸崖附近飛翔。' },
+      { w: 'lighthouse', p: 'n. /ˈlaɪthaʊs/', zh: '燈塔', e: '🗼', core: true, ex: 'The red and white lighthouse shines brightly.', exZh: '紅白相間的燈塔明亮地閃耀著。' },
+      { w: 'coast', p: 'n. /koʊst/', zh: '海岸、海濱', e: '🌅', core: true, ex: 'What can you see at the coast?', exZh: '你在海岸邊可以看到什麼呢？' },
+      // 插圖延伸單字
+      { w: 'sand', p: 'n. /sænd/', zh: '沙、沙子', e: '⏳', ex: 'The warm sand feels soft.', exZh: '溫暖的沙子摸起來軟軟的。' },
+      { w: 'boat', p: 'n. /boʊt/', zh: '小船', e: '🚣', ex: 'A red boat floats on the ocean.', exZh: '一艘紅色小船漂浮在海面上。' },
+      { w: 'shell', p: 'n. /ʃel/', zh: '貝殼', e: '🐚', ex: 'I found a pretty shell on the beach.', exZh: '我在海灘上撿到一個漂亮的貝殼。' },
+      { w: 'starfish', p: 'n. /ˈstɑːrfɪʃ/', zh: '海星', e: '⭐', ex: 'An orange starfish rests on the sand.', exZh: '一隻橘色的海星停在沙灘上。' },
+      { w: 'seagull', p: 'n. /ˈsiːɡʌl/', zh: '海鷗', e: '🐦', ex: 'The seagull flies over the blue water.', exZh: '海鷗飛過藍色的海面。' },
+      { w: 'fish', p: 'n. /fɪʃ/', zh: '魚', e: '🐟', ex: 'A little fish jumps out of the waves.', exZh: '一條小魚躍出海浪。' },
+      { w: 'sun', p: 'n. /sʌn/', zh: '太陽', e: '☀️', ex: 'The bright sun shines in the sky.', exZh: '明亮的太陽在天空中閃耀。' },
+      { w: 'cloud', p: 'n. /klaʊd/', zh: '雲朵', e: '☁️', ex: 'White clouds float above the lighthouse.', exZh: '白色的雲朵飄在燈塔上方。' },
+      // 主題擴充（海邊與自然景觀）
+      { w: 'water', p: 'n. /ˈwɔːtər/', zh: '水、海水', e: '💧', ex: 'The ocean water is cool and salty.', exZh: '海水涼涼鹹鹹的。' },
+      { w: 'sky', p: 'n. /skaɪ/', zh: '天空', e: '🌤️', ex: 'The sky is clear and blue today.', exZh: '今天的天空晴朗蔚藍。' },
+      { w: 'hill', p: 'n. /hɪl/', zh: '小山丘', e: '⛰️', ex: 'The lighthouse stands on a green hill.', exZh: '燈塔矗立在綠色的小山丘上。' },
+      { w: 'shore', p: 'n. /ʃɔːr/', zh: '岸邊、海濱', e: '🏖️', ex: 'Waves roll onto the sandy shore.', exZh: '海浪滾向沙岸。' },
+      { w: 'crab', p: 'n. /kræb/', zh: '螃蟹', e: '🦀', ex: 'A small crab walks sideways on the beach.', exZh: '一隻小螃蟹在海灘上橫著走。' },
+      { w: 'island', p: 'n. /ˈaɪlənd/', zh: '島嶼', e: '🏝️', ex: 'We can see a tiny island far away.', exZh: '我們可以看到遠方有一座小島。' },
+      { w: 'wind', p: 'n. /wɪnd/', zh: '風、海風', e: '💨', ex: 'The cool wind blows at the coast.', exZh: '涼爽的海風在海岸邊吹拂。' },
+      { w: 'splash', p: 'v. /splæʃ/', zh: '濺起水花、拍打', e: '💦', ex: 'The waves splash against the tall cliff.', exZh: '海浪拍打在高聳的懸崖上。' }
+    ],
+    rhymes: [
+      { a: 'coast', b: 'toast', snd: '/oʊst/' },
+      { a: 'waves', b: 'caves', snd: '/eɪvz/' },
+      { a: 'beach', b: 'peach', snd: '/iːtʃ/' },
+      { a: 'rocks', b: 'socks', snd: '/ɑːks/' },
+      { a: 'sand', b: 'hand', snd: '/ænd/' },
+      { a: 'boat', b: 'coat', snd: '/oʊt/' }
+    ],
+    matchMode: {
+      title: '🌊 海岸景觀配對樂',
+      sub: '先點左邊英文單字、再點右邊對應的中文意思配成一對！點英文就會發音喔！',
+      lHdr: '⬅️ 海岸景觀',
+      rHdr: '➡️ 中文意思'
+    },
+    matchPairs: [
+      { a: 'ocean', b: '🌊 海洋' },
+      { a: 'waves', b: '🌊 海浪' },
+      { a: 'beach', b: '🏖️ 海灘' },
+      { a: 'rocks', b: '🪨 岩石' },
+      { a: 'cliff', b: '⛰️ 懸崖' },
+      { a: 'birds', b: '🕊️ 鳥兒' },
+      { a: 'lighthouse', b: '🗼 燈塔' },
+      { a: 'coast', b: '🌅 海岸' }
+    ]
+  },
+  {
+    id: 'lesson-30',
+    date: '2026/12/06',
+    title: 'Counting Letters',
+    subtitle: '數數英文字母',
+    icon: '🔤',
+    defaultCard: 'dream',
+    focusQuestion: {
+      en: 'What are letters, and how can we count them?',
+      zh: '什麼是字母？我們要怎麼數它們呢？'
+    },
+    stanzas: [
+      {
+        title: '第 1 組 · 一個與兩個字母（P.3-4）',
+        emoji: '1️⃣2️⃣',
+        lines: [
+          { en: 'One letter.', zh: '一個字母。（I）' },
+          { en: 'Two letters.', zh: '兩個字母。（am）' }
+        ],
+        rh: ['One', 'Two', 'letter', 'letters']
+      },
+      {
+        title: '第 2 組 · 三個與四個字母（P.5-6）',
+        emoji: '3️⃣4️⃣',
+        lines: [
+          { en: 'Three letters.', zh: '三個字母。（fun）' },
+          { en: 'Four letters.', zh: '四個字母。（kind）' }
+        ],
+        rh: ['Three', 'Four', 'letters']
+      },
+      {
+        title: '第 3 組 · 五個與六個字母（P.7-8）',
+        emoji: '5️⃣6️⃣',
+        lines: [
+          { en: 'Five letters.', zh: '五個字母。（smart）' },
+          { en: 'Six letters.', zh: '六個字母。（polite）' }
+        ],
+        rh: ['Five', 'Six', 'letters']
+      },
+      {
+        title: '第 4 組 · 七個字母與七個好字（P.9-10）',
+        emoji: '7️⃣🌟',
+        lines: [
+          { en: 'Seven letters.', zh: '七個字母。（helpful）' },
+          { en: 'Seven great words!', zh: '七個超棒的單字！（I, am, fun, kind, smart, polite, helpful）' }
+        ],
+        rh: ['Seven', 'letters', 'great', 'words']
+      }
+    ],
+    vocab: [
+      // 課文與圖片核心單字
+      { w: 'letter', p: 'n. /ˈletər/', zh: '字母', e: '🔤', core: true, ex: 'What are letters, and how can we count them?', exZh: '什麼是字母？我們要怎麼數它們呢？' },
+      { w: 'word', p: 'n. /wɜːrd/', zh: '單字、字詞', e: '📝', core: true, ex: 'Seven great words!', exZh: '七個超棒的單字！' },
+      { w: 'count', p: 'v. /kaʊnt/', zh: '數數、計算', e: '🔢', core: true, ex: 'Let us count the letters in this word.', exZh: '讓我們一起數這個單字有幾個字母。' },
+      { w: 'great', p: 'adj. /ɡreɪt/', zh: '很棒的、極好的', e: '🌟', core: true, ex: 'You did a great job!', exZh: '你做得太棒了！' },
+      { w: 'fun', p: 'adj. /fʌn/', zh: '有趣的、好玩的', e: '🎳', core: true, ex: 'The word fun has three letters.', exZh: 'fun 這個字有三個字母。' },
+      { w: 'kind', p: 'adj. /kaɪnd/', zh: '善良的、親切的', e: '🐶', core: true, ex: 'The boy is kind to the puppy.', exZh: '這個男孩對小狗很親切。' },
+      { w: 'smart', p: 'adj. /smɑːrt/', zh: '聰明的', e: '💡', core: true, ex: 'She is very smart in class.', exZh: '她在課堂上非常聰明。' },
+      { w: 'polite', p: 'adj. /pəˈlaɪt/', zh: '有禮貌的', e: '🍵', core: true, ex: 'It is polite to pour tea for Grandpa.', exZh: '幫爺爺倒茶是很有禮貌的行為。' },
+      { w: 'helpful', p: 'adj. /ˈhelpfl/', zh: '樂於助人的、有幫助的', e: '🤝', core: true, ex: 'He is helpful in the kitchen.', exZh: '他在廚房裡很樂於幫忙。' },
+      // 課文數字單字
+      { w: 'one', p: 'num. /wʌn/', zh: '一', e: '1️⃣', ex: 'The word I has one letter.', exZh: 'I 這個字有一個字母。' },
+      { w: 'two', p: 'num. /tuː/', zh: '二', e: '2️⃣', ex: 'The word am has two letters.', exZh: 'am 這個字有兩個字母。' },
+      { w: 'three', p: 'num. /θriː/', zh: '三', e: '3️⃣', ex: 'Count three letters: f, u, n.', exZh: '數三個字母：f、u、n。' },
+      { w: 'four', p: 'num. /fɔːr/', zh: '四', e: '4️⃣', ex: 'The word kind has four letters.', exZh: 'kind 這個字有四個字母。' },
+      { w: 'five', p: 'num. /faɪv/', zh: '五', e: '5️⃣', ex: 'The word smart has five letters.', exZh: 'smart 這個字有五個字母。' },
+      { w: 'six', p: 'num. /sɪks/', zh: '六', e: '6️⃣', ex: 'The word polite has six letters.', exZh: 'polite 這個字有六個字母。' },
+      { w: 'seven', p: 'num. /ˈsevn/', zh: '七', e: '7️⃣', ex: 'The word helpful has seven letters.', exZh: 'helpful 這個字有七個字母。' },
+      // 主題擴充（字母拼讀與好品格）
+      { w: 'alphabet', p: 'n. /ˈælfəbet/', zh: '字母表（A到Z）', e: '🔡', ex: 'There are 26 letters in the alphabet.', exZh: '英文字母表有 26 個字母。' },
+      { w: 'spell', p: 'v. /spel/', zh: '拼寫、拼字', e: '✍️', ex: 'Can you spell your name?', exZh: '你會拼你的名字嗎？' },
+      { w: 'brave', p: 'adj. /breɪv/', zh: '勇敢的', e: '🦁', ex: 'Be brave and try new things.', exZh: '勇敢一點，嘗試新事物。' },
+      { w: 'friendly', p: 'adj. /ˈfrendli/', zh: '友善的', e: '😊', ex: 'A friendly smile makes people happy.', exZh: '友善的微笑讓人開心。' },
+      { w: 'honest', p: 'adj. /ˈɑːnɪst/', zh: '誠實的', e: '💎', ex: 'Always be honest with your family.', exZh: '對家人要永遠保持誠實。' },
+      { w: 'gentle', p: 'adj. /ˈdʒentl/', zh: '溫柔的、輕柔的', e: '🕊️', ex: 'Be gentle when you pet the dog.', exZh: '摸狗狗的時候要溫柔。' },
+      { w: 'share', p: 'v. /ʃer/', zh: '分享', e: '🎁', ex: 'Kind friends like to share toys.', exZh: '善良的朋友喜歡分享玩具。' },
+      { w: 'proud', p: 'adj. /praʊd/', zh: '驕傲的、自豪的', e: '🏆', ex: 'I am proud of who I am!', exZh: '我為自己感到驕傲！' }
+    ],
+    rhymes: [
+      { a: 'fun', b: 'sun', snd: '/ʌn/' },
+      { a: 'kind', b: 'find', snd: '/aɪnd/' },
+      { a: 'smart', b: 'start', snd: '/ɑːrt/' },
+      { a: 'great', b: 'late', snd: '/eɪt/' },
+      { a: 'word', b: 'bird', snd: '/ɜːrd/' },
+      { a: 'six', b: 'mix', snd: '/ɪks/' }
+    ],
+    matchMode: {
+      title: '🔤 字母與好品格配對樂',
+      sub: '先點左邊英文單字、再點右邊對應的中文意思與字母數配成一對！點英文就會發音喔！',
+      lHdr: '⬅️ 英文單字',
+      rHdr: '➡️ 中文與字母數'
+    },
+    matchPairs: [
+      { a: 'I', b: '🙋 我（1個字母）' },
+      { a: 'am', b: '✨ 是（2個字母）' },
+      { a: 'fun', b: '🎳 有趣的（3個字母）' },
+      { a: 'kind', b: '🐶 善良的（4個字母）' },
+      { a: 'smart', b: '💡 聰明的（5個字母）' },
+      { a: 'polite', b: '🍵 有禮貌的（6個字母）' },
+      { a: 'helpful', b: '🤝 樂於助人的（7個字母）' },
+      { a: 'great', b: '🌟 很棒的' }
+    ]
   }
 ];
