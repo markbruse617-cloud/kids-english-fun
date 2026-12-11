@@ -3702,5 +3702,131 @@ window.LESSONS = [
       { a: 'mask', b: '🎭 面具' },
       { a: 'raincoat', b: '🧥 雨衣' }
     ]
+  },
+    {
+    id: 'lesson-36',
+    date: '2026/12/11',
+    title: 'Food Trucks',
+    subtitle: '街頭美食餐車',
+    icon: '🚚',
+    defaultCard: 'hero',
+    focusQuestion: {
+      en: 'Why are food trucks popular?',
+      zh: '為什麼美食餐車這麼受歡迎呢？'
+    },
+    stanzas: [
+      {
+        title: '第 1 組 · 行動廚房（P.3-4）',
+        emoji: '🚚🍳',
+        lines: [
+          { en: 'Food trucks are trucks where people make and sell food.', zh: '美食餐車就是人們在車上製作並販售食物的卡車。' },
+          { en: 'Each food truck has a kitchen inside.', zh: '每一輛美食餐車裡面都有一個廚房。' }
+        ],
+        rh: ['trucks', 'sell', 'kitchen', 'inside']
+      },
+      {
+        title: '第 2 組 · 炸魚薯條、烤肉、炸雞與披薩（P.5-6）',
+        emoji: '🍗🍕',
+        lines: [
+          { en: 'This food truck sells fish and chips. This food truck sells barbecue.', zh: '這輛餐車賣炸魚薯條。這輛餐車賣美式烤肉。' },
+          { en: 'This food truck sells chicken. This food truck sells pizza.', zh: '這輛餐車賣炸雞。這輛餐車賣披薩。' }
+        ],
+        rh: ['fish', 'chips', 'barbecue', 'chicken', 'pizza']
+      },
+      {
+        title: '第 3 組 · 異國料理與美式經典（P.7-8）',
+        emoji: '🍛🌭',
+        lines: [
+          { en: 'This food truck sells Indian food. This food truck sells Japanese food.', zh: '這輛餐車賣印度料理。這輛餐車賣日本料理。' },
+          { en: 'This food truck sells hot dogs. This food truck sells grilled cheese sandwiches.', zh: '這輛餐車賣熱狗。這輛餐車賣烤起司三明治。' }
+        ],
+        rh: ['Indian', 'Japanese', 'hot dogs', 'cheese']
+      },
+      {
+        title: '第 4 組 · 海鮮、塔可、豬肋排與漢堡（P.9-10）',
+        emoji: '🌮🍔',
+        lines: [
+          { en: 'This food truck sells seafood. This food truck sells tacos.', zh: '這輛餐車賣海鮮。這輛餐車賣墨西哥塔可餅。' },
+          { en: 'This food truck sells ribs. This food truck sells hamburgers.', zh: '這輛餐車賣烤豬肋排。這輛餐車賣漢堡。' }
+        ],
+        rh: ['seafood', 'tacos', 'ribs', 'hamburgers']
+      },
+      {
+        title: '第 5 組 · 追隨人潮的美味（P.11-12）',
+        emoji: '👥😋',
+        lines: [
+          { en: 'Food trucks go wherever there are crowds of people.', zh: '哪裡有人潮，美食餐車就會開去哪裡。' },
+          { en: 'The food can taste really good!', zh: '這些食物嚐起來真的非常美味！' }
+        ],
+        rh: ['wherever', 'crowds', 'taste', 'good']
+      }
+    ],
+    connections: [
+      {
+        icon: '✍️',
+        label: 'Writing · 寫作比較',
+        en: 'How are food trucks the same and different from restaurants? Write your ideas on a Venn diagram.',
+        zh: '美食餐車和一般餐廳有什麼相同與不同的地方？把你的想法寫在文氏圖（Venn diagram）上。'
+      },
+      {
+        icon: '🎨',
+        label: 'Art · 美術設計',
+        en: 'Pretend you own a food truck. Make a poster showing your truck and a menu of the food you serve.',
+        zh: '假裝你擁有一輛美食餐車。製作一張海報，畫出你的餐車以及你提供的美食菜單。'
+      }
+    ],
+    vocab: [
+      // 核心單字 (Words to Know)
+      { w: 'barbecue', p: 'n. /ˈbɑːrbɪkjuː/', zh: '烤肉、美式燒烤', e: '🍖', core: true, ex: 'This food truck sells barbecue.', exZh: '這輛美食餐車賣美式烤肉。' },
+      { w: 'crowds', p: 'n. /kraʊdz/', zh: '人群、人潮（複數）', e: '👥', core: true, ex: 'Food trucks go wherever there are crowds of people.', exZh: '哪裡有人潮，美食餐車就去哪裡。' },
+      { w: 'kitchen', p: 'n. /ˈkɪtʃɪn/', zh: '廚房', e: '🍳', core: true, ex: 'Each food truck has a kitchen inside.', exZh: '每輛美食餐車裡面都有一個廚房。' },
+      { w: 'seafood', p: 'n. /ˈsiːfuːd/', zh: '海鮮', e: '🦞', core: true, ex: 'This food truck sells seafood.', exZh: '這輛美食餐車賣海鮮。' },
+      { w: 'tacos', p: 'n. /ˈtɑːkoʊz/', zh: '墨西哥塔可餅（複數）', e: '🌮', core: true, ex: 'This food truck sells tacos.', exZh: '這輛美食餐車賣墨西哥塔可餅。' },
+      { w: 'taste', p: 'v. /teɪst/', zh: '嚐起來、品嚐', e: '😋', core: true, ex: 'The food can taste really good!', exZh: '這些食物嚐起來真的非常美味！' },
+      // 課文美食與重點單字
+      { w: 'food truck', p: 'n. /ˈfuːd trʌk/', zh: '美食餐車', e: '🚚', ex: 'Food trucks are trucks where people make and sell food.', exZh: '美食餐車是人們製作並販售食物的卡車。' },
+      { w: 'sell', p: 'v. /sel/', zh: '賣、販售', e: '💰', ex: 'They make and sell fresh food every day.', exZh: '他們每天製作並販售新鮮食物。' },
+      { w: 'fish and chips', p: 'n. /ˌfɪʃ ən ˈtʃɪps/', zh: '炸魚薯條', e: '🍟', ex: 'This food truck sells fish and chips.', exZh: '這輛美食餐車賣炸魚薯條。' },
+      { w: 'chicken', p: 'n. /ˈtʃɪkɪn/', zh: '雞肉、炸雞', e: '🍗', ex: 'This food truck sells crispy chicken.', exZh: '這輛美食餐車賣酥脆的炸雞。' },
+      { w: 'pizza', p: 'n. /ˈpiːtsə/', zh: '披薩', e: '🍕', ex: 'This food truck sells hot pizza.', exZh: '這輛美食餐車賣熱騰騰的披薩。' },
+      { w: 'Indian', p: 'adj. /ˈɪndiən/', zh: '印度的', e: '🍛', ex: 'This food truck sells Indian food.', exZh: '這輛美食餐車賣印度料理。' },
+      { w: 'Japanese', p: 'adj. /ˌdʒæpəˈniːz/', zh: '日本的', e: '🍣', ex: 'This food truck sells Japanese food.', exZh: '這輛美食餐車賣日本料理。' },
+      { w: 'hot dog', p: 'n. /ˈhɑːt dɔːɡ/', zh: '熱狗', e: '🌭', ex: 'This food truck sells hot dogs.', exZh: '這輛美食餐車賣熱狗。' },
+      { w: 'grilled cheese', p: 'n. /ˌɡrɪld ˈtʃiːz/', zh: '烤起司（三明治）', e: '🥪', ex: 'This food truck sells grilled cheese sandwiches.', exZh: '這輛美食餐車賣烤起司三明治。' },
+      { w: 'ribs', p: 'n. /rɪbz/', zh: '豬肋排（複數）', e: '🍖', ex: 'This food truck sells ribs.', exZh: '這輛美食餐車賣烤豬肋排。' },
+      { w: 'hamburger', p: 'n. /ˈhæmbɜːrɡər/', zh: '漢堡', e: '🍔', ex: 'This food truck sells hamburgers.', exZh: '這輛美食餐車賣漢堡。' },
+      { w: 'popular', p: 'adj. /ˈpɑːpjələr/', zh: '受歡迎的、熱門的', e: '⭐', ex: 'Why are food trucks popular?', exZh: '為什麼美食餐車這麼受歡迎？' },
+      { w: 'inside', p: 'adv. /ˌɪnˈsaɪd/', zh: '在裡面', e: '🚪', ex: 'Cooks work inside the food truck.', exZh: '廚師在美食餐車裡面工作。' },
+      { w: 'wherever', p: 'conj. /werˈevər/', zh: '無論在哪裡', e: '📍', ex: 'Food trucks can drive wherever people gather.', exZh: '人們聚集在哪裡，餐車就能開去哪裡。' },
+      // Connections 延伸單字
+      { w: 'restaurant', p: 'n. /ˈrestrɑːnt/', zh: '餐廳', e: '🍽️', ex: 'A food truck is like a restaurant on wheels.', exZh: '美食餐車就像一間裝了輪子的餐廳。' },
+      { w: 'menu', p: 'n. /ˈmenjuː/', zh: '菜單', e: '📋', ex: 'Make a menu of the food you serve.', exZh: '製作一份你提供的美食菜單。' },
+      { w: 'poster', p: 'n. /ˈpoʊstər/', zh: '海報', e: '🖼️', ex: 'Make a poster showing your food truck.', exZh: '製作一張展示你餐車的海報。' },
+      { w: 'serve', p: 'v. /sɜːrv/', zh: '供應、端上（食物）', e: '🧑‍🍳', ex: 'What kind of food would your truck serve?', exZh: '你的餐車會供應哪種食物呢？' }
+    ],
+    rhymes: [
+      { a: 'truck', b: 'duck', snd: '/ʌk/' },
+      { a: 'sell', b: 'bell', snd: '/el/' },
+      { a: 'food', b: 'mood', snd: '/uːd/' },
+      { a: 'taste', b: 'paste', snd: '/eɪst/' },
+      { a: 'chips', b: 'lips', snd: '/ɪps/' },
+      { a: 'crowd', b: 'loud', snd: '/aʊd/' }
+    ],
+    matchMode: {
+      title: '🚚 美食餐車配對樂',
+      sub: '先點左邊英文單字、再點右邊對應的中文意思配成一對！點英文就會發音喔！',
+      lHdr: '⬅️ 餐車與美食',
+      rHdr: '➡️ 中文意思'
+    },
+    matchPairs: [
+      { a: 'barbecue', b: '🍖 美式烤肉' },
+      { a: 'kitchen', b: '🍳 廚房' },
+      { a: 'seafood', b: '🦞 海鮮' },
+      { a: 'tacos', b: '🌮 墨西哥塔可餅' },
+      { a: 'crowds', b: '👥 人潮／人群' },
+      { a: 'fish and chips', b: '🍟 炸魚薯條' },
+      { a: 'ribs', b: '🍖 烤豬肋排' },
+      { a: 'taste', b: '😋 嚐起來' }
+    ]
   }
 ];
