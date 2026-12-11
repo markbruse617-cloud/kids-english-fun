@@ -3828,5 +3828,210 @@ window.LESSONS = [
       { a: 'ribs', b: '🍖 烤豬肋排' },
       { a: 'taste', b: '😋 嚐起來' }
     ]
+  },
+    {
+    id: 'lesson-37',
+    date: '2026/12/11',
+    title: 'Go Animals Go',
+    subtitle: '動物們出發囉',
+    icon: '🚗',
+    defaultCard: 'animal',
+    focusQuestion: {
+      en: 'How do the animals go in this book?',
+      zh: '這本書裡的動物們都是怎麼出發移動的呢？'
+    },
+    stanzas: [
+      {
+        title: '第 1 組 · 乳牛開車與小豬騎車（P.3-4）',
+        emoji: '🐮🐷',
+        lines: [
+          { en: 'The cow is in a car.', zh: '乳牛在汽車裡。' },
+          { en: 'The pig is on a bike.', zh: '小豬在腳踏車上。' }
+        ],
+        rh: ['cow', 'car', 'pig', 'bike']
+      },
+      {
+        title: '第 2 組 · 山羊開船與狗狗搭火車（P.5-6）',
+        emoji: '🐐🐶',
+        lines: [
+          { en: 'The goat is in a boat.', zh: '山羊在船裡。' },
+          { en: 'The dog is on a train.', zh: '狗狗在火車上。' }
+        ],
+        rh: ['goat', 'boat', 'dog', 'train']
+      },
+      {
+        title: '第 3 組 · 小鳥溜冰與鴨子開飛機（P.7-8）',
+        emoji: '🐦🦆',
+        lines: [
+          { en: 'The bird is on skates.', zh: '小鳥穿著溜冰鞋。' },
+          { en: 'The duck is in a plane.', zh: '鴨子在飛機裡。' }
+        ],
+        rh: ['bird', 'skates', 'duck', 'plane']
+      },
+      {
+        title: '第 4 組 · 小貓騎馬與大家出發（P.9-10）',
+        emoji: '🐱🐴',
+        lines: [
+          { en: 'The cat is on a horse.', zh: '小貓在馬背上。' },
+          { en: 'Go animals go.', zh: '動物們出發吧！' }
+        ],
+        rh: ['cat', 'horse', 'animals', 'go']
+      }
+    ],
+    vocab: [
+      // 課文核心單字（動物與交通工具）
+      { w: 'cow', p: 'n. /kaʊ/', zh: '乳牛、母牛', e: '🐮', core: true, ex: 'The cow is in a car.', exZh: '乳牛在汽車裡。' },
+      { w: 'car', p: 'n. /kɑːr/', zh: '汽車', e: '🚗', core: true, ex: 'The cow drives a yellow car.', exZh: '乳牛開著一輛黃色汽車。' },
+      { w: 'pig', p: 'n. /pɪɡ/', zh: '豬', e: '🐷', core: true, ex: 'The pig is on a bike.', exZh: '小豬在腳踏車上。' },
+      { w: 'bike', p: 'n. /baɪk/', zh: '腳踏車', e: '🚲', core: true, ex: 'The pink pig rides an orange bike.', exZh: '粉紅小豬騎著橘色腳踏車。' },
+      { w: 'goat', p: 'n. /ɡoʊt/', zh: '山羊', e: '🐐', core: true, ex: 'The goat is in a boat.', exZh: '山羊在船裡。' },
+      { w: 'boat', p: 'n. /boʊt/', zh: '船、快艇', e: '🚤', core: true, ex: 'The red boat splashes on the water.', exZh: '紅色小船在水面上濺起水花。' },
+      { w: 'dog', p: 'n. /dɔːɡ/', zh: '狗', e: '🐶', core: true, ex: 'The dog is on a train.', exZh: '狗狗在火車上。' },
+      { w: 'train', p: 'n. /treɪn/', zh: '火車', e: '🚂', core: true, ex: 'The red train runs on the tracks.', exZh: '紅色火車在鐵軌上行駛。' },
+      { w: 'bird', p: 'n. /bɜːrd/', zh: '鳥、小鳥', e: '🐦', core: true, ex: 'The bird is on skates.', exZh: '小鳥穿著溜冰鞋。' },
+      { w: 'skates', p: 'n. /skeɪts/', zh: '溜冰鞋（複數）', e: '🛼', core: true, ex: 'The blue bird wears red skates.', exZh: '藍色小鳥穿著紅色溜冰鞋。' },
+      { w: 'duck', p: 'n. /dʌk/', zh: '鴨子', e: '🦆', core: true, ex: 'The duck is in a plane.', exZh: '鴨子在飛機裡。' },
+      { w: 'plane', p: 'n. /pleɪn/', zh: '飛機', e: '✈️', core: true, ex: 'The orange plane flies in the sky.', exZh: '橘色飛機在天空中飛翔。' },
+      { w: 'cat', p: 'n. /kæt/', zh: '貓', e: '🐱', core: true, ex: 'The cat is on a horse.', exZh: '小貓在馬背上。' },
+      { w: 'horse', p: 'n. /hɔːrs/', zh: '馬', e: '🐴', core: true, ex: 'The brown horse runs very fast.', exZh: '棕色的馬跑得非常快。' },
+      { w: 'animals', p: 'n. /ˈænɪmlz/', zh: '動物們（複數）', e: '🐾', core: true, ex: 'Go animals go!', exZh: '動物們出發吧！' },
+      { w: 'go', p: 'v. /ɡoʊ/', zh: '去、前進、出發', e: '🏁', core: true, ex: 'Ready, set, go!', exZh: '預備，起跑！' },
+      // 介系詞與主題擴充單字
+      { w: 'in', p: 'prep. /ɪn/', zh: '在……裡面', e: '📥', ex: 'The cow is in a car.', exZh: '乳牛在汽車裡面。' },
+      { w: 'on', p: 'prep. /ɑːn/', zh: '在……上面', e: '⬆️', ex: 'The pig is on a bike.', exZh: '小豬在腳踏車上面。' },
+      { w: 'drive', p: 'v. /draɪv/', zh: '駕駛、開車', e: '🚘', ex: 'The cow likes to drive fast.', exZh: '乳牛喜歡開快車。' },
+      { w: 'ride', p: 'v. /raɪd/', zh: '騎、搭乘', e: '🏇', ex: 'The cat can ride a horse.', exZh: '小貓會騎馬。' },
+      { w: 'fly', p: 'v. /flaɪ/', zh: '飛、駕駛飛機', e: '☁️', ex: 'The duck flies high in the plane.', exZh: '鴨子開著飛機飛得高高的。' },
+      { w: 'fast', p: 'adv. /fæst/', zh: '快速地', e: '💨', ex: 'All the animals go very fast!', exZh: '所有的動物都前進得好快！' },
+      { w: 'tracks', p: 'n. /træks/', zh: '鐵軌、軌道（複數）', e: '🛤️', ex: 'The train moves along the tracks.', exZh: '火車沿著鐵軌前進。' },
+      { w: 'wheel', p: 'n. /wiːl/', zh: '輪子、方向盤', e: '🛞', ex: 'Cars, bikes, and skates all have wheels.', exZh: '汽車、腳踏車和溜冰鞋都有輪子。' }
+    ],
+    rhymes: [
+      { a: 'goat', b: 'boat', snd: '/oʊt/' },
+      { a: 'train', b: 'plane', snd: '/eɪn/' },
+      { a: 'car', b: 'star', snd: '/ɑːr/' },
+      { a: 'pig', b: 'big', snd: '/ɪɡ/' },
+      { a: 'bike', b: 'like', snd: '/aɪk/' },
+      { a: 'cat', b: 'hat', snd: '/æt/' }
+    ],
+    matchMode: {
+      title: '🚗 動物交通工具配對樂',
+      sub: '先點左邊的小動物、再點右邊牠搭乘的交通工具配成一對！點英文就會發音喔！',
+      lHdr: '⬅️ 小動物',
+      rHdr: '➡️ 交通工具／坐騎'
+    },
+    matchPairs: [
+      { a: 'cow', b: '🚗 汽車 (car)' },
+      { a: 'pig', b: '🚲 腳踏車 (bike)' },
+      { a: 'goat', b: '🚤 小船 (boat)' },
+      { a: 'dog', b: '🚂 火車 (train)' },
+      { a: 'bird', b: '🛼 溜冰鞋 (skates)' },
+      { a: 'duck', b: '✈️ 飛機 (plane)' },
+      { a: 'cat', b: '🐴 馬 (horse)' },
+      { a: 'animals', b: '🐾 動物們' }
+    ]
+  },
+    {
+    id: 'lesson-38',
+    date: '2026/12/11',
+    title: 'I Can Be',
+    subtitle: '我可以像各種動物一樣',
+    icon: '🦁',
+    defaultCard: 'animal',
+    focusQuestion: {
+      en: 'What animals does the girl compare herself to, and how is she like them?',
+      zh: '小女孩把自己比喻成哪些動物？她和牠們有什麼相似之處呢？'
+    },
+    stanzas: [
+      {
+        title: '第 1 組 · 像獅子一樣大聲（P.3-4）',
+        emoji: '💭🦁',
+        lines: [
+          { en: 'I can be like many things.', zh: '我可以像許多不同的事物一樣。' },
+          { en: 'I can be as loud as a lion.', zh: '我可以像獅子一樣大聲。' }
+        ],
+        rh: ['like', 'many', 'loud', 'lion']
+      },
+      {
+        title: '第 2 組 · 像蛇一樣安靜、像孔雀一樣驕傲（P.5-6）',
+        emoji: '🐍🦚',
+        lines: [
+          { en: 'I can be as silent as a snake.', zh: '我可以像蛇一樣安靜無聲。' },
+          { en: 'I can be as proud as a peacock.', zh: '我可以像孔雀一樣驕傲。' }
+        ],
+        rh: ['silent', 'snake', 'proud', 'peacock']
+      },
+      {
+        title: '第 3 組 · 像老鼠一樣溫順、像獵豹一樣快（P.7-8）',
+        emoji: '🐭🐆',
+        lines: [
+          { en: 'I can be as meek as a mouse.', zh: '我可以像小老鼠一樣溫順安靜。' },
+          { en: 'I can be as fast as a cheetah.', zh: '我可以像獵豹一樣快。' }
+        ],
+        rh: ['meek', 'mouse', 'fast', 'cheetah']
+      },
+      {
+        title: '第 4 組 · 像蛞蝓一樣慢，也能做自己（P.9-10）',
+        emoji: '🐌🌟',
+        lines: [
+          { en: 'I can be as slow as a slug.', zh: '我可以像蛞蝓一樣慢。' },
+          { en: 'I can also be just me!', zh: '我也可以就只做我自己！' }
+        ],
+        rh: ['slow', 'slug', 'also', 'me']
+      }
+    ],
+    vocab: [
+      // 課文核心單字（6 組動物與形容詞）
+      { w: 'loud', p: 'adj. /laʊd/', zh: '大聲的、響亮的', e: '📢', core: true, ex: 'I can be as loud as a lion.', exZh: '我可以像獅子一樣大聲。' },
+      { w: 'lion', p: 'n. /ˈlaɪən/', zh: '獅子', e: '🦁', core: true, ex: 'The lion lets out a big roar.', exZh: '獅子發出一聲大吼。' },
+      { w: 'silent', p: 'adj. /ˈsaɪlənt/', zh: '安靜無聲的、寂靜的', e: '🤫', core: true, ex: 'I can be as silent as a snake.', exZh: '我可以像蛇一樣安靜無聲。' },
+      { w: 'snake', p: 'n. /sneɪk/', zh: '蛇', e: '🐍', core: true, ex: 'A snake moves without making a sound.', exZh: '蛇移動時不會發出聲音。' },
+      { w: 'proud', p: 'adj. /praʊd/', zh: '驕傲的、自豪的', e: '🏆', core: true, ex: 'I can be as proud as a peacock.', exZh: '我可以像孔雀一樣驕傲。' },
+      { w: 'peacock', p: 'n. /ˈpiːkɑːk/', zh: '孔雀', e: '🦚', core: true, ex: 'The peacock shows off its pretty feathers.', exZh: '孔雀展示牠漂亮的羽毛。' },
+      { w: 'meek', p: 'adj. /miːk/', zh: '溫順的、文靜的', e: '🌸', core: true, ex: 'I can be as meek as a mouse.', exZh: '我可以像小老鼠一樣溫順。' },
+      { w: 'mouse', p: 'n. /maʊs/', zh: '老鼠、小老鼠', e: '🐭', core: true, ex: 'The little mouse sits quietly in the corner.', exZh: '小老鼠安靜地坐在角落。' },
+      { w: 'fast', p: 'adj. /fæst/', zh: '快速的', e: '⚡', core: true, ex: 'I can be as fast as a cheetah.', exZh: '我可以像獵豹一樣快。' },
+      { w: 'cheetah', p: 'n. /ˈtʃiːtə/', zh: '獵豹', e: '🐆', core: true, ex: 'A cheetah is the fastest animal on land.', exZh: '獵豹是陸地上跑最快的動物。' },
+      { w: 'slow', p: 'adj. /sloʊ/', zh: '緩慢的', e: '🐢', core: true, ex: 'I can be as slow as a slug.', exZh: '我可以像蛞蝓一樣慢。' },
+      { w: 'slug', p: 'n. /slʌɡ/', zh: '蛞蝓（無殼蝸牛）', e: '🐌', core: true, ex: 'A slug crawls slowly across the grass.', exZh: '蛞蝓在草地上慢慢爬行。' },
+      // 課文與插圖延伸單字
+      { w: 'roar', p: 'v. /rɔːr/', zh: '吼叫、咆哮', e: '🗣️', ex: 'Roar like a big lion!', exZh: '像一頭大獅子一樣吼叫！' },
+      { w: 'excellent', p: 'adj. /ˈeksələnt/', zh: '極好的、優秀的', e: '⭐', ex: 'She got an "Excellent!" on her paper.', exZh: '她的作業拿到了「優秀！」。' },
+      { w: 'puzzle', p: 'n. /ˈpʌzl/', zh: '拼圖', e: '🧩', ex: 'She sits on the floor to do a puzzle.', exZh: '她坐在地板上玩拼圖。' },
+      { w: 'many', p: 'adj. /ˈmeni/', zh: '許多的', e: '✨', ex: 'I can be like many things.', exZh: '我可以像許多不同的事物一樣。' },
+      { w: 'also', p: 'adv. /ˈɔːlsoʊ/', zh: '也、同樣地', e: '➕', ex: 'I can also be just me!', exZh: '我也可以就只做我自己！' },
+      { w: 'just', p: 'adv. /dʒʌst/', zh: '就只、正是', e: '🌟', ex: 'It is great to be just me.', exZh: '做自己真是一件很棒的事。' },
+      // 主題擴充（性格特質與動物特徵）
+      { w: 'quiet', p: 'adj. /ˈkwaɪət/', zh: '安靜的', e: '🤫', ex: 'Please be quiet in the bedroom.', exZh: '在臥室裡請保持安靜。' },
+      { w: 'brave', p: 'adj. /breɪv/', zh: '勇敢的', e: '🦸', ex: 'You can be as brave as a lion.', exZh: '你可以像獅子一樣勇敢。' },
+      { w: 'gentle', p: 'adj. /ˈdʒentl/', zh: '溫柔的、輕柔的', e: '🕊️', ex: 'She is gentle with small animals.', exZh: '她對小動物很溫柔。' },
+      { w: 'spots', p: 'n. /spɑːts/', zh: '斑點（複數）', e: '⚫', ex: 'A cheetah has black spots on its fur.', exZh: '獵豹的毛皮上有黑色斑點。' },
+      { w: 'feather', p: 'n. /ˈfeðər/', zh: '羽毛', e: '🪶', ex: 'The peacock has bright green feathers.', exZh: '孔雀有著亮綠色的羽毛。' },
+      { w: 'myself', p: 'pron. /maɪˈself/', zh: '我自己', e: '🙋', ex: 'I am happy being myself.', exZh: '我喜歡做我自己。' }
+    ],
+    rhymes: [
+      { a: 'loud', b: 'proud', snd: '/aʊd/' },
+      { a: 'snake', b: 'cake', snd: '/eɪk/' },
+      { a: 'meek', b: 'week', snd: '/iːk/' },
+      { a: 'mouse', b: 'house', snd: '/aʊs/' },
+      { a: 'fast', b: 'last', snd: '/æst/' },
+      { a: 'slug', b: 'bug', snd: '/ʌɡ/' }
+    ],
+    matchMode: {
+      title: '🦁 動物特質配對樂',
+      sub: '先點左邊的形容詞、再點右邊對應的動物配成一對！點英文就會發音喔！',
+      lHdr: '⬅️ 形容詞／特質',
+      rHdr: '➡️ 對應動物與中文'
+    },
+    matchPairs: [
+      { a: 'loud', b: '🦁 像獅子一樣大聲 (lion)' },
+      { a: 'silent', b: '🐍 像蛇一樣安靜 (snake)' },
+      { a: 'proud', b: '🦚 像孔雀一樣驕傲 (peacock)' },
+      { a: 'meek', b: '🐭 像老鼠一樣溫順 (mouse)' },
+      { a: 'fast', b: '🐆 像獵豹一樣快 (cheetah)' },
+      { a: 'slow', b: '🐌 像蛞蝓一樣慢 (slug)' },
+      { a: 'roar', b: '🗣️ 獅子吼叫' },
+      { a: 'just me', b: '🌟 就做我自己' }
+    ]
   }
 ];
