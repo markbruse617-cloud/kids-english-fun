@@ -4176,5 +4176,224 @@ window.LESSONS = [
       { a: 'criminals', b: '🚔 罪犯' },
       { a: 'chemicals', b: '🧪 化學物質' }
     ]
+  },
+    {
+    id: 'lesson-40',
+    date: '2026/12/18',
+    title: 'Clean, Not Clean',
+    subtitle: '乾淨與不乾淨',
+    icon: '🧼',
+    defaultCard: 'dream',
+    focusQuestion: {
+      en: 'What is the difference between clean and not clean?',
+      zh: '「乾淨」和「不乾淨」之間有什麼差別呢？'
+    },
+    stanzas: [
+      {
+        title: '第 1 組 · 房間的對比（P.3-4）',
+        emoji: '🛏️💥',
+        lines: [
+          { en: 'This room is clean.', zh: '這間房間很乾淨。' },
+          { en: 'This room is not clean.', zh: '這間房間不乾淨。' }
+        ],
+        rh: ['room', 'clean', 'not']
+      },
+      {
+        title: '第 2 組 · 鞋子的對比（P.5-6）',
+        emoji: '👞💩',
+        lines: [
+          { en: 'This shoe is clean.', zh: '這隻鞋子很乾淨。' },
+          { en: 'This shoe is not clean.', zh: '這隻鞋子不乾淨。' }
+        ],
+        rh: ['shoe', 'clean', 'not']
+      },
+      {
+        title: '第 3 組 · 雙手的對比（P.7-8）',
+        emoji: '🧼🍯',
+        lines: [
+          { en: 'This hand is clean.', zh: '這隻手很乾淨。' },
+          { en: 'This hand is not clean.', zh: '這隻手不乾淨。' }
+        ],
+        rh: ['hand', 'clean', 'not']
+      },
+      {
+        title: '第 4 組 · 食物的對比（P.9-10）',
+        emoji: '🍨💧',
+        lines: [
+          { en: 'This food is clean.', zh: '這份食物很乾淨。' },
+          { en: 'This food is not clean.', zh: '這份食物不乾淨。' }
+        ],
+        rh: ['food', 'clean', 'not']
+      }
+    ],
+    connections: [
+      {
+        icon: '🎨',
+        label: 'Writing and Art · 寫作與美術',
+        en: 'Write two new pages for the book. Use the pattern from the book. Draw a picture for each page.',
+        zh: '為這本書新寫兩頁內容。使用書中的句型，並為每一頁畫一張插圖。'
+      },
+      {
+        icon: '🩺',
+        label: 'Health · 健康生活',
+        en: 'When is it important to have clean hands? Share your ideas with a partner.',
+        zh: '什麼時候保持雙手乾淨非常重要呢？和夥伴分享你的想法。'
+      }
+    ],
+    vocab: [
+      // 核心單字 (Words to Know)
+      { w: 'clean', p: 'adj. /kliːn/', zh: '乾淨的、整潔的', e: '✨', core: true, ex: 'This room is clean.', exZh: '這間房間很乾淨。' },
+      { w: 'food', p: 'n. /fuːd/', zh: '食物', e: '🍨', core: true, ex: 'Do not eat food that fell on the ground.', exZh: '不要吃掉在地上的食物。' },
+      { w: 'hand', p: 'n. /hænd/', zh: '手', e: '✋', core: true, ex: 'Wash your hands before you eat.', exZh: '吃飯前要洗手。' },
+      { w: 'not', p: 'adv. /nɑːt/', zh: '不、不是', e: '❌', core: true, ex: 'This shoe is not clean.', exZh: '這隻鞋子不乾淨。' },
+      { w: 'room', p: 'n. /ruːm/', zh: '房間', e: '🛏️', core: true, ex: 'The cats keep their room neat and clean.', exZh: '貓咪們把房間保持得整齊又乾淨。' },
+      { w: 'shoe', p: 'n. /ʃuː/', zh: '鞋子', e: '👞', core: true, ex: 'He shines his shoe until it sparkles.', exZh: '他把鞋子擦得閃閃發亮。' },
+      // Connections 與插圖延伸單字
+      { w: 'dirty', p: 'adj. /ˈdɜːrti/', zh: '髒的、不乾淨的', e: '💩', ex: 'His shoe got dirty from the mud.', exZh: '他的鞋子沾到泥巴變髒了。' },
+      { w: 'messy', p: 'adj. /ˈmesi/', zh: '凌亂的、雜亂的', e: '🌀', ex: 'The messy room has toys everywhere.', exZh: '凌亂的房間裡到處都是玩具。' },
+      { w: 'neat', p: 'adj. /niːt/', zh: '整齊的、整潔的', e: '🧺', ex: 'A neat room is easy to play in.', exZh: '整齊的房間讓人玩起來很舒服。' },
+      { w: 'soap', p: 'n. /soʊp/', zh: '肥皂、洗手乳', e: '🧼', ex: 'Use soap and water to wash your hands.', exZh: '用肥皂和水洗手。' },
+      { w: 'wash', p: 'v. /wɑːʃ/', zh: '洗、清洗', e: '🚿', ex: 'Little Bear washes his hands at the sink.', exZh: '小熊在洗手台洗手。' },
+      { w: 'sink', p: 'n. /sɪŋk/', zh: '洗手台、水槽', e: '🚰', ex: 'Turn on the water at the sink.', exZh: '打開洗手台的水龍頭。' },
+      { w: 'bubbles', p: 'n. /ˈbʌblz/', zh: '泡泡（複數）', e: '🫧', ex: 'The soap makes lots of white bubbles.', exZh: '肥皂搓出好多白色的泡泡。' },
+      { w: 'mud', p: 'n. /mʌd/', zh: '泥巴、泥濘', e: '🟤', ex: 'Do not track mud into the house!', exZh: '不要把泥巴踩進家裡！' },
+      { w: 'honey', p: 'n. /ˈhʌni/', zh: '蜂蜜', e: '🍯', ex: 'The little bear has sticky honey on his hand.', exZh: '小熊的手上沾滿黏黏的蜂蜜。' },
+      { w: 'sticky', p: 'adj. /ˈstɪki/', zh: '黏黏的', e: '🖐️', ex: 'Honey makes your fingers very sticky.', exZh: '蜂蜜會讓你的手指黏黏的。' },
+      { w: 'ice cream', p: 'n. /ˈaɪs kriːm/', zh: '冰淇淋', e: '🍦', ex: 'The mouse dropped his ice cream on the ground.', exZh: '小老鼠把冰淇淋掉在地上了。' },
+      { w: 'drop', p: 'v. /drɑːp/', zh: '掉落、弄掉', e: '⬇️', ex: 'Be careful not to drop your snack.', exZh: '小心不要把點心弄掉了。' },
+      // 主題擴充（健康衛生與整理）
+      { w: 'shine', p: 'v. /ʃaɪn/', zh: '擦亮、發亮', e: '🌟', ex: 'The donkey helps shine the black shoe.', exZh: '小驢子幫忙把黑皮鞋擦亮。' },
+      { w: 'brush', p: 'n. /brʌʃ/', zh: '刷子', e: '🪥', ex: 'Use a brush to clean off the dust.', exZh: '用刷子把灰塵刷乾淨。' },
+      { w: 'germs', p: 'n. /dʒɜːrmz/', zh: '細菌、病菌（複數）', e: '🦠', ex: 'Washing hands helps wash away germs.', exZh: '洗手有助於把細菌沖掉。' },
+      { w: 'healthy', p: 'adj. /ˈhelθi/', zh: '健康的', e: '💪', ex: 'Clean hands help keep us healthy.', exZh: '乾淨的雙手幫助我們保持健康。' },
+      { w: 'important', p: 'adj. /ɪmˈpɔːrtnt/', zh: '重要的', e: '❗', ex: 'When is it important to have clean hands?', exZh: '什麼時候保持雙手乾淨很重要？' },
+      { w: 'pattern', p: 'n. /ˈpætərn/', zh: '句型、規律、圖案', e: '🔁', ex: 'Use the pattern from the book to write.', exZh: '使用書中的句型來寫作。' }
+    ],
+    rhymes: [
+      { a: 'clean', b: 'green', snd: '/iːn/' },
+      { a: 'room', b: 'broom', snd: '/uːm/' },
+      { a: 'shoe', b: 'blue', snd: '/uː/' },
+      { a: 'hand', b: 'sand', snd: '/ænd/' },
+      { a: 'not', b: 'spot', snd: '/ɑːt/' },
+      { a: 'sink', b: 'pink', snd: '/ɪŋk/' }
+    ],
+    matchMode: {
+      title: '🧼 乾淨與清潔配對樂',
+      sub: '先點左邊英文單字、再點右邊對應的中文意思配成一對！點英文就會發音喔！',
+      lHdr: '⬅️ 英文單字',
+      rHdr: '➡️ 中文意思'
+    },
+    matchPairs: [
+      { a: 'clean', b: '✨ 乾淨的' },
+      { a: 'dirty', b: '💩 髒的' },
+      { a: 'room', b: '🛏️ 房間' },
+      { a: 'shoe', b: '👞 鞋子' },
+      { a: 'hand', b: '✋ 手' },
+      { a: 'food', b: '🍨 食物' },
+      { a: 'soap', b: '🧼 肥皂' },
+      { a: 'wash', b: '🚿 洗／清洗' }
+    ]
+  },
+    {
+    id: 'lesson-41',
+    date: '2026/12/18',
+    title: 'I Read a Book',
+    subtitle: '和家人一起看書',
+    icon: '📖',
+    defaultCard: 'dream',
+    focusQuestion: {
+      en: 'Who does the girl read with in this book?',
+      zh: '這本書裡的小女孩和誰一起看書呢？'
+    },
+    stanzas: [
+      {
+        title: '第 1 組 · 和爸爸媽媽共讀（P.3-4）',
+        emoji: '👩👨',
+        lines: [
+          { en: 'I read with my mom.', zh: '我和媽媽一起看書。' },
+          { en: 'I read with my dad.', zh: '我和爸爸一起看書。' }
+        ],
+        rh: ['read', 'mom', 'dad']
+      },
+      {
+        title: '第 2 組 · 和爺爺奶奶共讀（P.5-6）',
+        emoji: '👵👴',
+        lines: [
+          { en: 'I read with my grandma.', zh: '我和奶奶（外婆）一起看書。' },
+          { en: 'I read with my grandpa.', zh: '我和爺爺（外公）一起看書。' }
+        ],
+        rh: ['read', 'grandma', 'grandpa']
+      },
+      {
+        title: '第 3 組 · 和阿姨與姊妹共讀（P.7-8）',
+        emoji: '👩‍🦰👧',
+        lines: [
+          { en: 'I read with my aunt.', zh: '我和阿姨（姑姑）一起看書。' },
+          { en: 'I read with my sister.', zh: '我和姊姊（妹妹）一起看書。' }
+        ],
+        rh: ['read', 'aunt', 'sister']
+      },
+      {
+        title: '第 4 組 · 和弟弟與狗狗共讀（P.9-10）',
+        emoji: '👦🐶',
+        lines: [
+          { en: 'I read with my brother.', zh: '我和弟弟（哥哥）一起看書。' },
+          { en: 'I read to my dog.', zh: '我唸書給我的狗狗聽。' }
+        ],
+        rh: ['read', 'brother', 'dog']
+      }
+    ],
+    vocab: [
+      // 課文核心單字（閱讀與家庭成員）
+      { w: 'read', p: 'v. /riːd/', zh: '閱讀、唸書', e: '📖', core: true, ex: 'I read a book every day.', exZh: '我每天都看一本書。' },
+      { w: 'book', p: 'n. /bʊk/', zh: '書、書本', e: '📚', core: true, ex: 'She holds a green book about a cat.', exZh: '她拿著一本關於貓咪的綠色書本。' },
+      { w: 'mom', p: 'n. /mɑːm/', zh: '媽媽', e: '👩', core: true, ex: 'I read with my mom at the table.', exZh: '我和媽媽在桌邊一起看書。' },
+      { w: 'dad', p: 'n. /dæd/', zh: '爸爸', e: '👨', core: true, ex: 'I read with my dad under the tree.', exZh: '我和爸爸在樹下一起看書。' },
+      { w: 'grandma', p: 'n. /ˈɡrænmɑː/', zh: '奶奶、外婆', e: '👵', core: true, ex: 'I read with my grandma in the chair.', exZh: '我和奶奶在椅子上一起看書。' },
+      { w: 'grandpa', p: 'n. /ˈɡrænpɑː/', zh: '爺爺、外公', e: '👴', core: true, ex: 'I read with my grandpa on the porch.', exZh: '我和爺爺在門廊一起看書。' },
+      { w: 'aunt', p: 'n. /ænt/', zh: '阿姨、姑姑、伯母', e: '👩‍🦰', core: true, ex: 'I read with my aunt outside.', exZh: '我和阿姨在戶外一起看書。' },
+      { w: 'sister', p: 'n. /ˈsɪstər/', zh: '姊姊、妹妹', e: '👧', core: true, ex: 'I read with my sister on the bed.', exZh: '我和姊姊在床上一起看書。' },
+      { w: 'brother', p: 'n. /ˈbrʌðər/', zh: '哥哥、弟弟', e: '👦', core: true, ex: 'I read with my little brother on the rug.', exZh: '我和小弟弟在地毯上一起看書。' },
+      { w: 'dog', p: 'n. /dɔːɡ/', zh: '狗、狗狗', e: '🐶', core: true, ex: 'I read to my dog.', exZh: '我唸書給我的狗狗聽。' },
+      { w: 'with', p: 'prep. /wɪð/', zh: '和……一起', e: '🤝', core: true, ex: 'It is fun to read with my family.', exZh: '和家人一起看書真有趣。' },
+      { w: 'to', p: 'prep. /tuː/', zh: '給、向（對象）', e: '🗣️', core: true, ex: 'I like to read stories to my dog.', exZh: '我喜歡唸故事給狗狗聽。' },
+      // 插圖與家庭主題擴充單字
+      { w: 'family', p: 'n. /ˈfæməli/', zh: '家人、家庭', e: '👨‍👩‍👧‍👦', ex: 'My family loves reading books together.', exZh: '我們全家都喜歡一起看書。' },
+      { w: 'uncle', p: 'n. /ˈʌŋkl/', zh: '叔叔、舅舅、伯伯', e: '🧔', ex: 'My uncle gave me a new storybook.', exZh: '叔叔送了我一本新的故事書。' },
+      { w: 'cousin', p: 'n. /ˈkʌzn/', zh: '堂／表兄弟姊妹', e: '🧑', ex: 'I read funny comic books with my cousin.', exZh: '我和表哥一起看有趣的漫畫書。' },
+      { w: 'baby', p: 'n. /ˈbeɪbi/', zh: '寶寶、嬰兒', e: '👶', ex: 'The baby points at the pictures.', exZh: '小寶寶指著書上的圖畫。' },
+      { w: 'glasses', p: 'n. /ˈɡlæsɪz/', zh: '眼鏡（複數）', e: '👓', ex: 'The girl wears round glasses to read.', exZh: '小女孩戴著圓框眼鏡看書。' },
+      { w: 'lamp', p: 'n. /læmp/', zh: '檯燈、燈', e: '🛋️', ex: 'Turn on the lamp when you read.', exZh: '看書的時候要把檯燈打開。' },
+      { w: 'bench', p: 'n. /bentʃ/', zh: '長椅', e: '🪑', ex: 'Dad and I sit on the park bench.', exZh: '爸爸和我坐在公園的長椅上。' },
+      { w: 'bed', p: 'n. /bed/', zh: '床', e: '🛏️', ex: 'We read a bedtime story on the bed.', exZh: '我們在床上看睡前故事。' },
+      { w: 'pillow', p: 'n. /ˈpɪloʊ/', zh: '枕頭', e: '🟧', ex: 'There is a soft orange pillow on the bed.', exZh: '床上有一個軟軟的橘色枕頭。' },
+      { w: 'rug', p: 'n. /rʌɡ/', zh: '地毯', e: '🟢', ex: 'They sit on a green round rug.', exZh: '他們坐在綠色的圓地毯上。' },
+      { w: 'story', p: 'n. /ˈstɔːri/', zh: '故事', e: '✨', ex: 'Grandma reads a great story to me.', exZh: '奶奶唸了一個很棒的故事給我聽。' },
+      { w: 'page', p: 'n. /peɪdʒ/', zh: '書頁、頁', e: '📄', ex: 'Turn the page to see what happens next.', exZh: '翻到下一頁看看接下來發生什麼事。' }
+    ],
+    rhymes: [
+      { a: 'read', b: 'feed', snd: '/iːd/' },
+      { a: 'book', b: 'look', snd: '/ʊk/' },
+      { a: 'dad', b: 'glad', snd: '/æd/' },
+      { a: 'dog', b: 'frog', snd: '/ɔːɡ/' },
+      { a: 'bed', b: 'red', snd: '/ed/' },
+      { a: 'rug', b: 'hug', snd: '/ʌɡ/' }
+    ],
+    matchMode: {
+      title: '📖 家人共讀配對樂',
+      sub: '先點左邊英文單字、再點右邊對應的家人與中文配成一對！點英文就會發音喔！',
+      lHdr: '⬅️ 英文稱謂',
+      rHdr: '➡️ 家人與中文'
+    },
+    matchPairs: [
+      { a: 'mom', b: '👩 媽媽' },
+      { a: 'dad', b: '👨 爸爸' },
+      { a: 'grandma', b: '👵 奶奶／外婆' },
+      { a: 'grandpa', b: '👴 爺爺／外公' },
+      { a: 'aunt', b: '👩‍🦰 阿姨／姑姑' },
+      { a: 'sister', b: '👧 姊姊／妹妹' },
+      { a: 'brother', b: '👦 哥哥／弟弟' },
+      { a: 'dog', b: '🐶 狗狗' }
+    ]
   }
 ];
