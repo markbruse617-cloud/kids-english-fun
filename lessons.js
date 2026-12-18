@@ -4033,5 +4033,148 @@ window.LESSONS = [
       { a: 'roar', b: '🗣️ 獅子吼叫' },
       { a: 'just me', b: '🌟 就做我自己' }
     ]
+  },
+    {
+    id: 'lesson-39',
+    date: '2026/12/18',
+    title: 'Dogs at Work',
+    subtitle: '工作犬大集合',
+    icon: '🐕‍🦺',
+    defaultCard: 'animal',
+    focusQuestion: {
+      en: 'How can dogs help people?',
+      zh: '狗狗可以如何幫助人們呢？'
+    },
+    stanzas: [
+      {
+        title: '第 1 組 · 介紹：不只是寵物（P.4）',
+        emoji: '🐾💼',
+        lines: [
+          { en: 'Dogs are not just pets. Some of them have jobs!', zh: '狗狗不只是寵物，牠們當中有些是有工作的！' },
+          { en: 'Dogs learn fast. They hear and smell really well. Dogs can do jobs that people can\'t.', zh: '狗狗學得很快，牠們的聽覺和嗅覺都非常敏銳，能做人類做不到的工作。' }
+        ],
+        rh: ['pets', 'jobs', 'fast', 'smell']
+      },
+      {
+        title: '第 2 組 · 治療犬與服務犬（P.5-7）',
+        emoji: '🩺🐕‍🦺',
+        lines: [
+          { en: 'Some dogs help people feel calm. These dogs are therapy dogs. Therapy dogs can comfort people who are sick.', zh: '有些狗狗能幫助人們感到平靜，這些是治療犬，牠們能安撫生病的人。' },
+          { en: 'Other dogs help people with disabilities. These dogs are service dogs. Some help people who can\'t see or hear well. Others pick up items and pull wheelchairs.', zh: '其他狗狗會幫助身心障礙者，這些是服務犬。有些幫助視力或聽力不好的人，有些會撿起物品和拉輪椅。' },
+          { en: 'Dogs have a great sense of smell. Some can smell when their owner is about to be sick. They warn them to take medicine.', zh: '狗狗有極佳的嗅覺。有些狗狗能聞出主人快要發病了，並提醒他們吃藥。' }
+        ],
+        rh: ['calm', 'comfort', 'disabilities', 'medicine']
+      },
+      {
+        title: '第 3 組 · 搜救犬（P.8-10）',
+        emoji: '🏔️🌊',
+        lines: [
+          { en: 'Some dogs look for lost people. They are search-and-rescue dogs. Some smell the ground to find people.', zh: '有些狗狗負責尋找失蹤的人，牠們是搜救犬。有些會聞地面來找人。' },
+          { en: 'Others smell the air. These dogs find lost hikers. They also find people under buildings that fall down.', zh: '有些則會聞空氣中的氣味，牠們能找到迷路的登山客，也能在倒塌的建築物下找到受困者。' },
+          { en: 'Some search-and-rescue dogs work in the water. They pull people to safety. These dogs need to swim well. Big, strong dogs make good water rescue dogs.', zh: '有些搜救犬在水中工作，把人拉到安全的地方。牠們必須很會游泳，高大強壯的狗很適合當水上救生犬。' }
+        ],
+        rh: ['rescue', 'ground', 'hikers', 'safety']
+      },
+      {
+        title: '第 4 組 · 有趣的工作與偵測犬（P.11-14）',
+        emoji: '✈️🚔',
+        lines: [
+          { en: 'Some dogs do funny jobs. One dog worked at an airport. He chased birds away from planes.', zh: '有些狗狗做著有趣的工作。有一隻狗在機場工作，牠負責把鳥趕離飛機。' },
+          { en: 'Some dogs use their nose to find hidden things. They are detection dogs. Police use these dogs to find criminals.', zh: '有些狗狗用鼻子尋找隱藏的東西，牠們是偵測犬。警察會用這些狗來尋找罪犯。' },
+          { en: 'These dogs smell buildings after a fire. They can smell chemicals. They can tell if someone started a fire on purpose.', zh: '這些狗會在火災後嗅聞建築物，牠們能聞出化學物質，判斷是否有人蓄意縱火。' },
+          { en: 'Some insects eat wood. They ruin buildings by eating them. Detection dogs can find them before they eat too much.', zh: '有些昆蟲會吃木頭，把建築物啃壞。偵測犬能在牠們吃掉太多之前找到牠們。' }
+        ],
+        rh: ['airport', 'detection', 'criminals', 'chemicals']
+      },
+      {
+        title: '第 5 組 · 結語：最棒的工作者（P.15）',
+        emoji: '🏆🐶',
+        lines: [
+          { en: 'Dogs do jobs to help us in many ways. They are smart and friendly.', zh: '狗狗透過許多方式工作來幫助我們，牠們既聰明又友善。' },
+          { en: 'They have strong senses. They are some of the best workers around.', zh: '牠們擁有敏銳的感官，是身邊最優秀的工作者之一。' }
+        ],
+        rh: ['smart', 'friendly', 'senses', 'workers']
+      }
+    ],
+    connections: [
+      {
+        icon: '✍️',
+        label: 'Writing · 寫作練習',
+        en: 'Write a story about a dog that helps someone in your community. Share your story with your class.',
+        zh: '寫一個關於狗狗幫助社區裡某個人的故事，並和全班同學分享你的故事。'
+      },
+      {
+        icon: '🔬',
+        label: 'Science · 科學比較',
+        en: 'Compare two dogs from the book. Organize your ideas using a Venn diagram.',
+        zh: '比較書中的兩種工作犬，並使用文氏圖（Venn diagram）整理你的想法。'
+      }
+    ],
+    vocab: [
+      // 核心單字 (Words to Know & Glossary)
+      { w: 'chemicals', p: 'n. /ˈkemɪklz/', zh: '化學物質（複數）', e: '🧪', core: true, ex: 'Detection dogs can smell chemicals after a fire.', exZh: '偵測犬在火災後能聞出化學物質。' },
+      { w: 'comfort', p: 'v. /ˈkʌmfərt/', zh: '安慰、安撫（使平靜）', e: '💛', core: true, ex: 'Therapy dogs can comfort people who are sick.', exZh: '治療犬能安撫生病的人。' },
+      { w: 'criminals', p: 'n. /ˈkrɪmɪnlz/', zh: '罪犯、違法者（複數）', e: '🚔', core: true, ex: 'Police use detection dogs to find criminals.', exZh: '警察利用偵測犬來尋找罪犯。' },
+      { w: 'detection', p: 'n. /dɪˈtekʃn/', zh: '偵測、察覺', e: '🔍', core: true, ex: 'Detection dogs use their nose to find hidden things.', exZh: '偵測犬用鼻子尋找隱藏的物品。' },
+      { w: 'disabilities', p: 'n. /ˌdɪsəˈbɪlətiz/', zh: '身心障礙（複數）', e: '🧑‍🦽', core: true, ex: 'Service dogs help people with disabilities.', exZh: '服務犬幫助有身心障礙的人。' },
+      { w: 'medicine', p: 'n. /ˈmedɪsn/', zh: '藥物、醫藥', e: '💊', core: true, ex: 'They warn their owner to take medicine.', exZh: '牠們提醒主人要吃藥。' },
+      // 課文各類工作犬
+      { w: 'therapy dog', p: 'n. /ˈθerəpi dɔːɡ/', zh: '治療犬', e: '🩺', ex: 'Therapy dogs help people feel calm.', exZh: '治療犬幫助人們感到平靜。' },
+      { w: 'service dog', p: 'n. /ˈsɜːrvɪs dɔːɡ/', zh: '服務犬', e: '🐕‍🦺', ex: 'A service dog can pick up items.', exZh: '服務犬可以幫忙撿起物品。' },
+      { w: 'guide dog', p: 'n. /ˈɡaɪd dɔːɡ/', zh: '導盲犬', e: '🦮', ex: 'A guide dog helps people who cannot see well.', exZh: '導盲犬幫助視力不好的人。' },
+      { w: 'search-and-rescue', p: 'adj. /ˌsɜːrtʃ ən ˈreskjuː/', zh: '搜尋與救援的', e: '🚨', ex: 'Search-and-rescue dogs look for lost people.', exZh: '搜救犬負責尋找失蹤的人。' },
+      { w: 'police dog', p: 'n. /pəˈliːs dɔːɡ/', zh: '警犬', e: '👮', ex: 'The police dog works closely with officers.', exZh: '警犬與員警密切合作。' },
+      { w: 'sled dog', p: 'n. /sled dɔːɡ/', zh: '雪橇犬', e: '❄️', ex: 'Sled dogs pull sleds across the snow.', exZh: '雪橇犬在雪地上拉雪橇。' },
+      { w: 'herding dog', p: 'n. /ˈhɜːrdɪŋ dɔːɡ/', zh: '牧羊犬', e: '🐑', ex: 'Herding dogs keep the sheep together.', exZh: '牧羊犬會把羊群聚集在一起。' },
+      { w: 'hunting dog', p: 'n. /ˈhʌntɪŋ dɔːɡ/', zh: '獵犬', e: '🌾', ex: 'A hunting dog runs fast across the field.', exZh: '獵犬在田野上飛快地奔跑。' },
+      // 課文重點動詞與形容詞
+      { w: 'calm', p: 'adj. /kɑːm/', zh: '平靜的、冷靜的', e: '😌', ex: 'Petting a dog helps people feel calm.', exZh: '撫摸狗狗有助於讓人感到平靜。' },
+      { w: 'sick', p: 'adj. /sɪk/', zh: '生病的、不舒服的', e: '🤒', ex: 'Some dogs can smell when their owner is about to be sick.', exZh: '有些狗狗能聞出主人快要發病了。' },
+      { w: 'warn', p: 'v. /wɔːrn/', zh: '警告、提醒', e: '⚠️', ex: 'Some dogs warn people before they get sick.', exZh: '有些狗狗會在人們發病前發出提醒。' },
+      { w: 'smell', p: 'v. /smel/', zh: '聞、嗅（也作名詞：嗅覺）', e: '👃', ex: 'Dogs hear and smell really well.', exZh: '狗狗的聽覺和嗅覺都非常敏銳。' },
+      { w: 'hear', p: 'v. /hɪr/', zh: '聽見、聽覺', e: '👂', ex: 'Some dogs help people who cannot hear well.', exZh: '有些狗狗幫助聽力不好的人。' },
+      { w: 'pull', p: 'v. /pʊl/', zh: '拉、拖曳', e: '🪢', ex: 'Water rescue dogs pull people to safety.', exZh: '水上救生犬把人拉到安全的地方。' },
+      { w: 'chase', p: 'v. /tʃeɪs/', zh: '追趕、驅趕', e: '🏃', ex: 'He chased birds away from planes.', exZh: '牠把鳥兒從飛機旁趕走。' },
+      { w: 'ruin', p: 'v. /ˈruːɪn/', zh: '毀壞、破壞', e: '🏚️', ex: 'Wood-eating insects can ruin buildings.', exZh: '吃木頭的昆蟲會毀壞建築物。' },
+      { w: 'hidden', p: 'adj. /ˈhɪdn/', zh: '隱藏的', e: '🕵️', ex: 'Dogs use their strong nose to find hidden things.', exZh: '狗狗用靈敏的鼻子尋找隱藏的東西。' },
+      { w: 'strong', p: 'adj. /strɔːŋ/', zh: '強壯的、敏銳的', e: '💪', ex: 'Big, strong dogs make good water rescue dogs.', exZh: '高大強壯的狗很適合當水上救生犬。' },
+      { w: 'obedient', p: 'adj. /oʊˈbiːdiənt/', zh: '服從的、聽話的', e: '🎖️', ex: 'Working dogs are intelligent and obedient.', exZh: '工作犬既聰明又服從指令。' },
+      // 課文與生活延伸名詞
+      { w: 'owner', p: 'n. /ˈoʊnər/', zh: '飼主、主人', e: '🧑', ex: 'A service dog stays close to its owner.', exZh: '服務犬會緊緊待在主人身邊。' },
+      { w: 'hiker', p: 'n. /ˈhaɪkər/', zh: '登山客、健行者', e: '🥾', ex: 'Rescue dogs can find lost hikers in the woods.', exZh: '搜救犬能在樹林裡找到迷路的登山客。' },
+      { w: 'ground', p: 'n. /ɡraʊnd/', zh: '地面、土地', e: '🌱', ex: 'Some dogs smell the ground to find people.', exZh: '有些狗狗會嗅聞地面來找人。' },
+      { w: 'safety', p: 'n. /ˈseɪfti/', zh: '安全', e: '🛟', ex: 'They work hard to bring people to safety.', exZh: '牠們努力工作把人們帶到安全處。' },
+      { w: 'airport', p: 'n. /ˈerpɔːrt/', zh: '機場', e: '✈️', ex: 'Piper worked at an airport chasing birds.', exZh: '派珀在機場工作，負責趕走鳥兒。' },
+      { w: 'purpose', p: 'n. /ˈpɜːrpəs/', zh: '目的（on purpose 故意地）', e: '🔥', ex: 'They can tell if someone started a fire on purpose.', exZh: '牠們能判斷是否有人故意縱火。' },
+      { w: 'insects', p: 'n. /ˈɪnsekts/', zh: '昆蟲（複數）', e: '🪲', ex: 'Some insects eat wood and harm houses.', exZh: '有些昆蟲會吃木頭並破壞房屋。' },
+      { w: 'wheelchair', p: 'n. /ˈwiːltʃer/', zh: '輪椅', e: '🦽', ex: 'Some service dogs help pull wheelchairs.', exZh: '有些服務犬會幫忙拉輪椅。' },
+      { w: 'senses', p: 'n. /ˈsensɪz/', zh: '感官（複數）', e: '✨', ex: 'Dogs have very strong senses of smell and hearing.', exZh: '狗狗擁有非常敏銳的嗅覺與聽覺。' },
+      { w: 'workers', p: 'n. /ˈwɜːrkərz/', zh: '工作者（複數）', e: '👷', ex: 'Working dogs are some of the best workers around.', exZh: '工作犬是身邊最優秀的工作者之一。' },
+      { w: 'community', p: 'n. /kəˈmjuːnəti/', zh: '社區', e: '🏘️', ex: 'Write a story about a dog that helps someone in your community.', exZh: '寫一個關於狗狗幫助社區裡某個人的故事。' }
+    ],
+    rhymes: [
+      { a: 'calm', b: 'palm', snd: '/ɑːm/' },
+      { a: 'fast', b: 'last', snd: '/æst/' },
+      { a: 'smell', b: 'well', snd: '/el/' },
+      { a: 'sick', b: 'pick', snd: '/ɪk/' },
+      { a: 'fire', b: 'wire', snd: '/aɪər/' },
+      { a: 'wood', b: 'good', snd: '/ʊd/' }
+    ],
+    matchMode: {
+      title: '🐕‍🦺 工作犬任務配對樂',
+      sub: '先點左邊英文單字、再點右邊對應的中文意思配成一對！點英文就會發音喔！',
+      lHdr: '⬅️ 英文單字',
+      rHdr: '➡️ 中文意思'
+    },
+    matchPairs: [
+      { a: 'therapy dog', b: '🩺 治療犬' },
+      { a: 'service dog', b: '🐕‍🦺 服務犬' },
+      { a: 'detection', b: '🔍 偵測／察覺' },
+      { a: 'comfort', b: '💛 安慰／安撫' },
+      { a: 'disabilities', b: '🧑‍🦽 身心障礙' },
+      { a: 'medicine', b: '💊 藥物' },
+      { a: 'criminals', b: '🚔 罪犯' },
+      { a: 'chemicals', b: '🧪 化學物質' }
+    ]
   }
 ];
