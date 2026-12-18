@@ -4395,5 +4395,122 @@ window.LESSONS = [
       { a: 'brother', b: '👦 哥哥／弟弟' },
       { a: 'dog', b: '🐶 狗狗' }
     ]
+  },
+    {
+    id: 'lesson-42',
+    date: '2026/12/18',
+    title: 'Easy, Not Easy',
+    subtitle: '簡單與不簡單',
+    icon: '🧩',
+    defaultCard: 'dream',
+    focusQuestion: {
+      en: 'What is the difference between easy and not easy?',
+      zh: '「簡單」和「不簡單」之間有什麼差別呢？'
+    },
+    stanzas: [
+      {
+        title: '第 1 組 · 拼圖的對比（P.3-4）',
+        emoji: '🧩🤯',
+        lines: [
+          { en: 'This puzzle is easy.', zh: '這個拼圖很簡單。' },
+          { en: 'This puzzle is not easy.', zh: '這個拼圖不簡單。' }
+        ],
+        rh: ['puzzle', 'easy', 'not']
+      },
+      {
+        title: '第 2 組 · 數學的對比（P.5-6）',
+        emoji: '➕📐',
+        lines: [
+          { en: 'This math is easy.', zh: '這個數學很簡單。' },
+          { en: 'This math is not easy.', zh: '這個數學不簡單。' }
+        ],
+        rh: ['math', 'easy', 'not']
+      },
+      {
+        title: '第 3 組 · 跳躍的對比（P.7-8）',
+        emoji: '🦘🔥',
+        lines: [
+          { en: 'This jump is easy.', zh: '這個跳躍很簡單。' },
+          { en: 'This jump is not easy.', zh: '這個跳躍不簡單。' }
+        ],
+        rh: ['jump', 'easy', 'not']
+      },
+      {
+        title: '第 4 組 · 遊戲的對比（P.9-10）',
+        emoji: '🎲🌀',
+        lines: [
+          { en: 'This game is easy.', zh: '這個遊戲很簡單。' },
+          { en: 'This game is not easy.', zh: '這個遊戲不簡單。' }
+        ],
+        rh: ['game', 'easy', 'not']
+      }
+    ],
+    connections: [
+      {
+        icon: '🎨',
+        label: 'Writing and Art · 寫作與美術',
+        en: 'Write two new pages for the book. Use the pattern from the book. Draw a picture for each page.',
+        zh: '為這本書新寫兩頁內容。使用書中的句型，並為每一頁畫一張插圖。'
+      },
+      {
+        icon: '🔬',
+        label: 'Science · 自然科學',
+        en: 'How can you sort the animals in the book? Share your ideas with a partner.',
+        zh: '你可以怎麼把書裡的動物分類呢？和夥伴分享你的想法。'
+      }
+    ],
+    vocab: [
+      // 核心單字 (Words to Know)
+      { w: 'easy', p: 'adj. /ˈiːzi/', zh: '簡單的、容易的', e: '👌', core: true, ex: 'This puzzle is easy.', exZh: '這個拼圖很簡單。' },
+      { w: 'game', p: 'n. /ɡeɪm/', zh: '遊戲、比賽', e: '🎲', core: true, ex: 'Let us play a fun game together.', exZh: '我們一起玩個有趣的遊戲吧。' },
+      { w: 'jump', p: 'n. /dʒʌmp/', zh: '跳躍（也作動詞：跳）', e: '🦘', core: true, ex: 'The bears do an easy jump over the rope.', exZh: '熊熊們輕鬆跳過跳繩。' },
+      { w: 'math', p: 'n. /mæθ/', zh: '數學', e: '➕', core: true, ex: 'One plus one is easy math.', exZh: '一加一是簡單的數學。' },
+      { w: 'not', p: 'adv. /nɑːt/', zh: '不、不是', e: '❌', core: true, ex: 'This math is not easy.', exZh: '這個數學不簡單。' },
+      { w: 'puzzle', p: 'n. /ˈpʌzl/', zh: '拼圖、謎題', e: '🧩', core: true, ex: 'This huge puzzle has too many pieces.', exZh: '這個大拼圖有太多片了。' },
+      // Connections 與插圖延伸單字
+      { w: 'hard', p: 'adj. /hɑːrd/', zh: '困難的、難的', e: '😓', ex: 'A puzzle with 1,000 pieces is hard.', exZh: '一千片的拼圖很難。' },
+      { w: 'difficult', p: 'adj. /ˈdɪfɪkəlt/', zh: '困難的、不易的', e: '🤯', ex: 'That long math problem looks difficult.', exZh: '那道長長的數學題看起來好難。' },
+      { w: 'simple', p: 'adj. /ˈsɪmpl/', zh: '簡單的、單純的', e: '✨', ex: 'The shape board is a simple puzzle.', exZh: '這個形狀板是個簡單的拼圖。' },
+      { w: 'shape', p: 'n. /ʃeɪp/', zh: '形狀', e: '⭐', ex: 'Put the star shape in the right spot.', exZh: '把星星形狀放到正確的位置。' },
+      { w: 'piece', p: 'n. /piːs/', zh: '一片、一塊（拼圖）', e: '🧱', ex: 'Can you find the corner piece?', exZh: '你能找到角落那片拼圖嗎？' },
+      { w: 'add', p: 'v. /æd/', zh: '相加、加起來', e: '➕', ex: 'We learn how to add numbers in math.', exZh: '我們在數學課學習怎麼把數字加起來。' },
+      { w: 'board', p: 'n. /bɔːrd/', zh: '黑板、白板', e: '📋', ex: 'The teacher writes math on the board.', exZh: '老師在黑板上寫數學題。' },
+      { w: 'rope', p: 'n. /roʊp/', zh: '繩子、跳繩', e: '🪢', ex: 'Two bears turn the jump rope.', exZh: '兩隻熊一起甩動跳繩。' },
+      { w: 'scooter', p: 'n. /ˈskuːtər/', zh: '滑板車', e: '🛴', ex: 'The bear rides a blue scooter up the ramp.', exZh: '熊騎著藍色滑板車衝上斜坡。' },
+      { w: 'ramp', p: 'n. /ræmp/', zh: '斜坡、跳台', e: '📐', ex: 'That tall ramp looks scary!', exZh: '那個高高的跳台看起來好嚇人！' },
+      { w: 'fire', p: 'n. /ˈfaɪər/', zh: '火、火焰', e: '🔥', ex: 'Jumping through a ring of fire is not easy.', exZh: '跳過火圈一點也不簡單。' },
+      { w: 'chalk', p: 'n. /tʃɔːk/', zh: '粉筆', e: '🖍️', ex: 'The mice draw numbers with chalk.', exZh: '小老鼠們用粉筆畫數字。' },
+      // 主題擴充（遊戲、分類與學習）
+      { w: 'hopscotch', p: 'n. /ˈhɑːpskɑːtʃ/', zh: '跳房子遊戲', e: '🔢', ex: 'Hopscotch is a fun and easy game.', exZh: '跳房子是一個好玩又簡單的遊戲。' },
+      { w: 'tangle', p: 'v. /ˈtæŋɡl/', zh: '纏繞、糾結在一起', e: '🌀', ex: 'The mice got tangled up on the mat.', exZh: '小老鼠們在墊子上全部纏成一團。' },
+      { w: 'sort', p: 'v. /sɔːrt/', zh: '分類、整理', e: '🗂️', ex: 'How can you sort the animals in the book?', exZh: '你可以怎麼把書裡的動物分類？' },
+      { w: 'difference', p: 'n. /ˈdɪfrəns/', zh: '差異、不同之處', e: '🔍', ex: 'What is the difference between easy and not easy?', exZh: '簡單和不簡單之間有什麼差別？' },
+      { w: 'pattern', p: 'n. /ˈpætərn/', zh: '句型、規律', e: '🔁', ex: 'Use the pattern from the book to write.', exZh: '使用書中的句型來寫作。' },
+      { w: 'try', p: 'v. /traɪ/', zh: '嘗試、努力', e: '💪', ex: 'Keep trying even when something is not easy!', exZh: '就算事情不簡單，也要繼續嘗試！' }
+    ],
+    rhymes: [
+      { a: 'not', b: 'hot', snd: '/ɑːt/' },
+      { a: 'game', b: 'same', snd: '/eɪm/' },
+      { a: 'jump', b: 'bump', snd: '/ʌmp/' },
+      { a: 'math', b: 'path', snd: '/æθ/' },
+      { a: 'hard', b: 'card', snd: '/ɑːrd/' },
+      { a: 'rope', b: 'hope', snd: '/oʊp/' }
+    ],
+    matchMode: {
+      title: '🧩 簡單與困難配對樂',
+      sub: '先點左邊英文單字、再點右邊對應的中文意思配成一對！點英文就會發音喔！',
+      lHdr: '⬅️ 英文單字',
+      rHdr: '➡️ 中文意思'
+    },
+    matchPairs: [
+      { a: 'easy', b: '👌 簡單的' },
+      { a: 'hard', b: '😓 困難的' },
+      { a: 'puzzle', b: '🧩 拼圖' },
+      { a: 'math', b: '➕ 數學' },
+      { a: 'jump', b: '🦘 跳躍' },
+      { a: 'game', b: '🎲 遊戲' },
+      { a: 'sort', b: '🗂️ 分類' },
+      { a: 'try', b: '💪 嘗試' }
+    ]
   }
 ];
