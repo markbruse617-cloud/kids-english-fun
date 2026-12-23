@@ -4512,5 +4512,143 @@ window.LESSONS = [
       { a: 'sort', b: '🗂️ 分類' },
       { a: 'try', b: '💪 嘗試' }
     ]
+  },
+    {
+    id: 'lesson-43',
+    date: '2026/12/23',
+    title: 'Cockroaches',
+    subtitle: '驚奇的小昆蟲：蟑螂',
+    icon: '🪳',
+    defaultCard: 'animal',
+    focusQuestion: {
+      en: 'What do cockroaches need to survive?',
+      zh: '蟑螂需要什麼才能生存下來呢？'
+    },
+    stanzas: [
+      {
+        title: '第 1 組 · 昆蟲特徵與基本需求（P.4-5）',
+        emoji: '🪳💧',
+        lines: [
+          { en: 'Cockroaches are insects. Insects have a head and two body parts. Insects have six legs, too.', zh: '蟑螂是昆蟲。昆蟲有一個頭和兩個身體部位，還有六隻腳。' },
+          { en: 'Cockroaches have basic needs like other insects. Basic needs include food, water, and air.', zh: '蟑螂和其他昆蟲一樣有基本需求，基本需求包括食物、水和空氣。' }
+        ],
+        rh: ['insects', 'head', 'legs', 'needs']
+      },
+      {
+        title: '第 2 組 · 空氣與食物（P.6-7）',
+        emoji: '💨🍞',
+        lines: [
+          { en: 'Cockroaches can meet one basic need without a head! Cockroaches can breathe through their sides.', zh: '蟑螂沒有頭也能滿足一項基本需求！牠們可以透過身體兩側來呼吸。' },
+          { en: 'Cockroaches do not need to eat every day. Cockroaches cannot eat without a head.', zh: '蟑螂不需要每天吃東西，但牠們沒有頭就無法進食。' }
+        ],
+        rh: ['breathe', 'sides', 'eat', 'head']
+      },
+      {
+        title: '第 3 組 · 水分與維持生命（P.8-9）',
+        emoji: '💧⏳',
+        lines: [
+          { en: 'Cockroaches do not need to drink every day. Cockroaches cannot drink without a head.', zh: '蟑螂不需要每天喝水，但牠們沒有頭就無法喝水。' },
+          { en: 'Cockroaches can live for a while without eating. Cockroaches can live for a while without drinking, too.', zh: '蟑螂不吃東西也能活一段時間，不喝水也能活一段時間。' }
+        ],
+        rh: ['drink', 'live', 'while', 'without']
+      },
+      {
+        title: '第 4 組 · 基本需求與害蟲（P.10-11）',
+        emoji: '⚠️🏠',
+        lines: [
+          { en: 'Cockroaches need to eat, drink, and breathe to meet their basic needs. Cockroaches cannot live if these basic needs are not all met.', zh: '蟑螂需要吃、喝和呼吸來滿足基本需求。如果這些基本需求沒有全部被滿足，牠們就無法存活。' },
+          { en: 'Only a few cockroaches are pests. Cockroaches that are pests can be trouble for people.', zh: '只有少數蟑螂是害蟲，成為害蟲的蟑螂會帶給人們麻煩。' }
+        ],
+        rh: ['meet', 'few', 'pests', 'trouble']
+      },
+      {
+        title: '第 5 組 · 你怎麼想呢？（P.12）',
+        emoji: '🤔✨',
+        lines: [
+          { en: 'Many people think of cockroaches only as pests. Cockroaches can be amazing, too.', zh: '許多人只把蟑螂當作害蟲，但蟑螂其實也很令人驚奇。' },
+          { en: 'Cockroaches can live without a head! Are cockroaches amazing or pests?', zh: '蟑螂沒有頭也能活著！你覺得蟑螂很驚奇，還是害蟲呢？' }
+        ],
+        rh: ['amazing', 'pests', 'live', 'head']
+      }
+    ],
+    connections: [
+      {
+        icon: '✍️',
+        label: 'Writing · 寫作練習',
+        en: 'Answer the question at the end of this book: Are cockroaches amazing or pests? Give three details that support your answer.',
+        zh: '回答書本最後的問題：你覺得蟑螂很驚奇還是害蟲？舉出三個細節來支持你的答案。'
+      },
+      {
+        icon: '🔬',
+        label: 'Science · 自然科學',
+        en: 'Design a habitat for a cockroach. Share your habitat with a partner.',
+        zh: '為蟑螂設計一個棲息地，並和夥伴分享你的設計。'
+      }
+    ],
+    vocab: [
+      // 核心單字 (Words to Know)
+      { w: 'amazing', p: 'adj. /əˈmeɪzɪŋ/', zh: '令人驚奇的、了不起的', e: '✨', core: true, ex: 'Cockroaches can be amazing, too.', exZh: '蟑螂其實也很令人驚奇。' },
+      { w: 'breathe', p: 'v. /briːð/', zh: '呼吸', e: '💨', core: true, ex: 'Cockroaches can breathe through their sides.', exZh: '蟑螂可以透過身體兩側呼吸。' },
+      { w: 'cockroaches', p: 'n. /ˈkɑːkroʊtʃɪz/', zh: '蟑螂（複數）', e: '🪳', core: true, ex: 'What do cockroaches need to survive?', exZh: '蟑螂需要什麼才能生存？' },
+      { w: 'insect', p: 'n. /ˈɪnsekt/', zh: '昆蟲', e: '🪲', core: true, ex: 'Every insect has six legs.', exZh: '每隻昆蟲都有六隻腳。' },
+      { w: 'need', p: 'n. /niːd/', zh: '需求（也作動詞：需要）', e: '💧', core: true, ex: 'Food, water, and air are basic needs.', exZh: '食物、水和空氣是基本需求。' },
+      { w: 'pest', p: 'n. /pest/', zh: '害蟲、討厭的生物', e: '🚫', core: true, ex: 'Only a few cockroaches are pests.', exZh: '只有少數蟑螂是害蟲。' },
+      // 課文與 Focus Question 重點單字
+      { w: 'survive', p: 'v. /sərˈvaɪv/', zh: '生存、存活', e: '🌱', ex: 'All animals need water to survive.', exZh: '所有動物都需要水才能生存。' },
+      { w: 'basic', p: 'adj. /ˈbeɪsɪk/', zh: '基本的、基礎的', e: '🧱', ex: 'Cockroaches have basic needs like other insects.', exZh: '蟑螂和其他昆蟲一樣有基本需求。' },
+      { w: 'include', p: 'v. /ɪnˈkluːd/', zh: '包括、包含', e: '➕', ex: 'Basic needs include food, water, and air.', exZh: '基本需求包括食物、水和空氣。' },
+      { w: 'meet', p: 'v. /miːt/', zh: '滿足、達成（需求）', e: '✅', ex: 'Cockroaches can meet one basic need without a head.', exZh: '蟑螂沒有頭也能滿足一項基本需求。' },
+      { w: 'head', p: 'n. /hed/', zh: '頭、頭部', e: '🗣️', ex: 'Cockroaches cannot eat without a head.', exZh: '蟑螂沒有頭就無法吃東西。' },
+      { w: 'body parts', p: 'n. /ˈbɑːdi pɑːrts/', zh: '身體部位（複數）', e: '🧩', ex: 'Insects have a head and two body parts.', exZh: '昆蟲有一個頭和兩個身體部位。' },
+      { w: 'legs', p: 'n. /leɡz/', zh: '腳、腿（複數）', e: '🦵', ex: 'Insects have six legs, too.', exZh: '昆蟲也有六隻腳。' },
+      { w: 'air', p: 'n. /er/', zh: '空氣', e: '🌬️', ex: 'Air goes into a cockroach through its sides.', exZh: '空氣從蟑螂身體兩側進入。' },
+      { w: 'food', p: 'n. /fuːd/', zh: '食物', e: '🍞', ex: 'Cockroaches can live for days without food.', exZh: '蟑螂沒有食物也能活好幾天。' },
+      { w: 'water', p: 'n. /ˈwɔːtər/', zh: '水、水分', e: '💧', ex: 'Living things need water to stay alive.', exZh: '生物需要水才能維持生命。' },
+      { w: 'eat', p: 'v. /iːt/', zh: '吃、進食', e: '🍽️', ex: 'Cockroaches do not need to eat every day.', exZh: '蟑螂不需要每天吃東西。' },
+      { w: 'drink', p: 'v. /drɪŋk/', zh: '喝、飲用', e: '🥤', ex: 'Cockroaches cannot drink without a head.', exZh: '蟑螂沒有頭就無法喝水。' },
+      { w: 'sides', p: 'n. /saɪdz/', zh: '側面、兩側（複數）', e: '↔️', ex: 'Tiny holes on their sides help them breathe.', exZh: '身體兩側的小孔幫助牠們呼吸。' },
+      { w: 'without', p: 'prep. /wɪˈðaʊt/', zh: '沒有、缺少', e: '❌', ex: 'They can live for a while without eating.', exZh: '牠們不吃東西也能活一段時間。' },
+      { w: 'through', p: 'prep. /θruː/', zh: '透過、穿過', e: '➡️', ex: 'Air moves through tiny openings.', exZh: '空氣穿過微小的開口進入。' },
+      { w: 'alive', p: 'adj. /əˈlaɪv/', zh: '活著的', e: '❤️', ex: 'Staying alive takes food, water, and air.', exZh: '維持生命需要食物、水和空氣。' },
+      { w: 'while', p: 'n. /waɪl/', zh: '一段時間（for a while 一會兒）', e: '⏳', ex: 'Cockroaches can live for a while without water.', exZh: '蟑螂沒有水也能活上一段時間。' },
+      { w: 'trouble', p: 'n. /ˈtrʌbl/', zh: '麻煩、困擾', e: '⚠️', ex: 'Cockroaches that are pests can be trouble for people.', exZh: '成為害蟲的蟑螂會帶給人們麻煩。' },
+      { w: 'few', p: 'adj. /fjuː/', zh: '少數的、幾個', e: '🤏', ex: 'Only a few kinds of cockroaches live in homes.', exZh: '只有少數幾種蟑螂會住在人類家中。' },
+      // Connections、圖表與昆蟲主題延伸單字
+      { w: 'habitat', p: 'n. /ˈhæbɪtæt/', zh: '棲息地、生長環境', e: '🌿', ex: 'Design a habitat for a cockroach.', exZh: '為蟑螂設計一個棲息地。' },
+      { w: 'design', p: 'v. /dɪˈzaɪn/', zh: '設計', e: '✏️', ex: 'Let us design a safe home for insects.', exZh: '讓我們為昆蟲設計一個安全的家。' },
+      { w: 'detail', p: 'n. /ˈdiːteɪl/', zh: '細節', e: '📝', ex: 'Give three details that support your answer.', exZh: '舉出三個細節來支持你的答案。' },
+      { w: 'support', p: 'v. /səˈpɔːrt/', zh: '支持、佐證', e: '🤝', ex: 'Use facts from the book to support your idea.', exZh: '用書中的事實來佐證你的想法。' },
+      { w: 'chart', p: 'n. /tʃɑːrt/', zh: '圖表', e: '📊', ex: 'The chart shows how many days cockroaches can live.', exZh: '這張圖表顯示蟑螂能活幾天。' },
+      { w: 'diagram', p: 'n. /ˈdaɪəɡræm/', zh: '圖解、示意圖', e: '🗺️', ex: 'A labeled diagram shows the insect\'s body parts.', exZh: '附標籤的圖解標示出昆蟲的身體部位。' },
+      { w: 'antenna', p: 'n. /ænˈtenə/', zh: '觸角', e: '📡', ex: 'A cockroach has two long antennae on its head.', exZh: '蟑螂頭上有兩根長長的觸角。' },
+      { w: 'wing', p: 'n. /wɪŋ/', zh: '翅膀', e: '🪽', ex: 'Some cockroaches have brown wings on their back.', exZh: '有些蟑螂背上有棕色的翅膀。' },
+      { w: 'crawl', p: 'v. /krɔːl/', zh: '爬行', e: '🐾', ex: 'Insects crawl quickly on their six legs.', exZh: '昆蟲用六隻腳快速爬行。' },
+      { w: 'hide', p: 'v. /haɪd/', zh: '躲藏', e: '🙈', ex: 'Cockroaches like to hide in small spaces.', exZh: '蟑螂喜歡躲在狹小的空間裡。' },
+      { w: 'dark', p: 'adj. /dɑːrk/', zh: '黑暗的', e: '🌙', ex: 'They often come out at night in dark rooms.', exZh: '牠們常在夜晚的黑暗房間裡出來活動。' }
+    ],
+    rhymes: [
+      { a: 'pest', b: 'best', snd: '/est/' },
+      { a: 'need', b: 'feed', snd: '/iːd/' },
+      { a: 'head', b: 'bread', snd: '/ed/' },
+      { a: 'air', b: 'care', snd: '/er/' },
+      { a: 'drink', b: 'think', snd: '/ɪŋk/' },
+      { a: 'side', b: 'hide', snd: '/aɪd/' }
+    ],
+    matchMode: {
+      title: '🪳 蟑螂小百科配對樂',
+      sub: '先點左邊英文單字、再點右邊對應的中文意思配成一對！點英文就會發音喔！',
+      lHdr: '⬅️ 英文單字',
+      rHdr: '➡️ 中文意思'
+    },
+    matchPairs: [
+      { a: 'cockroaches', b: '🪳 蟑螂' },
+      { a: 'insect', b: '🪲 昆蟲' },
+      { a: 'breathe', b: '💨 呼吸' },
+      { a: 'amazing', b: '✨ 令人驚奇的' },
+      { a: 'pest', b: '🚫 害蟲' },
+      { a: 'survive', b: '🌱 生存' },
+      { a: 'habitat', b: '🌿 棲息地' },
+      { a: 'trouble', b: '⚠️ 麻煩' }
+    ]
   }
 ];
