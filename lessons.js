@@ -4650,5 +4650,356 @@ window.LESSONS = [
       { a: 'habitat', b: '🌿 棲息地' },
       { a: 'trouble', b: '⚠️ 麻煩' }
     ]
+  },
+    {
+    id: 'lesson-44',
+    date: '2026/12/25',
+    title: 'Muscles',
+    subtitle: '充滿力量的肌肉',
+    icon: '💪',
+    defaultCard: 'hero',
+    focusQuestion: {
+      en: 'What do muscles help you do?',
+      zh: '肌肉可以幫助你做哪些事情呢？'
+    },
+    stanzas: [
+      {
+        title: '第 1 組 · 跳躍與跑步（P.3-4）',
+        emoji: '🦘🏃',
+        lines: [
+          { en: 'Muscles help me jump.', zh: '肌肉幫助我跳躍。' },
+          { en: 'Muscles help me run.', zh: '肌肉幫助我跑步。' }
+        ],
+        rh: ['jump', 'run']
+      },
+      {
+        title: '第 2 組 · 推與舉起（P.5-6）',
+        emoji: '🙌📦',
+        lines: [
+          { en: 'Muscles help me push.', zh: '肌肉幫助我推動東西。' },
+          { en: 'Muscles help me lift.', zh: '肌肉幫助我舉起東西。' }
+        ],
+        rh: ['push', 'lift']
+      },
+      {
+        title: '第 3 組 · 伸展與拉動（P.7-8）',
+        emoji: '🧘🚜',
+        lines: [
+          { en: 'Muscles help me stretch.', zh: '肌肉幫助我伸展身體。' },
+          { en: 'Muscles help me pull.', zh: '肌肉幫助我拉動東西。' }
+        ],
+        rh: ['stretch', 'pull']
+      },
+      {
+        title: '第 4 組 · 踢腿與微笑（P.9-10）',
+        emoji: '🥋😊',
+        lines: [
+          { en: 'Muscles help me kick.', zh: '肌肉幫助我踢腿。' },
+          { en: 'Muscles help me smile.', zh: '肌肉幫助我微笑。' }
+        ],
+        rh: ['kick', 'smile']
+      }
+    ],
+    connections: [
+      {
+        icon: '🎨',
+        label: 'Writing and Art · 寫作與美術',
+        en: 'Think of something else muscles help you do. Draw a picture and write about it.',
+        zh: '想一想肌肉還能幫助你做什麼別的事情？畫一張圖並寫下來。'
+      },
+      {
+        icon: '🔬',
+        label: 'Science · 自然科學',
+        en: 'Why is it important to use your muscles? Share your ideas with a partner.',
+        zh: '為什麼常常使用肌肉很重要呢？和夥伴分享你的想法。'
+      }
+    ],
+    vocab: [
+      // 核心單字 (Words to Know)
+      { w: 'muscles', p: 'n. /ˈmʌslz/', zh: '肌肉（複數）', e: '💪', core: true, ex: 'What do muscles help you do?', exZh: '肌肉可以幫助你做什麼呢？' },
+      { w: 'jump', p: 'v. /dʒʌmp/', zh: '跳、跳躍', e: '🦘', core: true, ex: 'Muscles help me jump rope.', exZh: '肌肉幫助我跳繩。' },
+      { w: 'run', p: 'v. /rʌn/', zh: '跑、跑步', e: '🏃', core: true, ex: 'The kids run fast on the grass.', exZh: '孩子們在草地上飛快奔跑。' },
+      { w: 'push', p: 'v. /pʊʃ/', zh: '推、推動', e: '🙌', core: true, ex: 'He uses his muscles to push the big hay bale.', exZh: '他用肌肉推動巨大的乾草捆。' },
+      { w: 'lift', p: 'v. /lɪft/', zh: '舉起、抬起', e: '📦', core: true, ex: 'She can lift the blue recycle bin.', exZh: '她可以抬起藍色的回收箱。' },
+      { w: 'stretch', p: 'v. /stretʃ/', zh: '伸展、拉筋', e: '🧘', core: true, ex: 'Muscles help me stretch my arms and legs.', exZh: '肌肉幫助我伸展手臂和雙腿。' },
+      { w: 'pull', p: 'v. /pʊl/', zh: '拉、拖曳', e: '🛷', core: true, ex: 'He pulls his friends in the red wagon.', exZh: '他拉著紅色小推車載朋友們。' },
+      { w: 'kick', p: 'v. /kɪk/', zh: '踢、踢腿', e: '🥋', core: true, ex: 'She can kick very high in karate class.', exZh: '她在空手道課上可以踢得非常高。' },
+      { w: 'smile', p: 'v. /smaɪl/', zh: '微笑', e: '😊', core: true, ex: 'Even your face has muscles that help you smile!', exZh: '連你的臉上都有幫助你微笑的肌肉喔！' },
+      // 課文與 Connections 延伸單字
+      { w: 'help', p: 'v. /help/', zh: '幫助', e: '🤝', ex: 'Muscles help our bodies move every day.', exZh: '肌肉每天幫助我們的身體活動。' },
+      { w: 'body', p: 'n. /ˈbɑːdi/', zh: '身體', e: '🧍', ex: 'There are hundreds of muscles in your body.', exZh: '你的身體裡有好幾百塊肌肉。' },
+      { w: 'move', p: 'v. /muːv/', zh: '移動、活動', e: '💃', ex: 'Muscles make it possible for us to move.', exZh: '肌肉讓我們能夠自由活動。' },
+      { w: 'strong', p: 'adj. /strɔːŋ/', zh: '強壯的、有力的', e: '🏋️', ex: 'Using your muscles keeps them strong.', exZh: '常常使用肌肉能讓它們保持強壯。' },
+      { w: 'important', p: 'adj. /ɪmˈpɔːrtnt/', zh: '重要的', e: '⭐', ex: 'Why is it important to use your muscles?', exZh: '為什麼使用肌肉很重要呢？' },
+      // 插圖與身體運動主題擴充
+      { w: 'arm', p: 'n. /ɑːrm/', zh: '手臂', e: '💪', ex: 'Reach your arm up high when you stretch.', exZh: '伸展時把手臂高高舉起。' },
+      { w: 'leg', p: 'n. /leɡ/', zh: '腿、腳', e: '🦵', ex: 'Strong legs help you run and kick.', exZh: '強壯的雙腿幫助你跑步和踢腿。' },
+      { w: 'face', p: 'n. /feɪs/', zh: '臉、臉部', e: '😄', ex: 'Muscles in your face help you laugh and smile.', exZh: '臉部肌肉幫助你大笑和微笑。' },
+      { w: 'wagon', p: 'n. /ˈwæɡən/', zh: '四輪小推車', e: '🛒', ex: 'The kids ride inside the red wagon.', exZh: '小朋友們坐在紅色的小推車裡。' },
+      { w: 'recycle', p: 'v. /ˌriːˈsaɪkl/', zh: '回收再利用', e: '♻️', ex: 'She lifts a box of bottles to recycle.', exZh: '她抬起一箱瓶子準備拿去回收。' },
+      { w: 'mat', p: 'n. /mæt/', zh: '墊子、瑜珈墊', e: '🟧', ex: 'The boy stretches on an orange mat.', exZh: '小男孩在橘色墊子上做伸展。' },
+      { w: 'rope', p: 'n. /roʊp/', zh: '繩子、跳繩', e: '🪢', ex: 'She jumps high over the pink rope.', exZh: '她高高跳過粉紅色的跳繩。' },
+      { w: 'exercise', p: 'n. /ˈeksərsaɪz/', zh: '運動、鍛鍊', e: '🏃‍♀️', ex: 'Daily exercise makes your body healthy.', exZh: '每天運動讓你的身體更健康。' },
+      { w: 'heavy', p: 'adj. /ˈhevi/', zh: '重的、沉重的', e: '🪨', ex: 'You need strong muscles to lift heavy things.', exZh: '抬起沉重的東西需要強壯的肌肉。' },
+      { w: 'healthy', p: 'adj. /ˈhelθi/', zh: '健康的', e: '🥗', ex: 'Good food and exercise keep muscles healthy.', exZh: '營養的食物和運動讓肌肉保持健康。' }
+    ],
+    rhymes: [
+      { a: 'jump', b: 'bump', snd: '/ʌmp/' },
+      { a: 'run', b: 'fun', snd: '/ʌn/' },
+      { a: 'kick', b: 'quick', snd: '/ɪk/' },
+      { a: 'lift', b: 'gift', snd: '/ɪft/' },
+      { a: 'pull', b: 'full', snd: '/ʊl/' },
+      { a: 'smile', b: 'while', snd: '/aɪl/' }
+    ],
+    matchMode: {
+      title: '💪 肌肉動作配對樂',
+      sub: '先點左邊英文動作、再點右邊對應的中文意思配成一對！點英文就會發音喔！',
+      lHdr: '⬅️ 英文動作',
+      rHdr: '➡️ 中文意思'
+    },
+    matchPairs: [
+      { a: 'jump', b: '🦘 跳躍' },
+      { a: 'run', b: '🏃 跑步' },
+      { a: 'push', b: '🙌 推' },
+      { a: 'lift', b: '📦 舉起' },
+      { a: 'stretch', b: '🧘 伸展' },
+      { a: 'pull', b: '🛷 拉' },
+      { a: 'kick', b: '🥋 踢' },
+      { a: 'smile', b: '😊 微笑' }
+    ]
+  },
+    {
+    id: 'lesson-45',
+    date: '2026/12/25',
+    title: 'Who Stole the North Pole?',
+    subtitle: '是誰偷走了北極柱？',
+    icon: '🎅',
+    defaultCard: 'season',
+    focusQuestion: {
+      en: 'Who stole the North Pole? Why?',
+      zh: '是誰偷走了北極柱？為什麼呢？'
+    },
+    stanzas: [
+      {
+        title: '第 1 組 · 北極柱失蹤與北極熊（P.3-4）',
+        emoji: '❓🐻‍❄️',
+        lines: [
+          { en: 'The North Pole is missing! Who could have taken it?', zh: '北極柱不見了！會是誰拿走的呢？' },
+          { en: 'Polar Bear did not take it.', zh: '北極熊沒有拿走它。' }
+        ],
+        rh: ['missing', 'taken', 'take']
+      },
+      {
+        title: '第 2 組 · 聖誕老人與海象（P.5-6）',
+        emoji: '🎅🦭',
+        lines: [
+          { en: 'Santa did not take it.', zh: '聖誕老人沒有拿走它。' },
+          { en: 'Walrus did not take it.', zh: '海象沒有拿走它。' }
+        ],
+        rh: ['Santa', 'Walrus', 'take']
+      },
+      {
+        title: '第 3 組 · 海豹與馴鹿（P.7-8）',
+        emoji: '🦭🦌',
+        lines: [
+          { en: 'Seal did not take it.', zh: '海豹沒有拿走它。' },
+          { en: 'Reindeer did not take it.', zh: '馴鹿沒有拿走它。' }
+        ],
+        rh: ['Seal', 'Reindeer', 'take']
+      },
+      {
+        title: '第 4 組 · 真相大白：鯨魚與枴杖糖（P.9-10）',
+        emoji: '🐋🍬',
+        lines: [
+          { en: 'Whale took it!', zh: '是鯨魚拿走的！' },
+          { en: 'He thought it was a candy cane!', zh: '牠以為那是一根枴杖糖！' }
+        ],
+        rh: ['Whale', 'took', 'thought', 'candy cane']
+      }
+    ],
+    connections: [
+      {
+        icon: '🎨',
+        label: 'Writing and Art · 寫作與美術',
+        en: 'Write a different ending for this story. Draw a picture for your ending.',
+        zh: '為這個故事寫一個不同的結局，並為你的結局畫一張插圖。'
+      },
+      {
+        icon: '🌍',
+        label: 'Social Studies · 社會探索',
+        en: 'Mark the location of the North Pole on a map or globe.',
+        zh: '在地圖或地球儀上標出北極的位置。'
+      }
+    ],
+    vocab: [
+      // 核心單字 (Words to Know)
+      { w: 'candy cane', p: 'n. /ˈkændi keɪn/', zh: '枴杖糖', e: '🍬', core: true, ex: 'He thought the red and white pole was a candy cane!', exZh: '牠以為那根紅白相間的柱子是枴杖糖！' },
+      { w: 'North Pole', p: 'n. /ˌnɔːrθ ˈpoʊl/', zh: '北極、北極柱', e: '🧭', core: true, ex: 'The North Pole is missing!', exZh: '北極柱不見了！' },
+      { w: 'polar bear', p: 'n. /ˈpoʊlər ber/', zh: '北極熊', e: '🐻‍❄️', core: true, ex: 'Polar Bear lives in the cold snow.', exZh: '北極熊住在寒冷的雪地裡。' },
+      { w: 'reindeer', p: 'n. /ˈreɪndɪr/', zh: '馴鹿（單複數同形）', e: '🦌', core: true, ex: 'Reindeer pull Santa\'s sleigh.', exZh: '馴鹿拉著聖誕老人的雪橇。' },
+      { w: 'Santa', p: 'n. /ˈsæntə/', zh: '聖誕老人', e: '🎅', core: true, ex: 'Santa did not take the North Pole.', exZh: '聖誕老人沒有拿走北極柱。' },
+      { w: 'taken', p: 'v. /ˈteɪkən/', zh: '拿走（take 的過去分詞）', e: '🖐️', core: true, ex: 'Who could have taken it?', exZh: '會是誰拿走的呢？' },
+      // 課文重點動物與動詞
+      { w: 'stole', p: 'v. /stoʊl/', zh: '偷走（steal 的過去式）', e: '🕵️', ex: 'Who stole the North Pole?', exZh: '是誰偷走了北極柱？' },
+      { w: 'missing', p: 'adj. /ˈmɪsɪŋ/', zh: '失蹤的、不見的', e: '❓', ex: 'The pole that marks the North Pole is missing.', exZh: '標示北極的柱子不見了。' },
+      { w: 'walrus', p: 'n. /ˈwɔːlrəs/', zh: '海象', e: '🦭', ex: 'A walrus has two long white tusks.', exZh: '海象有兩根長長的白牙。' },
+      { w: 'seal', p: 'n. /siːl/', zh: '海豹', e: '🦭', ex: 'Seal rests on the ice near the water.', exZh: '海豹在水邊的冰上休息。' },
+      { w: 'whale', p: 'n. /weɪl/', zh: '鯨魚', e: '🐋', ex: 'Whale jumped out of the icy water.', exZh: '鯨魚從冰冷的水中躍出。' },
+      { w: 'took', p: 'v. /tʊk/', zh: '拿走（take 的過去式）', e: '⚡', ex: 'Whale took it by mistake!', exZh: '鯨魚不小心把它拿走了！' },
+      { w: 'thought', p: 'v. /θɔːt/', zh: '以為、想（think 的過去式）', e: '💭', ex: 'He thought it was a giant treat.', exZh: '牠以為那是一份巨大的點心。' },
+      // 插圖與 Connections 延伸單字
+      { w: 'owl', p: 'n. /aʊl/', zh: '貓頭鷹（雪鴞）', e: '🦉', ex: 'A white owl sits on the wooden sign.', exZh: '一隻白色的貓頭鷹停在木牌上。' },
+      { w: 'sleigh', p: 'n. /sleɪ/', zh: '雪橇', e: '🛷', ex: 'Santa\'s red sleigh waits on the snow.', exZh: '聖誕老人的紅色雪橇停在雪地上。' },
+      { w: 'ice', p: 'n. /aɪs/', zh: '冰、冰塊', e: '🧊', ex: 'The animals walk on thick white ice.', exZh: '動物們走在厚厚的白冰上。' },
+      { w: 'snow', p: 'n. /snoʊ/', zh: '雪、白雪', e: '❄️', ex: 'Snow covers the ground at the North Pole.', exZh: '白雪覆蓋著北極的地面。' },
+      { w: 'mystery', p: 'n. /ˈmɪstəri/', zh: '謎團、神秘事件', e: '🔍', ex: 'This is a funny story about a mystery.', exZh: '這是一個關於謎團的有趣故事。' },
+      { w: 'ending', p: 'n. /ˈendɪŋ/', zh: '結局、結尾', e: '📖', ex: 'Write a different ending for this story.', exZh: '為這個故事寫一個不同的結局。' },
+      { w: 'location', p: 'n. /loʊˈkeɪʃn/', zh: '位置、地點', e: '📍', ex: 'Find the location of the North Pole.', exZh: '找出北極的位置。' },
+      { w: 'map', p: 'n. /mæp/', zh: '地圖', e: '🗺️', ex: 'Look at the top of the map.', exZh: '看看地圖的最上方。' },
+      { w: 'globe', p: 'n. /ɡloʊb/', zh: '地球儀', e: '🌍', ex: 'Spin the globe to see the whole world.', exZh: '轉動地球儀來看看整個世界。' },
+      { w: 'stripe', p: 'n. /straɪp/', zh: '條紋', e: '💈', ex: 'The pole has red and white stripes.', exZh: '這根柱子有紅白相間的條紋。' },
+      { w: 'sweet', p: 'adj. /swiːt/', zh: '甜的', e: '🍭', ex: 'Candy canes taste sweet and minty.', exZh: '枴杖糖嚐起來甜甜涼涼的。' }
+    ],
+    rhymes: [
+      { a: 'pole', b: 'stole', snd: '/oʊl/' },
+      { a: 'take', b: 'make', snd: '/eɪk/' },
+      { a: 'bear', b: 'care', snd: '/er/' },
+      { a: 'seal', b: 'real', snd: '/iːl/' },
+      { a: 'whale', b: 'tail', snd: '/eɪl/' },
+      { a: 'cane', b: 'rain', snd: '/eɪn/' }
+    ],
+    matchMode: {
+      title: '🎅 北極尋寶配對樂',
+      sub: '先點左邊英文單字、再點右邊對應的中文意思配成一對！點英文就會發音喔！',
+      lHdr: '⬅️ 英文單字',
+      rHdr: '➡️ 中文意思'
+    },
+    matchPairs: [
+      { a: 'North Pole', b: '🧭 北極／北極柱' },
+      { a: 'polar bear', b: '🐻‍❄️ 北極熊' },
+      { a: 'Santa', b: '🎅 聖誕老人' },
+      { a: 'walrus', b: '🦭 海象' },
+      { a: 'seal', b: '🦭 海豹' },
+      { a: 'reindeer', b: '🦌 馴鹿' },
+      { a: 'whale', b: '🐋 鯨魚' },
+      { a: 'candy cane', b: '🍬 枴杖糖' }
+    ]
+  },
+    {
+    id: 'lesson-46',
+    date: '2026/12/25',
+    title: 'Christmas Cookies',
+    subtitle: '動手做聖誕餅乾',
+    icon: '🍪',
+    defaultCard: 'season',
+    focusQuestion: {
+      en: 'How are the cookies in this book the same? How are they different?',
+      zh: '這本書裡的餅乾有什麼相同的地方？又有什麼不同的地方呢？'
+    },
+    stanzas: [
+      {
+        title: '第 1 組 · 星星與鈴鐺餅乾（P.3-4）',
+        emoji: '⭐🔔',
+        lines: [
+          { en: 'Make star cookies.', zh: '做星星餅乾。' },
+          { en: 'Make bell cookies.', zh: '做鈴鐺餅乾。' }
+        ],
+        rh: ['star', 'bell']
+      },
+      {
+        title: '第 2 組 · 雪花與聖誕樹餅乾（P.5-6）',
+        emoji: '❄️🎄',
+        lines: [
+          { en: 'Make snowflake cookies.', zh: '做雪花餅乾。' },
+          { en: 'Make tree cookies.', zh: '做聖誕樹餅乾。' }
+        ],
+        rh: ['snowflake', 'tree']
+      },
+      {
+        title: '第 3 組 · 花朵與雪人餅乾（P.7-8）',
+        emoji: '🌸⛄',
+        lines: [
+          { en: 'Make flower cookies.', zh: '做花朵餅乾。' },
+          { en: 'Make snowman cookies.', zh: '做雪人餅乾。' }
+        ],
+        rh: ['flower', 'snowman']
+      },
+      {
+        title: '第 4 組 · 蠟燭與聖誕老人餅乾（P.9-10）',
+        emoji: '🕯️🎅',
+        lines: [
+          { en: 'Make candle cookies.', zh: '做蠟燭餅乾。' },
+          { en: 'Make Santa cookies!', zh: '做聖誕老人餅乾！' }
+        ],
+        rh: ['candle', 'Santa']
+      }
+    ],
+    connections: [
+      {
+        icon: '🎨',
+        label: 'Writing and Art · 寫作與美術',
+        en: 'What is your favorite holiday? Write about a cookie you would make for that holiday. Draw a picture of it and write this sentence. I make ______ cookies.',
+        zh: '你最喜歡哪個節日？寫一種你會為那個節日做的餅乾，畫一張圖並完成句子：I make ______ cookies.'
+      },
+      {
+        icon: '🔢',
+        label: 'Math · 數學點數',
+        en: 'How many cookies are in the book? Draw pictures to help you count all the cookies in the book.',
+        zh: '這本書裡總共有幾塊餅乾呢？畫圖幫助你數出書裡所有的餅乾。'
+      }
+    ],
+    vocab: [
+      // 核心單字 (Words to Know)
+      { w: 'bell', p: 'n. /bel/', zh: '鈴鐺、鐘', e: '🔔', core: true, ex: 'Make red and gold bell cookies.', exZh: '做紅色和金色的鈴鐺餅乾。' },
+      { w: 'candle', p: 'n. /ˈkændl/', zh: '蠟燭', e: '🕯️', core: true, ex: 'The candle cookie has white icing on top.', exZh: '蠟燭餅乾上面有白色的糖霜。' },
+      { w: 'cookies', p: 'n. /ˈkʊkiz/', zh: '餅乾（複數）', e: '🍪', core: true, ex: 'Most kids love making and eating cookies.', exZh: '大多數孩子都喜歡做餅乾和吃餅乾。' },
+      { w: 'flower', p: 'n. /ˈflaʊər/', zh: '花朵', e: '🌸', core: true, ex: 'She made pink flower cookies.', exZh: '她做了粉紅色的花朵餅乾。' },
+      { w: 'make', p: 'v. /meɪk/', zh: '製作、做', e: '👩‍🍳', core: true, ex: 'Let us make cookies together for Christmas!', exZh: '讓我們一起為聖誕節做餅乾吧！' },
+      { w: 'Santa', p: 'n. /ˈsæntə/', zh: '聖誕老人', e: '🎅', core: true, ex: 'The Santa cookie wears a red suit.', exZh: '聖誕老人餅乾穿著紅色的衣服。' },
+      { w: 'snowflake', p: 'n. /ˈsnoʊfleɪk/', zh: '雪花', e: '❄️', core: true, ex: 'Blue and white snowflake cookies look pretty.', exZh: '藍白相間的雪花餅乾看起來好漂亮。' },
+      { w: 'snowman', p: 'n. /ˈsnoʊmæn/', zh: '雪人', e: '⛄', core: true, ex: 'The snowman cookie has a marshmallow head.', exZh: '這個雪人餅乾有著棉花糖做的頭。' },
+      { w: 'tree', p: 'n. /triː/', zh: '樹、聖誕樹', e: '🎄', core: true, ex: 'We decorate tree cookies with tiny candies.', exZh: '我們用小糖果裝飾聖誕樹餅乾。' },
+      // 課文與 Connections 延伸單字
+      { w: 'star', p: 'n. /stɑːr/', zh: '星星', e: '⭐', ex: 'Make yellow and green star cookies.', exZh: '做黃色和綠色的星星餅乾。' },
+      { w: 'Christmas', p: 'n. /ˈkrɪsməs/', zh: '聖誕節', e: '🎄', ex: 'We bake special cookies for Christmas.', exZh: '我們為聖誕節烘焙特別的餅乾。' },
+      { w: 'holiday', p: 'n. /ˈhɑːlədeɪ/', zh: '節日、假日', e: '🎉', ex: 'What is your favorite holiday?', exZh: '你最喜歡哪一個節日？' },
+      { w: 'same', p: 'adj. /seɪm/', zh: '相同的', e: '🔁', ex: 'How are the cookies in this book the same?', exZh: '書裡的餅乾有什麼相同之處？' },
+      { w: 'different', p: 'adj. /ˈdɪfrənt/', zh: '不同的', e: '🌈', ex: 'Each cookie has a different shape and color.', exZh: '每塊餅乾都有不同的形狀和顏色。' },
+      { w: 'count', p: 'v. /kaʊnt/', zh: '數、計算', e: '🔢', ex: 'Let us count all the cookies in the book.', exZh: '讓我們數一數書裡所有的餅乾。' },
+      // 烘焙與裝飾主題擴充
+      { w: 'bake', p: 'v. /beɪk/', zh: '烘烤、烘焙', e: '🔥', ex: 'Bake the cookies in the warm oven.', exZh: '把餅乾放進溫暖的烤箱裡烘烤。' },
+      { w: 'decorate', p: 'v. /ˈdekəreɪt/', zh: '裝飾、點綴', e: '🎨', ex: 'Kids love to decorate cookies with icing.', exZh: '孩子們喜歡用糖霜裝飾餅乾。' },
+      { w: 'icing', p: 'n. /ˈaɪsɪŋ/', zh: '糖霜', e: '🧁', ex: 'Use colorful icing to draw a smile.', exZh: '用彩色糖霜畫出一個微笑。' },
+      { w: 'sugar', p: 'n. /ˈʃʊɡər/', zh: '糖', e: '🍬', ex: 'Sprinkle white sugar on the tree cookie.', exZh: '在聖誕樹餅乾上撒一點白糖。' },
+      { w: 'dough', p: 'n. /doʊ/', zh: '麵糰', e: '🥣', ex: 'Roll out the cookie dough flat.', exZh: '把餅乾麵糰擀平。' },
+      { w: 'shape', p: 'n. /ʃeɪp/', zh: '形狀', e: '🔷', ex: 'Cut the dough into fun holiday shapes.', exZh: '把麵糰切出有趣的節日形狀。' },
+      { w: 'jam', p: 'n. /dʒæm/', zh: '果醬', e: '🍓', ex: 'There is red jam in the middle of the cookie.', exZh: '餅乾中間有紅色的果醬。' },
+      { w: 'sweet', p: 'adj. /swiːt/', zh: '甜的', e: '😋', ex: 'These Christmas cookies taste sweet and yummy.', exZh: '這些聖誕餅乾嚐起來又甜又好吃。' },
+      { w: 'share', p: 'v. /ʃer/', zh: '分享', e: '🤝', ex: 'Share your cookies with family and friends.', exZh: '把你的餅乾分享給家人和朋友。' }
+    ],
+    rhymes: [
+      { a: 'make', b: 'bake', snd: '/eɪk/' },
+      { a: 'star', b: 'jar', snd: '/ɑːr/' },
+      { a: 'bell', b: 'smell', snd: '/el/' },
+      { a: 'tree', b: 'see', snd: '/iː/' },
+      { a: 'sweet', b: 'treat', snd: '/iːt/' },
+      { a: 'same', b: 'game', snd: '/eɪm/' }
+    ],
+    matchMode: {
+      title: '🍪 聖誕餅乾造型配對樂',
+      sub: '先點左邊英文造型、再點右邊對應的中文意思配成一對！點英文就會發音喔！',
+      lHdr: '⬅️ 餅乾造型',
+      rHdr: '➡️ 中文意思'
+    },
+    matchPairs: [
+      { a: 'star', b: '⭐ 星星' },
+      { a: 'bell', b: '🔔 鈴鐺' },
+      { a: 'snowflake', b: '❄️ 雪花' },
+      { a: 'tree', b: '🎄 聖誕樹' },
+      { a: 'flower', b: '🌸 花朵' },
+      { a: 'snowman', b: '⛄ 雪人' },
+      { a: 'candle', b: '🕯️ 蠟燭' },
+      { a: 'Santa', b: '🎅 聖誕老人' }
+    ]
   }
 ];
